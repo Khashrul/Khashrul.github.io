@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /private/
 
-Sitemap: https://Khashrul.github.io/portfolio/sitemap.xml
-
+Sitemap: https://khashrul.github.io/sitemap.xml

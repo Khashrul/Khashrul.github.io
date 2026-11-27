@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | B.M. Khashrul Alam</title>
+    <meta name="robots" content="noindex">
+    <!-- Absolute paths: GitHub Pages serves this file for any missing URL, at any depth -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <script>
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .nf { min-height: 100vh; display: grid; place-items: center; padding: 48px 0; }
+        .nf-code { font: 500 13px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+        .nf h1 { margin-top: 18px; font-size: clamp(36px, 6vw, 64px); font-weight: 650; letter-spacing: -0.04em; line-height: 1.04; }
+        .nf h1 em { color: var(--accent); }
+        .nf p { margin-top: 16px; font-size: 18px; color: var(--ink-2); max-width: 46ch; }
+        .nf .hero-cta { margin-top: 28px; }
+    </style>
+</head>
+<body>
+    <main class="nf">
+        <div class="wrap">
+            <p class="nf-code">Error 404</p>
+            <h1>This page <em>doesn't exist.</em></h1>
+            <p>The link may be old or mistyped. The portfolio and all three case studies are on the home page.</p>
+            <div class="hero-cta">
+                <a href="/" class="btn btn-primary">Go to the home page</a>
+                <a href="/#work" class="btn btn-ghost">See the case studies</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

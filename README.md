@@ -5,8 +5,9 @@ A modern, responsive portfolio website showcasing backend engineering expertise 
 ## 🚀 Features
 
 - **Responsive Design**: Mobile-first approach with smooth animations
-- **Interactive Skills Network**: Canvas-based visualization of technical expertise
-- **Contact Form**: EmailJS integration for sending messages
+- **Case studies**: eCommerce Builder (GraphQL marketplace) and IDCOL DRS (rooftop solar) with architecture maps
+- **Light / dark theme**: follows the system, with a manual toggle
+- **Contact**: direct email button plus copy-to-clipboard — no form backend, no keys
 - **SEO Optimized**: Comprehensive meta tags, structured data, and sitemap
 - **Performance Optimized**: Lazy loading, optimized assets
 - **Accessibility**: Semantic HTML, ARIA labels where needed
@@ -28,26 +29,6 @@ portfolio/
 ```
 
 ## 🔧 Setup & Configuration
-
-### EmailJS Configuration
-
-1. **Sign up for EmailJS** (free): https://www.emailjs.com
-2. **Create Email Service**:
-   - Go to Email Services → Add New Service
-   - Choose Gmail or your email provider
-   - Connect `khashrul.cse@gmail.com`
-3. **Create Email Template**:
-   - Go to Email Templates → Create New Template
-   - Use these variables:
-     - `{{from_name}}` - Sender's name
-     - `{{from_email}}` - Sender's email
-     - `{{subject}}` - Message subject
-     - `{{message}}` - Message content
-   - Set recipient to: `khashrul.cse@gmail.com`
-4. **Update `script.js`**:
-   - Line 515: Replace `YOUR_PUBLIC_KEY` with your EmailJS Public Key
-   - Line 545: Replace `YOUR_SERVICE_ID` with your Service ID
-   - Line 545: Replace `YOUR_TEMPLATE_ID` with your Template ID
 
 ### Domain Configuration
 
@@ -93,7 +74,6 @@ Before going live, update these URLs:
 ## 🔒 Security Considerations
 
 - ✅ All external scripts use HTTPS
-- ✅ EmailJS uses secure API calls
 - ✅ No sensitive data exposed in code
 - ✅ Form validation in place
 - ⚠️ **TODO**: Add Content Security Policy (CSP) headers
@@ -109,7 +89,6 @@ Before going live, update these URLs:
 
 ## 📝 Before Going Live Checklist
 
-- [ ] Configure EmailJS with your credentials
 - [ ] Update all domain URLs to your actual domain
 - [ ] Update sitemap.xml with correct domain and dates
 - [ ] Test contact form functionality
@@ -127,7 +106,6 @@ Before going live, update these URLs:
 - **CSS3**: Modern styling with custom properties
 - **JavaScript (ES6+)**: Interactive functionality
 - **Canvas API**: Skills network visualization
-- **EmailJS**: Contact form email service
 - **Google Fonts**: Typography
 
 ## 📧 Contact
