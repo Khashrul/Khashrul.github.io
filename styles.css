@@ -608,3 +608,15 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   .contact-actions .btn { width: 100%; }
   .contact-actions .btn-invert { font-size: 15px; overflow-wrap: anywhere; }
 }
+
+/* Tabs already name the project, so with JS on the panel heading is kept for
+   screen readers and search engines only; the tagline becomes the lead. */
+.js .case h3 {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.js .case-tagline { margin-top: 12px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; color: var(--ink); font-weight: 500; letter-spacing: -0.01em; max-width: 46ch; }
+.js .case-meta { row-gap: 6px; }
+/* the project link sits on its own line, so no dangling separator before it */
+.case-meta span:has(.meta-link) { flex-basis: 100%; }
+.case-meta span:has(+ span .meta-link)::after { content: none; }
