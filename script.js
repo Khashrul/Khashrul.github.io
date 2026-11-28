@@ -59,14 +59,9 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* ---------- Active nav link + case jump spy + reveal ---------- */
+  /* ---------- Active nav link + reveal ---------- */
   var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
   var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-    .filter(Boolean);
-
-  var jumpLinks = Array.prototype.slice.call(document.querySelectorAll('.case-jump .cjump'));
-  var caseArticles = jumpLinks
     .map(function (a) { return document.querySelector(a.getAttribute('href')); })
     .filter(Boolean);
 
@@ -82,18 +77,6 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
-
-    if (jumpLinks.length) {
-      var caseSpy = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          jumpLinks.forEach(function (a) {
-            a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
-          });
-        });
-      }, { rootMargin: '-35% 0px -55% 0px' });
-      caseArticles.forEach(function (c) { caseSpy.observe(c); });
-    }
 
     var revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
