@@ -1,0 +1,5 @@
+# Allow only the endpoint itself.
+Options -Indexes
+<FilesMatch "^(?!contact\.php$).+$">
+    Require all denied
+</FilesMatch>

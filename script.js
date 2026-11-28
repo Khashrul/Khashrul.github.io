@@ -185,6 +185,121 @@
     applyFilter('all');
   }
 
+  /* ---------- Contact form (PHP endpoint on Hostinger; mailto fallback) ---------- */
+  var form = document.getElementById('contact-form');
+  if (form) {
+    var cfStatus = document.getElementById('cf-status');
+    var submitBtn = form.querySelector('.cf-submit');
+    var submitLabel = form.querySelector('.cf-submit-label');
+    var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+    var hasEndpoint = /^https:\/\//.test(endpoint);  // "[CONTACT_API_URL]" means not configured yet
+    var mailto = form.getAttribute('data-mailto');
+    var fields = {
+      name: form.elements.name,
+      email: form.elements.email,
+      message: form.elements.message
+    };
+
+    var setError = function (input, msg) {
+      var err = document.getElementById(input.id + '-err');
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) err.textContent = msg || '';
+    };
+    var check = function (input) {
+      var v = input.value.trim();
+      if (!v) return input === fields.name ? 'Please enter your name.' : input === fields.email ? 'Please enter your email.' : 'Please write a short message.';
+      if (input === fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'That email doesn’t look right.';
+      if (input === fields.message && v.length < 10) return 'A little more detail, please (10 characters or more).';
+      return '';
+    };
+    Object.keys(fields).forEach(function (k) {
+      var input = fields[k];
+      input.addEventListener('blur', function () { if (input.value) setError(input, check(input)); });
+      input.addEventListener('input', function () { if (input.getAttribute('aria-invalid') === 'true') setError(input, check(input)); });
+    });
+
+    var mailtoHref = function () {
+      var body = fields.message.value.trim() + '\n\n— ' + fields.name.value.trim() + ' (' + fields.email.value.trim() + ')';
+      return 'mailto:' + mailto + '?subject=' + encodeURIComponent(form.elements.topic.value + ' — from your portfolio') + '&body=' + encodeURIComponent(body);
+    };
+    // Status text is built with DOM nodes, never innerHTML, so nothing typed into the form can become markup.
+    var status = function (kind, text, withMailLink) {
+      cfStatus.className = 'cf-status' + (kind ? ' is-' + kind : '');
+      cfStatus.textContent = text || '';
+      if (withMailLink) {
+        var a = document.createElement('a');
+        a.href = mailtoHref();
+        a.textContent = 'Send it from your email app';
+        cfStatus.appendChild(document.createTextNode(' '));
+        cfStatus.appendChild(a);
+        cfStatus.appendChild(document.createTextNode(' instead, or write to ' + mailto + '.'));
+      }
+    };
+    var busy = function (on) {
+      submitBtn.disabled = on;
+      submitLabel.textContent = on ? 'Sending…' : 'Send message';
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      Object.keys(fields).forEach(function (k) {
+        var msg = check(fields[k]);
+        setError(fields[k], msg);
+        if (msg && !first) first = fields[k];
+      });
+      if (first) { first.focus(); status(null, ''); return; }
+
+      if (form.elements.botcheck.checked) return;  // bot: drop silently
+
+      if (!hasEndpoint) {
+        // Endpoint not configured yet: hand the message to the visitor's email app.
+        window.location.href = mailtoHref();
+        status('ok', 'Your email app should open with the message filled in. If it doesn’t, write to ' + mailto + '.');
+        return;
+      }
+
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      busy(true);
+      status(null, '');
+
+      fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin',
+        signal: ctrl ? ctrl.signal : undefined
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (j) { return { status: res.status, j: j }; });
+        })
+        .then(function (r) {
+          if (r.j.ok) {
+            form.reset();
+            Object.keys(fields).forEach(function (k) { setError(fields[k], ''); });
+            status('ok', 'Thanks, your message is on its way. I’ll reply to the address you gave.');
+          } else if (r.j.error === 'invalid' && r.j.fields) {
+            var firstBad = null;
+            Object.keys(r.j.fields).forEach(function (k) {
+              if (fields[k]) { setError(fields[k], r.j.fields[k]); firstBad = firstBad || fields[k]; }
+            });
+            if (firstBad) firstBad.focus();
+            status('err', 'Please check the highlighted fields.');
+          } else if (r.j.error === 'rate_limited') {
+            status('err', 'You’ve sent several messages in the last hour.', true);
+          } else {
+            throw new Error(r.j.error || 'http_' + r.status);
+          }
+        })
+        .catch(function () {
+          status('err', 'Sorry, the message didn’t send.', true);
+        })
+        .then(function () { if (timer) clearTimeout(timer); busy(false); });
+    });
+  }
+
   /* ---------- Footer year ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

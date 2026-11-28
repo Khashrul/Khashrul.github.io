@@ -110,7 +110,7 @@ Before going live, update these URLs:
 
 ## 📧 Contact
 
-- **Email**: khashrul.cse@gmail.com
+- **Email**: hello@khashrul.dev
 - **Phone**: 01921328498
 - **LinkedIn**: https://www.linkedin.com/in/b-m-khashrul-alam-2547a196/
 - **GitHub**: https://github.com/khashrul

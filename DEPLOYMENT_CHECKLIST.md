@@ -7,6 +7,11 @@ The site is static HTML, CSS and JavaScript, served by GitHub Pages at https://k
 - [ ] **Logo permissions.** The first line of `index.html` sets which project logos are shown:
       `<html lang="en" data-logos="zcommerz idcol othership">`.
       Remove a name to fall back to its number badge (for example, if a client asks).
+- [ ] **Contact form endpoint.** In `index.html`, `#contact-form` has
+      `action` and `data-endpoint` set to `[CONTACT_API_URL]`. Replace both with the
+      deployed endpoint (for example `https://api.khashrul.dev/contact.php`); see
+      `_contact-api/README.md`. Until then the form opens the visitor's email app.
+      After deploying, send yourself a test message.
 - [ ] **Facts are current.** Commit counts, module counts and dates in the case studies
       (Work section) and the hero stats.
 - [ ] **Links work.** zcommerz.com, drs.idcol.org, hwms.othership.com, LinkedIn and GitHub.

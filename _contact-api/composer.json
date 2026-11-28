@@ -1,0 +1,19 @@
+{
+    "name": "khashrul/contact-api",
+    "description": "Portfolio contact form endpoint: validates a message and delivers it to hello@khashrul.dev through the Hostinger Mail API.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "hostinger/mail-api-php-sdk": "^1.19"
+    },
+    "autoload": {
+        "psr-4": {
+            "ContactApi\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

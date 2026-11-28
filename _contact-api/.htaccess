@@ -1,0 +1,3 @@
+# Safety net: if this folder is ever the web root by mistake, serve nothing
+# (the real web root is public/). Protects .env, src/, vendor/ and storage/.
+Require all denied

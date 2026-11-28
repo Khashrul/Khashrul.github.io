@@ -83,7 +83,7 @@
           "addressLocality": "Dhaka",
           "addressCountry": "BD"
         },
-        "email": "mailto:khashrul.cse@gmail.com",
+        "email": "mailto:hello@khashrul.dev",
         "url": "https://khashrul.dev/",
         "image": "https://khashrul.github.io/profile.png",
         "sameAs": [
@@ -130,7 +130,7 @@
           document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261128" />
+    <link rel="stylesheet" href="styles.css?v=20261128b" />
   </head>
   <body>
     <!-- Technology logos: Simple Icons (CC0 1.0, simpleicons.org); Magento and AWS from Devicon (MIT License, Copyright (c) 2015 konpa, devicon.dev). Brand marks belong to their owners. -->
@@ -450,8 +450,8 @@
                 <button
                   type="button"
                   class="btn btn-ghost copy-email-btn"
-                  data-email="khashrul.cse@gmail.com"
-                  aria-label="Copy email address khashrul.cse@gmail.com"
+                  data-email="hello@khashrul.dev"
+                  aria-label="Copy email address hello@khashrul.dev"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -1861,56 +1861,173 @@
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
           <div class="contact-card">
-            <p class="kicker">Contact</p>
-            <h2 id="contact-title">
-              Have a platform that has to be <em>right?</em>
-            </h2>
-            <p class="contact-sub">
-              Payments, multi-vendor commerce, field operations or scheduling:
-              I'm happy to talk architecture, integrations or a team role.
-            </p>
+            <div class="contact-grid">
+              <div class="contact-intro">
+                <p class="kicker">Contact</p>
+                <h2 id="contact-title">
+                  Have a platform that has to be <em>right?</em>
+                </h2>
+                <p class="contact-sub">
+                  Payments, multi-vendor commerce, field operations or
+                  scheduling: I'm happy to talk architecture, integrations or a
+                  team role. I usually reply within two working days.
+                </p>
 
-            <ul class="contact-topics" aria-label="Topics I can help with">
-              <li>Platform architecture</li>
-              <li>Payment &amp; API integrations</li>
-              <li>Senior backend &amp; lead roles</li>
-            </ul>
+                <ul class="contact-topics" aria-label="Topics I can help with">
+                  <li>Platform architecture</li>
+                  <li>Payment &amp; API integrations</li>
+                  <li>Senior backend &amp; lead roles</li>
+                </ul>
 
-            <div class="contact-actions">
-              <a
-                href="mailto:khashrul.cse@gmail.com"
-                class="btn btn-invert btn-lg"
-                >khashrul.cse@gmail.com</a
+                <div class="contact-direct">
+                  <p class="contact-direct-label">Or email me directly</p>
+                  <div class="contact-actions">
+                    <a href="mailto:hello@khashrul.dev" class="contact-mail"
+                      >hello@khashrul.dev</a
+                    >
+                    <button
+                      type="button"
+                      class="btn btn-outline-invert btn-sm copy-email-btn"
+                      id="copy-email"
+                      data-email="hello@khashrul.dev"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="9" width="12" height="12" rx="2" />
+                        <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                      </svg>
+                      <span class="copy-label">Copy email</span>
+                    </button>
+                  </div>
+                  <p
+                    class="copy-status"
+                    id="copy-status"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+
+              <!--
+                Contact form. GitHub Pages is static, so messages go to a small PHP
+                endpoint on Hostinger (_contact-api/ in this repo), which delivers
+                them to hello@khashrul.dev with the Hostinger Mail API.
+                Set data-endpoint to its URL. Until then the form opens the
+                visitor's email app instead.
+              -->
+              <form
+                class="contact-form"
+                id="contact-form"
+                action="[CONTACT_API_URL]"
+                method="POST"
+                data-endpoint="[CONTACT_API_URL]"
+                data-mailto="hello@khashrul.dev"
+                novalidate
               >
-              <button
-                type="button"
-                class="btn btn-outline-invert btn-lg copy-email-btn"
-                id="copy-email"
-                data-email="khashrul.cse@gmail.com"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="9" y="9" width="12" height="12" rx="2" />
-                  <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-                </svg>
-                <span class="copy-label">Copy email</span>
-              </button>
+                <h3 class="cf-title">Send a message</h3>
+                <!-- Honeypot: people never see this, bots fill it in -->
+                <div class="cf-hp" aria-hidden="true">
+                  <label
+                    >Leave this empty
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      tabindex="-1"
+                      autocomplete="off"
+                  /></label>
+                </div>
+
+                <div class="cf-row">
+                  <div class="cf-field">
+                    <label for="cf-name">Name</label>
+                    <input
+                      id="cf-name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      maxlength="100"
+                      required
+                      aria-describedby="cf-name-err"
+                    />
+                    <p class="cf-err" id="cf-name-err"></p>
+                  </div>
+                  <div class="cf-field">
+                    <label for="cf-email">Email</label>
+                    <input
+                      id="cf-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      maxlength="150"
+                      required
+                      aria-describedby="cf-email-err"
+                    />
+                    <p class="cf-err" id="cf-email-err"></p>
+                  </div>
+                </div>
+
+                <div class="cf-field">
+                  <label for="cf-topic">What's it about?</label>
+                  <select id="cf-topic" name="topic">
+                    <option>Platform architecture</option>
+                    <option>Payment &amp; API integrations</option>
+                    <option>Senior backend or lead role</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+
+                <div class="cf-field">
+                  <label for="cf-message">Message</label>
+                  <textarea
+                    id="cf-message"
+                    name="message"
+                    rows="5"
+                    minlength="10"
+                    maxlength="4000"
+                    required
+                    aria-describedby="cf-message-hint cf-message-err"
+                  ></textarea>
+                  <p class="cf-hint" id="cf-message-hint">
+                    Please don't include passwords, card numbers or other
+                    sensitive data.
+                  </p>
+                  <p class="cf-err" id="cf-message-err"></p>
+                </div>
+
+                <div class="cf-foot">
+                  <button type="submit" class="btn btn-invert cf-submit">
+                    <span class="cf-submit-label">Send message</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                  <p class="cf-privacy">
+                    Goes straight to my inbox. Used only to reply to you.
+                  </p>
+                </div>
+                <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+              </form>
             </div>
-            <p
-              class="copy-status"
-              id="copy-status"
-              role="status"
-              aria-live="polite"
-            ></p>
 
             <ul class="contact-links">
               <li>
@@ -1947,7 +2064,7 @@
       </div>
     </footer>
 
-    <script src="script.js?v=20261128" defer></script>
+    <script src="script.js?v=20261128b" defer></script>
     <!-- Cloudflare Web Analytics (kept from the previous site) -->
     <script
       defer
