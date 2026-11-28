@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>B.M. Khashrul Alam | Backend Engineer</title>
+    <title>B.M. Khashrul Alam | Full-Stack Engineer</title>
 
     <!-- Favicon & app metadata -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -25,7 +25,7 @@
     <!-- SEO -->
     <meta
       name="description"
-      content="B.M. Khashrul Alam, backend engineer and Software Analyst (Assistant Manager) at SSL Wireless, Dhaka. Architect of ZCOMMERZ, a multi-vendor commerce platform (Laravel + GraphQL), IDCOL's rooftop-solar DRS platform, and the NestJS backend for Othership's Workplace Scheduler."
+      content="B.M. Khashrul Alam, full-stack engineer (backend-focused) and Software Analyst (Assistant Manager) at SSL Wireless, Dhaka. Architect of ZCOMMERZ, a multi-vendor commerce platform (Laravel + GraphQL), IDCOL's rooftop-solar DRS platform, and the NestJS backend for Othership's Workplace Scheduler."
     />
     <meta name="author" content="B.M. Khashrul Alam" />
     <meta name="robots" content="index, follow" />
@@ -33,10 +33,10 @@
     <link rel="canonical" href="https://khashrul.github.io/" />
 
     <!-- Open Graph / Twitter -->
-    <meta property="og:title" content="B.M. Khashrul Alam | Backend Engineer" />
+    <meta property="og:title" content="B.M. Khashrul Alam | Full-Stack Engineer" />
     <meta
       property="og:description"
-      content="Backends for platforms that move money, power and people: ZCOMMERZ (a GraphQL commerce platform I architected), IDCOL's rooftop-solar platform and a NestJS workplace scheduler."
+      content="Full-stack, backend-first engineering for platforms that move money, power and people: ZCOMMERZ (a GraphQL commerce platform I architected), IDCOL's rooftop-solar platform and a NestJS workplace scheduler."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://khashrul.github.io/" />
@@ -49,11 +49,11 @@
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="B.M. Khashrul Alam | Backend Engineer"
+      content="B.M. Khashrul Alam | Full-Stack Engineer"
     />
     <meta
       name="twitter:description"
-      content="Backends for platforms that move money, power and people."
+      content="Full-stack, backend-first engineering for platforms that move money, power and people."
     />
     <meta
       name="twitter:image"
@@ -99,6 +99,8 @@
           "PHP",
           "NestJS",
           "TypeScript",
+          "React",
+          "Next.js",
           "GraphQL",
           "MySQL",
           "MariaDB",
@@ -122,15 +124,22 @@
       rel="stylesheet"
     />
 
-    <!-- Apply saved theme before paint to avoid a flash -->
+    <!-- Apply saved theme & intro state before paint (default: obsidian dark) -->
     <script>
       try {
         var t = localStorage.getItem("theme");
-        if (t === "light" || t === "dark")
-          document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {}
+        document.documentElement.setAttribute(
+          "data-theme",
+          t === "light" || t === "dark" ? t : "dark"
+        );
+        if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.setAttribute("data-intro", "on");
+        }
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261128c" />
+    <link rel="stylesheet" href="styles.css?v=20261128l" />
   </head>
   <body>
     <!-- Technology logos: Simple Icons (CC0 1.0, simpleicons.org); Magento and AWS from Devicon (MIT License, Copyright (c) 2015 konpa, devicon.dev). Brand marks belong to their owners. -->
@@ -296,20 +305,117 @@
         />
       </symbol>
     </svg>
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- 3D Retro Workstation Onload Intro -->
+    <div class="intro-loader" id="intro-loader" aria-hidden="true">
+      <canvas id="intro-3d" class="intro-3d"></canvas>
+      <div class="crt-desk">
+        <div class="crt-unit">
+          <div class="crt-monitor">
+            <div class="crt-screen">
+              <div class="crt-scanlines"></div>
+              <div class="crt-mini-site">
+                <div class="cms-top"><span class="cms-dot"></span><span>khashrul.dev</span></div>
+                <div class="cms-hero">
+                  <div class="cms-avatar"></div>
+                  <div class="cms-lines">
+                    <b>B.M. Khashrul Alam</b>
+                    <span>Full-stack engineer · money, power, people</span>
+                  </div>
+                </div>
+                <div class="cms-tree mono">
+                  <p>~/experience</p>
+                  <p>├── ssl-wireless/ <i>2021–now</i></p>
+                  <p>└── zcommerz · idcol · othership</p>
+                </div>
+              </div>
+              <div class="crt-boot mono">
+                <p class="boot-l1">&gt; boot khashrul.dev <span class="ok">[ok]</span></p>
+              </div>
+            </div>
+            <div class="crt-bezel">
+              <div class="crt-grille"></div>
+              <div class="crt-btns"><span></span><span></span><span></span></div>
+              <div class="crt-tuner"><span></span></div>
+              <div class="crt-knob"></div>
+            </div>
+            <div class="crt-rgb"><i></i><i></i><i></i></div>
+          </div>
+          <div class="crt-shadow"></div>
+        </div>
+
+        <div class="crt-peripherals">
+          <div class="crt-kb">
+            <div class="kb-keys">
+              <!-- Row 1: Function / Esc (dark modifiers + light blocks) -->
+              <span class="k-dark r1"></span><span class="k-light r1"></span><span class="k-light r1"></span><span class="k-light r1"></span><span class="k-light r1"></span><span class="k-dark r1"></span><span class="k-dark r1"></span><span class="k-dark r1"></span><span class="k-dark r1"></span><span class="k-dark r1"></span><span class="k-dark r1"></span><span class="k-dark r1"></span>
+              <!-- Row 2: Number row -->
+              <span class="k-dark r2"></span><span class="k-light r2"></span><span class="k-light r2"></span><span class="k-light r2"></span><span class="k-light r2"></span><span class="k-light r2"></span><span class="k-light r2"></span><span class="k-light r2"></span><span class="k-light r2"></span><span class="k-dark r2"></span><span class="k-dark r2"></span><span class="k-dark r2"></span>
+              <!-- Row 3: QWERTY -->
+              <span class="k-dark r3"></span><span class="k-light r3"></span><span class="k-light r3"></span><span class="k-light r3"></span><span class="k-light r3"></span><span class="k-light r3"></span><span class="k-light r3"></span><span class="k-light r3"></span><span class="k-light r3"></span><span class="k-dark r3"></span><span class="k-dark r3"></span><span class="k-dark r3"></span>
+              <!-- Row 4: ASDF -->
+              <span class="k-dark r4"></span><span class="k-light r4"></span><span class="k-light r4"></span><span class="k-light r4"></span><span class="k-light r4"></span><span class="k-light r4"></span><span class="k-light r4"></span><span class="k-light r4"></span><span class="k-dark r4 k-enter"></span><span class="k-dark r4"></span><span class="k-dark r4"></span>
+              <!-- Row 5: Bottom modifiers + Spacebar + Arrows -->
+              <span class="k-dark r5"></span><span class="k-dark r5"></span><span class="k-light r5 k-space"></span><span class="k-dark r5"></span><span class="k-dark r5"></span><span class="k-dark r5"></span><span class="k-dark r5"></span><span class="k-dark r5"></span><span class="k-dark r5"></span>
+            </div>
+            <div class="crt-rgb kb-rgb"><i></i><i></i><i></i></div>
+          </div>
+          <div class="crt-mouse">
+            <div class="m-btns"><span></span><span></span></div>
+            <div class="crt-rgb m-rgb"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="intro-skip mono" id="intro-skip">skip</button>
+    </div>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <div class="page-shell" id="page-shell">
     <!-- ================= Header ================= -->
     <header class="site-header">
       <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
       <div class="wrap header-inner">
-        <a
-          href="#top"
-          class="brand"
-          aria-label="B.M. Khashrul Alam, back to top"
-        >
-          <span class="brand-mark" aria-hidden="true">KA</span>
-          <span class="brand-name">Khashrul Alam</span>
-        </a>
+        <div class="header-left">
+          <a
+            href="#top"
+            class="brand"
+            aria-label="B.M. Khashrul Alam, back to top"
+          >
+            <span class="brand-mark" aria-hidden="true">KA</span>
+            <span class="brand-name">Khashrul Alam</span>
+          </a>
+
+          <div class="contact-menu-wrap">
+            <button
+              type="button"
+              class="tactile-pill contact-pill"
+              id="contact-menu-btn"
+              aria-expanded="false"
+              aria-controls="contact-menu"
+            >
+              <span class="pulse" aria-hidden="true"></span>
+              <span>contact</span>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="contact-menu" id="contact-menu" hidden>
+              <a href="https://www.linkedin.com/in/b-m-khashrul-alam-2547a196/" target="_blank" rel="noopener noreferrer" class="cm-item" data-shortcut="l">
+                <span>LinkedIn</span><kbd class="mono">L</kbd>
+              </a>
+              <a href="https://github.com/khashrul" target="_blank" rel="noopener noreferrer" class="cm-item" data-shortcut="g">
+                <span>GitHub</span><kbd class="mono">G</kbd>
+              </a>
+              <button type="button" class="cm-item copy-email-btn" data-email="hello@khashrul.dev" data-shortcut="c">
+                <span class="copy-label">Copy email</span><kbd class="mono">C</kbd>
+              </button>
+              <a href="#contact" class="cm-item" data-shortcut="m">
+                <span>Send a message</span><kbd class="mono">M</kbd>
+              </a>
+            </div>
+          </div>
+        </div>
 
         <nav class="site-nav" id="site-nav" aria-label="Primary">
           <a href="#work">Work</a>
@@ -324,7 +430,7 @@
             class="icon-btn"
             id="theme-toggle"
             type="button"
-            aria-label="Switch to dark theme"
+            aria-label="Switch to light theme"
           >
             <svg
               class="i-sun"
@@ -405,19 +511,35 @@
         <div class="wrap">
           <div class="hero-grid">
             <div class="hero-copy">
+              <svg class="signature-bg" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+                <path class="sig-path" d="M24 92 C32 45, 42 18, 48 18 C46 54, 40 82, 38 94 M42 64 C58 46, 78 32, 92 26 M48 58 C64 68, 76 86, 94 88 C110 89, 124 66, 134 54 C128 70, 126 84, 134 86 C144 88, 158 64, 168 56 C164 72, 162 84, 172 86 C184 88, 200 64, 212 50 C208 66, 210 84, 222 86 C236 88, 250 62, 260 44 C264 26, 256 18, 250 32 C244 52, 246 82, 262 86 C276 89, 290 66, 302 54 C298 70, 300 84, 312 86 C328 88, 348 56, 366 24 C360 54, 358 78, 372 84 C384 89, 398 76, 408 66" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
               <div class="status-row">
                 <p class="status">
                   <span class="pulse" aria-hidden="true"></span> Software Analyst
-                  (Assistant Manager) · SSL Wireless
+                  (Assistant Manager) ·
+                  <span class="nowrap">SSL Wireless</span>
                 </p>
                 <span class="status-loc mono">Dhaka · UTC+6</span>
               </div>
 
               <h1 id="hero-title">
-                <span class="hero-name">B.M. Khashrul Alam</span>
+                <span class="hero-name"
+                  ><img
+                    class="hero-avatar"
+                    src="assets/profile-360.webp"
+                    alt=""
+                    width="48"
+                    height="48"
+                    decoding="async"
+                  />B.M. Khashrul Alam</span
+                >
                 <span class="hero-line"
-                  >Backend engineer for platforms that move
-                  <em>money, power and people.</em></span
+                  >Full-stack engineer for platforms that move
+                  <span class="inline-chip chip-money"><em>money</em></span
+                  >, <span class="inline-chip chip-power"><em>power</em></span> and
+                  <span class="inline-chip chip-people"><em>people.</em></span></span
                 >
               </h1>
 
@@ -426,13 +548,15 @@
                 platform, lead development of
                 <strong>IDCOL’s rooftop-solar platform</strong>, and built the
                 NestJS backend of
-                <strong>Othership’s workplace scheduler</strong>. Everything I
-                ship is auditable, secure by default and plain to run.
+                <strong>Othership’s workplace scheduler</strong>. I work
+                backend-first, from data model and APIs through to the React and
+                Next.js screens on top, and everything I ship is auditable,
+                secure by default and plain to run.
               </p>
 
               <div class="hero-cta">
                 <a href="#work" class="btn btn-primary"
-                  >Explore case studies
+                  >Explore animated work
                   <svg
                     viewBox="0 0 24 24"
                     width="16"
@@ -512,8 +636,8 @@
               </div>
             </div>
 
-            <aside class="hero-side" aria-label="Profile photo and recent work">
-              <figure class="portrait">
+            <aside class="hero-side" aria-label="Profile photo and terminal experience tree">
+              <figure class="portrait" id="hero-portrait">
                 <picture
                   ><source
                     type="image/webp"
@@ -535,28 +659,41 @@
                   ><span class="mono">PCI-DSS · FinTech</span>
                 </figcaption>
               </figure>
-              <div class="log-card">
-                <p class="log-head mono">Recently shipped</p>
-                <ul class="log-list">
-                  <li>
-                    <a href="#case-solar" class="log-link">
-                      <span class="tag tag-solar">IDCOL</span>
-                      <span>Audited remote halt / resume of household inverters</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#case-shop" class="log-link">
-                      <span class="tag tag-shop">ZCOMMERZ</span>
-                      <span>Locked, idempotent payment callbacks</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#case-shop" class="log-link">
-                      <span class="tag tag-shop">ZCOMMERZ</span>
-                      <span>GraphQL cost ceiling and credential throttling</span>
-                    </a>
-                  </li>
-                </ul>
+
+              <div class="term-tree mono" aria-label="Interactive career tree">
+                <p class="term-head">~/experience <span class="term-sub">click to expand</span></p>
+                <div class="tree-node">
+                  <button type="button" class="tree-btn" aria-expanded="true">
+                    <span class="tree-branch">├──</span>
+                    <span class="tree-dir">ssl-wireless/</span>
+                    <span class="tree-meta">2021–now</span>
+                  </button>
+                  <ul class="tree-children">
+                    <li><span>│   ├──</span> Software Analyst (Asst. Mgr)</li>
+                    <li><span>│   ├──</span> Senior Software Specialist</li>
+                    <li><span>│   └──</span> Software Specialist</li>
+                  </ul>
+                </div>
+                <div class="tree-node">
+                  <button type="button" class="tree-btn" aria-expanded="false">
+                    <span class="tree-branch">├──</span>
+                    <span class="tree-dir">w3-engineers/</span>
+                    <span class="tree-meta">2016–2017</span>
+                  </button>
+                  <ul class="tree-children" hidden>
+                    <li><span>│   └──</span> Software Engineer (Yii / Solr)</li>
+                  </ul>
+                </div>
+                <div class="tree-node">
+                  <button type="button" class="tree-btn" aria-expanded="false">
+                    <span class="tree-branch">└──</span>
+                    <span class="tree-dir">just-cse/</span>
+                    <span class="tree-meta">B.Sc.</span>
+                  </button>
+                  <ul class="tree-children" hidden>
+                    <li><span>    └──</span> Computer Science &amp; Eng.</li>
+                  </ul>
+                </div>
               </div>
             </aside>
           </div>
@@ -585,12 +722,192 @@
       <!-- ================= Work ================= -->
       <section class="section" id="work" aria-labelledby="work-title">
         <div class="wrap">
-          <header class="section-head">
+          <header class="section-head work-head">
             <div>
               <p class="kicker">Selected work</p>
               <h2 id="work-title">Three platforms, built end to end</h2>
             </div>
+            <p class="work-sub mono">Drag, scrub or click any card to inspect its architecture</p>
           </header>
+
+          <!-- 3D Perspective Coverflow Stage -->
+          <div class="coverflow-wrap" id="coverflow-wrap" hidden>
+            <div class="coverflow-stage" id="coverflow-stage" tabindex="0" aria-label="3D Project Showcase">
+              <div class="cf-track" id="cf-track">
+                <!-- Card 01: ZCOMMERZ -->
+                <article class="cf-card cf-shop" data-index="0" data-case="case-shop">
+                  <div class="cf-card-body">
+                    <div class="cf-glint" aria-hidden="true"></div>
+                    <div class="cf-top">
+                      <span class="cf-eyebrow mono">~/live · multi-vendor commerce</span>
+                      <span class="cf-num mono">01</span>
+                    </div>
+                    <div class="cf-visual">
+                      <div class="cf-brand-row">
+                        <span class="pmark" data-p="zcommerz" aria-hidden="true">
+                          <img src="assets/logos/zcommerz-mark.png" alt="" width="28" height="28" loading="lazy" />
+                          <span class="pmark-num mono">01</span>
+                        </span>
+                        <div>
+                          <h4>ZCOMMERZ</h4>
+                          <p class="mono">Laravel 11 · GraphQL · OpenSearch</p>
+                        </div>
+                      </div>
+                      <div class="cf-mini-arch">
+                        <span>Storefronts / App</span>
+                        <i class="cf-pulse-line"></i>
+                        <span class="cf-arch-core">Lighthouse GraphQL</span>
+                        <i class="cf-pulse-line"></i>
+                        <span>35 Modules · MariaDB</span>
+                      </div>
+                      <div class="cf-metrics-row">
+                        <div><b>~1,300</b><span>commits</span></div>
+                        <div><b>35</b><span>modules</span></div>
+                        <div><b>40</b><span>test suites</span></div>
+                      </div>
+                    </div>
+                    <div class="cf-foot">
+                      <span class="cf-title">White-label marketplace engine</span>
+                      <button type="button" class="cf-open-btn" data-open-case="case-shop">Inspect case ↗</button>
+                    </div>
+                  </div>
+                  <div class="cf-floor" aria-hidden="true"></div>
+                </article>
+
+                <!-- Card 02: IDCOL DRS -->
+                <article class="cf-card cf-solar" data-index="1" data-case="case-solar">
+                  <div class="cf-card-body">
+                    <div class="cf-glint" aria-hidden="true"></div>
+                    <div class="cf-top">
+                      <span class="cf-eyebrow mono">~/live · rooftop solar finance</span>
+                      <span class="cf-num mono">02</span>
+                    </div>
+                    <div class="cf-visual">
+                      <div class="cf-brand-row">
+                        <span class="pmark" data-p="idcol" aria-hidden="true">
+                          <img src="assets/logos/idcol-mark.png" alt="" width="28" height="28" loading="lazy" />
+                          <span class="pmark-num mono">02</span>
+                        </span>
+                        <div>
+                          <h4>IDCOL DRS Platform</h4>
+                          <p class="mono">Laravel 12 · Modular · MySQL</p>
+                        </div>
+                      </div>
+                      <div class="cf-mini-arch">
+                        <span>PMU · DA · Field · Owner</span>
+                        <i class="cf-pulse-line"></i>
+                        <span class="cf-arch-core">Contracts-Only Modules</span>
+                        <i class="cf-pulse-line"></i>
+                        <span>Core · Audit · Maker-Checker</span>
+                      </div>
+                      <div class="cf-metrics-row">
+                        <div><b>~690</b><span>commits</span></div>
+                        <div><b>6</b><span>modules</span></div>
+                        <div><b>81</b><span>migrations</span></div>
+                      </div>
+                    </div>
+                    <div class="cf-foot">
+                      <span class="cf-title">Net-metering &amp; telemetry</span>
+                      <button type="button" class="cf-open-btn" data-open-case="case-solar">Inspect case ↗</button>
+                    </div>
+                  </div>
+                  <div class="cf-floor" aria-hidden="true"></div>
+                </article>
+
+                <!-- Card 03: Othership -->
+                <article class="cf-card cf-ws" data-index="2" data-case="case-ws">
+                  <div class="cf-card-body">
+                    <div class="cf-glint" aria-hidden="true"></div>
+                    <div class="cf-top">
+                      <span class="cf-eyebrow mono">~/live · hybrid workplace</span>
+                      <span class="cf-num mono">03</span>
+                    </div>
+                    <div class="cf-visual">
+                      <div class="cf-brand-row">
+                        <span class="pmark" data-p="othership" aria-hidden="true">
+                          <img src="assets/logos/othership-mark.svg" alt="" width="28" height="28" loading="lazy" />
+                          <span class="pmark-num mono">03</span>
+                        </span>
+                        <div>
+                          <h4>Othership Scheduler</h4>
+                          <p class="mono">NestJS · TypeScript · Node.js</p>
+                        </div>
+                      </div>
+                      <div class="cf-mini-arch">
+                        <span>Web · M365 · Google</span>
+                        <i class="cf-pulse-line"></i>
+                        <span class="cf-arch-core">Typed NestJS API</span>
+                        <i class="cf-pulse-line"></i>
+                        <span>Bookings · Visitors · Teams</span>
+                      </div>
+                      <div class="cf-metrics-row">
+                        <div><b>Live</b><span>production</span></div>
+                        <div><b>5</b><span>capabilities</span></div>
+                        <div><b>4</b><span>integrations</span></div>
+                      </div>
+                    </div>
+                    <div class="cf-foot">
+                      <span class="cf-title">Desk, room &amp; visitor engine</span>
+                      <button type="button" class="cf-open-btn" data-open-case="case-ws">Inspect case ↗</button>
+                    </div>
+                  </div>
+                  <div class="cf-floor" aria-hidden="true"></div>
+                </article>
+
+                <!-- Card 04: Earlier Work -->
+                <article class="cf-card cf-earlier" data-index="3" data-case="case-earlier">
+                  <div class="cf-card-body">
+                    <div class="cf-glint" aria-hidden="true"></div>
+                    <div class="cf-top">
+                      <span class="cf-eyebrow mono">~/archive · 2016 – 2025</span>
+                      <span class="cf-num mono">04</span>
+                    </div>
+                    <div class="cf-visual">
+                      <div class="cf-brand-row">
+                        <span class="pmark" aria-hidden="true">
+                          <span class="pmark-num mono">04</span>
+                        </span>
+                        <div>
+                          <h4>Earlier Systems</h4>
+                          <p class="mono">Magento 2 · ERP · Yii / Solr</p>
+                        </div>
+                      </div>
+                      <div class="cf-mini-arch">
+                        <span>Magento 2.x Extensions</span>
+                        <i class="cf-pulse-line"></i>
+                        <span class="cf-arch-core">Enterprise ERP Modules</span>
+                        <i class="cf-pulse-line"></i>
+                        <span>Apache Solr · PostgreSQL</span>
+                      </div>
+                      <div class="cf-metrics-row">
+                        <div><b>7+</b><span>years</span></div>
+                        <div><b>REST</b><span>&amp; GraphQL</span></div>
+                        <div><b>Next.js</b><span>&amp; Laravel</span></div>
+                      </div>
+                    </div>
+                    <div class="cf-foot">
+                      <span class="cf-title">Commerce, ERP &amp; search</span>
+                      <button type="button" class="cf-open-btn" data-open-case="case-earlier">Inspect archive ↗</button>
+                    </div>
+                  </div>
+                  <div class="cf-floor" aria-hidden="true"></div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Tactile Bottom Metallic Slider -->
+            <div class="cf-controls">
+              <button type="button" class="cf-nav-btn" id="cf-prev" aria-label="Previous project">←</button>
+              <div class="cf-slider-track" id="cf-slider" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" tabindex="0">
+                <div class="cf-slider-thumb" id="cf-thumb" aria-hidden="true"></div>
+                <button type="button" class="cf-tick is-active" data-goto="0">01</button>
+                <button type="button" class="cf-tick" data-goto="1">02</button>
+                <button type="button" class="cf-tick" data-goto="2">03</button>
+                <button type="button" class="cf-tick" data-goto="3">04</button>
+              </div>
+              <button type="button" class="cf-nav-btn" id="cf-next" aria-label="Next project">→</button>
+            </div>
+          </div>
 
           <div class="case-panels">
             <!-- 01: ZCOMMERZ -->
@@ -1239,7 +1556,7 @@
             </article>
           </div>
 
-          <div class="earlier">
+          <div class="earlier" id="case-earlier">
             <h3 class="earlier-title">Earlier work</h3>
             <ul class="earlier-list">
               <li>
@@ -1822,7 +2139,7 @@
                 <ul class="contact-topics" aria-label="Topics I can help with">
                   <li>Platform architecture</li>
                   <li>Payment &amp; API integrations</li>
-                  <li>Senior backend &amp; lead roles</li>
+                  <li>Senior full-stack &amp; lead roles</li>
                 </ul>
 
                 <div class="contact-direct">
@@ -1927,7 +2244,7 @@
                   <select id="cf-topic" name="topic">
                     <option>Platform architecture</option>
                     <option>Payment &amp; API integrations</option>
-                    <option>Senior backend or lead role</option>
+                    <option>Senior full-stack or lead role</option>
                     <option>Something else</option>
                   </select>
                 </div>
@@ -2009,8 +2326,25 @@
         <a href="#top" class="to-top">Back to top ↑</a>
       </div>
     </footer>
+    </div><!-- /.page-shell -->
 
-    <script src="script.js?v=20261128c" defer></script>
+    <!-- Depth-of-field Case Study Modal -->
+    <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pv-crumbs">
+      <div class="pv-backdrop" id="pv-backdrop"></div>
+      <div class="pv-scroll" id="pv-scroll">
+        <div class="pv-topbar">
+          <span class="pv-crumbs mono" id="pv-crumbs">case-study</span>
+          <button type="button" class="tactile-pill pv-close" id="pv-close">
+            <span>close</span>
+            <kbd class="mono">esc</kbd>
+          </button>
+        </div>
+        <div class="pv-body" id="pv-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="intro-3d.js?v=20261128l"></script>
+    <script src="script.js?v=20261128l" defer></script>
     <!-- Cloudflare Web Analytics (kept from the previous site) -->
     <script
       defer

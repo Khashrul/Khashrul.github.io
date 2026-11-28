@@ -1,18 +1,45 @@
-// Portfolio interactions: theme toggle, mobile menu, scroll progress,
-// active-section nav, sticky case-study jump bar, interactive diagram
-// inspector, toolkit filter, reveal-on-scroll and copy-email. No dependencies.
+// Portfolio interactions: ambient signal-ripple canvas, theme toggle,
+// contact shortcut menu, terminal tree, 3D coverflow stage + metallic slider,
+// depth-of-field case study modal with blur-to-sharp scroll reveal,
+// diagram inspector, toolkit filter, and contact form. No dependencies.
 (function () {
   'use strict';
 
   var root = document.documentElement;
   root.classList.add('js');
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 3D Retro Workstation Onload Intro ---------- */
+  (function () {
+    var loader = document.getElementById('intro-loader');
+    var skipBtn = document.getElementById('intro-skip');
+    if (!loader || reducedMotion) {
+      root.setAttribute('data-intro', 'off');
+      return;
+    }
+    var finished = false;
+    function finishIntro() {
+      if (finished) return;
+      finished = true;
+      root.setAttribute('data-intro', 'done');
+      setTimeout(function () { root.setAttribute('data-intro', 'off'); }, 700);
+    }
+    var timer = setTimeout(finishIntro, 2150);
+    if (skipBtn) skipBtn.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
+    loader.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
+    document.addEventListener('keydown', function onIntroKey(e) {
+      if (finished) { document.removeEventListener('keydown', onIntroKey); return; }
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        clearTimeout(timer);
+        finishIntro();
+      }
+    });
+  })();
 
   /* ---------- Theme toggle ---------- */
   var themeBtn = document.getElementById('theme-toggle');
   function currentTheme() {
-    var set = root.getAttribute('data-theme');
-    if (set) return set;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return root.getAttribute('data-theme') || 'dark';
   }
   function labelThemeButton() {
     if (themeBtn) themeBtn.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -23,11 +50,96 @@
       var next = currentTheme() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       labelThemeButton();
-      try { localStorage.setItem('theme', next); } catch (e) { /* no storage: theme lasts this visit */ }
+      try { localStorage.setItem('theme', next); } catch (e) {}
     });
   }
 
-  /* ---------- Mobile menu ---------- */
+  /* ---------- Ambient Signal-Ripple Canvas ---------- */
+  (function () {
+    var canvas = document.getElementById('ambient-canvas');
+    if (!canvas || reducedMotion) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var particles = [];
+    var ripples = [];
+    var colors = ['69, 211, 160', '242, 180, 78', '154, 159, 255'];
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    for (var i = 0; i < 18; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: 1.5 + Math.random() * 1.5,
+        c: colors[i % colors.length]
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      ripples.push({ x: e.clientX, y: e.clientY, r: 4, max: 140, a: 0.38, c: colors[Math.floor(Math.random() * colors.length)] });
+    });
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = w; else if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h; else if (p.y > h) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + p.c + ', 0.25)';
+        ctx.fill();
+      }
+      for (var j = ripples.length - 1; j >= 0; j--) {
+        var rp = ripples[j];
+        rp.r += 2.6;
+        rp.a *= 0.96;
+        if (rp.r >= rp.max || rp.a < 0.02) { ripples.splice(j, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(' + rp.c + ', ' + rp.a.toFixed(3) + ')';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---------- Tactile Contact Menu + Keyboard Shortcuts ---------- */
+  var cmBtn = document.getElementById('contact-menu-btn');
+  var cmMenu = document.getElementById('contact-menu');
+  function setContactMenu(open) {
+    if (!cmBtn || !cmMenu) return;
+    cmMenu.hidden = !open;
+    cmBtn.setAttribute('aria-expanded', String(open));
+  }
+  if (cmBtn && cmMenu) {
+    cmBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setContactMenu(cmMenu.hidden);
+    });
+    document.addEventListener('click', function (e) {
+      if (!cmMenu.hidden && !cmMenu.contains(e.target) && e.target !== cmBtn) setContactMenu(false);
+    });
+    cmMenu.addEventListener('click', function () { setContactMenu(false); });
+  }
+
+  /* ---------- Mobile Menu ---------- */
   var menuBtn = document.getElementById('menu-toggle');
   var nav = document.getElementById('site-nav');
   function setMenu(open) {
@@ -40,12 +152,9 @@
   if (menuBtn && nav) {
     menuBtn.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
-    });
   }
 
-  /* ---------- Header border + reading progress ---------- */
+  /* ---------- Header Border + Reading Progress ---------- */
   var progressBar = document.getElementById('read-progress-bar');
   function onScroll() {
     var y = window.scrollY;
@@ -59,12 +168,19 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* ---------- Active nav link + reveal ---------- */
-  var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
-  var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-    .filter(Boolean);
+  /* ---------- Interactive ~/experience Terminal Tree ---------- */
+  document.querySelectorAll('.tree-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      var kids = btn.parentElement.querySelector('.tree-children');
+      if (kids) kids.hidden = open;
+    });
+  });
 
+  /* ---------- Active Nav Spy + Scroll Blur-to-Sharp Reveal ---------- */
+  var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -78,22 +194,310 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
 
-    var revealer = new IntersectionObserver(function (entries) {
+    var revealObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          revealer.unobserve(entry.target);
+          entry.target.classList.add('is-in');
+          revealObs.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.case, .principles li, .tl-item, .core-card, .eco-group').forEach(function (el) {
+    }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
+
+    document.querySelectorAll('.principles li, .tl-item, .core-card, .eco-group').forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
-      el.classList.add('reveal');
-      revealer.observe(el);
+      el.classList.add('pv-reveal');
+      revealObs.observe(el);
     });
   }
 
-  /* ---------- Copy email (hero + contact card) ---------- */
+  /* ---------- 3D Coverflow Stage & Tactile Metallic Slider (Work only) ---------- */
+  var cfWrap = document.getElementById('coverflow-wrap');
+  var cfStage = document.getElementById('coverflow-stage');
+  var cfCards = Array.prototype.slice.call(document.querySelectorAll('.cf-card'));
+  var cfTicks = Array.prototype.slice.call(document.querySelectorAll('.cf-tick'));
+  var cfThumb = document.getElementById('cf-thumb');
+  var cfSlider = document.getElementById('cf-slider');
+  var activeIdx = 0;
+
+  function renderCoverflow(idx, dragging) {
+    var clamped = Math.max(0, Math.min(cfCards.length - 1, idx));
+    if (!dragging) activeIdx = clamped;
+    var mobile = window.innerWidth <= 720;
+    var stepX = mobile ? 260 : 350;
+
+    cfCards.forEach(function (card, i) {
+      var diff = i - clamped;
+      var abs = Math.abs(diff);
+      var tx = diff * stepX;
+      var tz = -abs * (mobile ? 80 : 110);
+      var ry = diff === 0 ? 0 : Math.max(-28, Math.min(28, -diff * 22));
+      var blur = abs < 0.05 ? 0 : Math.min(3.5, abs * 1.8);
+      var op = abs > 2.2 ? 0 : Math.max(0.45, 1 - abs * 0.28);
+
+      card.classList.toggle('is-dragging', !!dragging);
+      card.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, 0, ' + tz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+      card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+      card.style.opacity = op.toFixed(2);
+      card.style.zIndex = String(10 - Math.round(abs));
+      card.classList.toggle('is-center', abs < 0.35);
+    });
+
+    var nearest = Math.round(clamped);
+    cfTicks.forEach(function (t, i) { t.classList.toggle('is-active', i === nearest); });
+    if (cfThumb) {
+      cfThumb.classList.toggle('is-dragging', !!dragging);
+      var w = cfTicks[0] ? cfTicks[0].getBoundingClientRect().width || 52 : 52;
+      cfThumb.style.transform = 'translateX(' + (clamped * w).toFixed(1) + 'px)';
+    }
+    if (cfSlider) cfSlider.setAttribute('aria-valuenow', String(nearest));
+  }
+
+  if (cfWrap && cfCards.length) {
+    cfWrap.hidden = false;
+    renderCoverflow(0, false);
+    window.addEventListener('resize', function () { renderCoverflow(activeIdx, false); }, { passive: true });
+
+    var didDrag = false;
+
+    cfCards.forEach(function (card, i) {
+      var body = card.querySelector('.cf-card-body');
+      card.addEventListener('mousemove', function (e) {
+        if (i !== activeIdx || !body) return;
+        var rect = body.getBoundingClientRect();
+        body.style.setProperty('--gx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+        body.style.setProperty('--gy', ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('click', function (e) {
+        if (didDrag) { e.preventDefault(); return; }
+        if (i !== activeIdx) {
+          e.preventDefault();
+          renderCoverflow(i, false);
+          return;
+        }
+        var caseId = card.getAttribute('data-case');
+        if (caseId) openCaseModal(caseId);
+      });
+    });
+
+    cfTicks.forEach(function (t) {
+      t.addEventListener('click', function () {
+        if (!didDrag) renderCoverflow(parseInt(t.getAttribute('data-goto'), 10), false);
+      });
+    });
+    var prevBtn = document.getElementById('cf-prev');
+    var nextBtn = document.getElementById('cf-next');
+    if (prevBtn) prevBtn.addEventListener('click', function () { renderCoverflow(activeIdx - 1, false); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { renderCoverflow(activeIdx + 1, false); });
+
+    if (cfStage) {
+      var startX = null;
+      var liveIdx = 0;
+      cfStage.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (!e.target.closest('button, a')) e.preventDefault();
+        startX = e.clientX;
+        liveIdx = activeIdx;
+        didDrag = false;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 6) didDrag = true;
+        var stepX = window.innerWidth <= 720 ? 220 : 300;
+        liveIdx = Math.max(0, Math.min(cfCards.length - 1, activeIdx - (dx / stepX)));
+        renderCoverflow(liveIdx, true);
+      });
+      function finishStageDrag() {
+        if (startX === null) return;
+        startX = null;
+        renderCoverflow(Math.round(liveIdx), false);
+        setTimeout(function () { didDrag = false; }, 50);
+      }
+      window.addEventListener('pointerup', finishStageDrag);
+      window.addEventListener('pointercancel', finishStageDrag);
+
+      // Horizontal trackpad / mouse-pad two-finger swipe (leaves vertical page scroll intact)
+      var cfWheelSnap = null;
+      cfStage.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 1) return;
+        e.preventDefault();
+        activeIdx = Math.max(0, Math.min(cfCards.length - 1, activeIdx + e.deltaX * 0.0045));
+        renderCoverflow(activeIdx, true);
+        clearTimeout(cfWheelSnap);
+        cfWheelSnap = setTimeout(function () { renderCoverflow(Math.round(activeIdx), false); }, 140);
+      }, { passive: false });
+
+      cfStage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); renderCoverflow(activeIdx + 1, false); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); renderCoverflow(activeIdx - 1, false); }
+        else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          var id = cfCards[activeIdx].getAttribute('data-case');
+          if (id) openCaseModal(id);
+        }
+      });
+    }
+
+    if (cfSlider) {
+      var sliderActive = false;
+      var sliderStartX = 0;
+      function scrubSlider(clientX, snap) {
+        var rect = cfSlider.getBoundingClientRect();
+        var pad = 4;
+        var tickW = cfTicks[0] ? cfTicks[0].getBoundingClientRect().width : 52;
+        var usable = rect.width - pad * 2 - tickW;
+        var rel = usable > 0 ? (clientX - rect.left - pad - tickW / 2) / usable : 0;
+        var vIdx = Math.max(0, Math.min(cfCards.length - 1, rel * (cfCards.length - 1)));
+        renderCoverflow(snap ? Math.round(vIdx) : vIdx, !snap);
+      }
+      cfSlider.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        sliderActive = true;
+        sliderStartX = e.clientX;
+        didDrag = false;
+        if (cfSlider.setPointerCapture) cfSlider.setPointerCapture(e.pointerId);
+      });
+      cfSlider.addEventListener('pointermove', function (e) {
+        if (!sliderActive) return;
+        if (Math.abs(e.clientX - sliderStartX) > 4) didDrag = true;
+        if (didDrag) scrubSlider(e.clientX, false);
+      });
+      function finishSlider(e) {
+        if (!sliderActive) return;
+        sliderActive = false;
+        if (didDrag) scrubSlider(e.clientX, true);
+        setTimeout(function () { didDrag = false; }, 50);
+      }
+      cfSlider.addEventListener('pointerup', finishSlider);
+      cfSlider.addEventListener('pointercancel', finishSlider);
+    }
+  }
+
+  /* ---------- Interactive Architecture Diagram Inspector ---------- */
+  function wireDiagrams(scope) {
+    (scope || document).querySelectorAll('.diagram').forEach(function (diagram) {
+      var nodes = Array.prototype.slice.call(diagram.querySelectorAll('.dg-node[data-spec]'));
+      var inspector = diagram.querySelector('.dg-inspector');
+      if (!nodes.length || !inspector) return;
+      nodes.forEach(function (node) {
+        node.addEventListener('click', function () {
+          var wasSelected = node.classList.contains('is-selected');
+          nodes.forEach(function (n) { n.classList.remove('is-selected'); });
+          if (wasSelected) {
+            inspector.textContent = 'Select any layer above to inspect its responsibility.';
+            inspector.classList.remove('has-spec');
+          } else {
+            node.classList.add('is-selected');
+            inspector.textContent = node.getAttribute('data-spec');
+            inspector.classList.add('has-spec');
+          }
+        });
+      });
+    });
+  }
+  wireDiagrams(document);
+
+  /* ---------- Depth-of-Field Case Study Modal (.pv) ---------- */
+  var pv = document.getElementById('pv');
+  var pvBody = document.getElementById('pv-body');
+  var pvScroll = document.getElementById('pv-scroll');
+  var pvCrumbs = document.getElementById('pv-crumbs');
+  var pvClose = document.getElementById('pv-close');
+  var pvBackdrop = document.getElementById('pv-backdrop');
+  var pageShell = document.getElementById('page-shell');
+  var lastTrigger = null;
+
+  var movedNode = null;
+  var movedPlaceholder = null;
+
+  function openCaseModal(caseId) {
+    if (!pv || !pvBody) return;
+    lastTrigger = document.activeElement;
+    pvBody.innerHTML = '';
+
+    if (caseId === 'approach') {
+      var app = document.getElementById('approach');
+      var skl = document.getElementById('skills');
+      if (app) { var c1 = app.cloneNode(true); c1.removeAttribute('id'); pvBody.appendChild(c1); }
+      if (skl) { var c2 = skl.cloneNode(true); c2.removeAttribute('id'); pvBody.appendChild(c2); wireToolkit(c2); }
+      if (pvCrumbs) pvCrumbs.textContent = '~/approach-and-toolkit';
+    } else if (caseId === 'contact') {
+      var cnt = document.getElementById('contact');
+      if (cnt) {
+        movedPlaceholder = document.createComment('contact-placeholder');
+        cnt.parentNode.insertBefore(movedPlaceholder, cnt);
+        movedNode = cnt;
+        pvBody.appendChild(cnt);
+      }
+      if (pvCrumbs) pvCrumbs.textContent = '~/contact';
+    } else {
+      var src = document.getElementById(caseId);
+      if (!src) return;
+      var clone = src.cloneNode(true);
+      clone.removeAttribute('id');
+      pvBody.appendChild(clone);
+      wireDiagrams(pvBody);
+      var h3 = clone.querySelector('h3');
+      if (pvCrumbs) pvCrumbs.textContent = '~/work/' + (h3 ? h3.textContent.trim().toLowerCase().replace(/\s+/g, '-') : caseId);
+    }
+
+    if (pageShell) pageShell.classList.add('is-blurred');
+    pv.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (pvScroll) pvScroll.scrollTop = 0;
+
+    // Staggered blur-to-sharp reveal inside modal
+    var blocks = pvBody.querySelectorAll('.case-head, .psr > div, .decisions li, .diagram, .ws-features li, .case-foot, .earlier-list li, .principles li, .core-card, .eco-group, .contact-card');
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      var modalObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            modalObs.unobserve(en.target);
+          }
+        });
+      }, { root: pvScroll, threshold: 0.06 });
+      blocks.forEach(function (b, idx) {
+        b.classList.add('pv-reveal');
+        b.style.transitionDelay = Math.min(idx * 40, 260) + 'ms';
+        modalObs.observe(b);
+      });
+    }
+    if (pvClose) pvClose.focus();
+  }
+
+  function closeCaseModal() {
+    if (!pv || pv.hidden) return;
+    if (movedNode && movedPlaceholder && movedPlaceholder.parentNode) {
+      movedPlaceholder.parentNode.insertBefore(movedNode, movedPlaceholder);
+      movedPlaceholder.parentNode.removeChild(movedPlaceholder);
+      movedNode = null;
+      movedPlaceholder = null;
+    }
+    pv.hidden = true;
+    if (pageShell) pageShell.classList.remove('is-blurred');
+    document.body.style.overflow = '';
+    if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+  }
+
+  if (pvClose) pvClose.addEventListener('click', closeCaseModal);
+  if (pvBackdrop) pvBackdrop.addEventListener('click', closeCaseModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (pv && !pv.hidden) closeCaseModal();
+      else if (cmMenu && !cmMenu.hidden) setContactMenu(false);
+      else if (root.classList.contains('menu-open')) { setMenu(false); if (menuBtn) menuBtn.focus(); }
+      return;
+    }
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (!e.metaKey && !e.ctrlKey && !e.altKey) {
+      var k = e.key.toLowerCase();
+      var shortcutItem = cmMenu && cmMenu.querySelector('[data-shortcut="' + k + '"]');
+      if (shortcutItem && (!pv || pv.hidden)) shortcutItem.click();
+    }
+  });
+
+  /* ---------- Copy Email (hero + contact menu + contact card) ---------- */
   var copyButtons = Array.prototype.slice.call(document.querySelectorAll('.copy-email-btn'));
   var copyStatus = document.getElementById('copy-status');
   copyButtons.forEach(function (btn) {
@@ -103,8 +507,9 @@
       function done(ok) {
         if (copyStatus) copyStatus.textContent = ok ? 'Email address copied.' : 'Couldn’t copy. The address is ' + email + '.';
         if (ok && label) {
+          var prev = label.textContent;
           label.textContent = 'Copied';
-          setTimeout(function () { label.textContent = 'Copy email'; }, 2000);
+          setTimeout(function () { label.textContent = prev; }, 2000);
         }
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -115,34 +520,14 @@
     });
   });
 
-  /* ---------- Interactive architecture diagram inspector ---------- */
-  document.querySelectorAll('.diagram').forEach(function (diagram) {
-    var nodes = Array.prototype.slice.call(diagram.querySelectorAll('.dg-node[data-spec]'));
-    var inspector = diagram.querySelector('.dg-inspector');
-    if (!nodes.length || !inspector) return;
-
-    nodes.forEach(function (node) {
-      node.addEventListener('click', function () {
-        var wasSelected = node.classList.contains('is-selected');
-        nodes.forEach(function (n) { n.classList.remove('is-selected'); });
-        if (wasSelected) {
-          inspector.textContent = 'Select any layer above to inspect its responsibility.';
-          inspector.classList.remove('has-spec');
-        } else {
-          node.classList.add('is-selected');
-          inspector.textContent = node.getAttribute('data-spec');
-          inspector.classList.add('has-spec');
-        }
-      });
-    });
-  });
-
-  /* ---------- Toolkit: filter tools by project (dims, never reflows) ---------- */
-  var tkFilter = document.querySelector('.tk-filter');
-  if (tkFilter) {
-    var tkItems = Array.prototype.slice.call(document.querySelectorAll('#skills [data-projects]'));
+  /* ---------- Toolkit: filter tools by project ---------- */
+  function wireToolkit(scope) {
+    var rootEl = scope || document;
+    var tkFilter = rootEl.querySelector('.tk-filter');
+    if (!tkFilter) return;
+    var tkItems = Array.prototype.slice.call(rootEl.querySelectorAll('[data-projects]'));
     var tkButtons = Array.prototype.slice.call(tkFilter.querySelectorAll('.tk-btn'));
-    var tkStatus = document.getElementById('tk-status');
+    var tkStatus = rootEl.querySelector('.tk-status');
     tkFilter.hidden = false;
 
     var applyFilter = function (key) {
@@ -167,6 +552,7 @@
     });
     applyFilter('all');
   }
+  wireToolkit(document.getElementById('skills'));
 
   /* ---------- Contact form (PHP endpoint on Hostinger; mailto fallback) ---------- */
   var form = document.getElementById('contact-form');
@@ -175,7 +561,7 @@
     var submitBtn = form.querySelector('.cf-submit');
     var submitLabel = form.querySelector('.cf-submit-label');
     var endpoint = (form.getAttribute('data-endpoint') || '').trim();
-    var hasEndpoint = /^https:\/\//.test(endpoint);  // "[CONTACT_API_URL]" means not configured yet
+    var hasEndpoint = /^https:\/\//.test(endpoint);
     var mailto = form.getAttribute('data-mailto');
     var fields = {
       name: form.elements.name,
@@ -205,7 +591,6 @@
       var body = fields.message.value.trim() + '\n\n— ' + fields.name.value.trim() + ' (' + fields.email.value.trim() + ')';
       return 'mailto:' + mailto + '?subject=' + encodeURIComponent(form.elements.topic.value + ' — from your portfolio') + '&body=' + encodeURIComponent(body);
     };
-    // Status text is built with DOM nodes, never innerHTML, so nothing typed into the form can become markup.
     var status = function (kind, text, withMailLink) {
       cfStatus.className = 'cf-status' + (kind ? ' is-' + kind : '');
       cfStatus.textContent = text || '';
@@ -232,11 +617,8 @@
         if (msg && !first) first = fields[k];
       });
       if (first) { first.focus(); status(null, ''); return; }
-
-      if (form.elements.botcheck.checked) return;  // bot: drop silently
-
+      if (form.elements.botcheck.checked) return;
       if (!hasEndpoint) {
-        // Endpoint not configured yet: hand the message to the visitor's email app.
         window.location.href = mailtoHref();
         status('ok', 'Your email app should open with the message filled in. If it doesn’t, write to ' + mailto + '.');
         return;

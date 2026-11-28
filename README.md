@@ -1,6 +1,6 @@
 # Portfolio Website - B.M. Khashrul Alam
 
-A modern, responsive portfolio website showcasing backend engineering expertise in E-Commerce platforms, ERP systems, Laravel, Microservices, and AI Integration.
+A modern, responsive portfolio website showcasing full-stack (backend-focused) engineering expertise in E-Commerce platforms, ERP systems, Laravel, Microservices, and AI Integration.
 
 ## 🚀 Features
 

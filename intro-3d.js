@@ -1,0 +1,366 @@
+// Real 3D WebGL Retro CRT Workstation Intro (Three.js)
+// Renders a matte desk, 3D CRT monitor with live glowing portfolio screen,
+// cascading TKL mechanical keyboard keycaps, and 2-button retro mouse.
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+(function () {
+  var root = document.documentElement;
+  if (root.getAttribute('data-intro') !== 'on') return;
+  var canvas = document.getElementById('intro-3d');
+  var loader = document.getElementById('intro-loader');
+  if (!canvas || !loader) return;
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  } catch (e) {
+    return;
+  }
+
+  // Hide CSS fallback once WebGL is ready
+  var fallback = loader.querySelector('.crt-desk');
+  if (fallback) fallback.style.display = 'none';
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x13151a);
+  scene.fog = new THREE.FogExp2(0x13151a, 0.045);
+
+  var camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 40);
+  camera.position.set(-1.5, 2.35, 3.7);
+  camera.lookAt(0, 0.45, 0.35);
+
+  // Studio Lighting
+  scene.add(new THREE.AmbientLight(0xd8e0ec, 0.55));
+  var keyLight = new THREE.DirectionalLight(0xfff6ea, 1.85);
+  keyLight.position.set(4.5, 7.5, 5.2);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 20;
+  keyLight.shadow.camera.left = -5;
+  keyLight.shadow.camera.right = 5;
+  keyLight.shadow.camera.top = 5;
+  keyLight.shadow.camera.bottom = -5;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  var rimLight = new THREE.DirectionalLight(0x7aa2ff, 0.65);
+  rimLight.position.set(-5, 4, -4);
+  scene.add(rimLight);
+
+  var screenGlow = new THREE.PointLight(0x45d3a0, 0.45, 4);
+  screenGlow.position.set(0, 1.35, 0.8);
+  scene.add(screenGlow);
+
+  // Materials
+  var deskMat = new THREE.MeshStandardMaterial({ color: 0x181a20, roughness: 0.88, metalness: 0.05 });
+  var plasticLight = new THREE.MeshStandardMaterial({ color: 0xbec3cb, roughness: 0.44, metalness: 0.06 });
+  var plasticMid = new THREE.MeshStandardMaterial({ color: 0x8f96a0, roughness: 0.5, metalness: 0.08 });
+  var plasticDark = new THREE.MeshStandardMaterial({ color: 0x20242b, roughness: 0.65, metalness: 0.1 });
+  var keyLightMat = new THREE.MeshStandardMaterial({ color: 0xd9dde3, roughness: 0.42, metalness: 0.04 });
+  var keyDarkMat = new THREE.MeshStandardMaterial({ color: 0x676d78, roughness: 0.48, metalness: 0.06 });
+  var metalMat = new THREE.MeshStandardMaterial({ color: 0xd6dbe2, roughness: 0.25, metalness: 0.82 });
+
+  // Matte Desk
+  var desk = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), deskMat);
+  desk.rotation.x = -Math.PI / 2;
+  desk.receiveShadow = true;
+  scene.add(desk);
+
+  // Helper: RGB Badge
+  function addRgbBadge(parent, x, y, z, scale) {
+    var s = scale || 1;
+    var g = new THREE.Group();
+    [0xe5534b, 0x45d3a0, 0x4d88ff].forEach(function (hex, idx) {
+      var m = new THREE.Mesh(
+        new THREE.BoxGeometry(0.065 * s, 0.045 * s, 0.018 * s),
+        new THREE.MeshStandardMaterial({ color: hex, roughness: 0.35 })
+      );
+      m.position.x = (idx - 1) * 0.07 * s;
+      g.add(m);
+    });
+    g.position.set(x, y, z);
+    parent.add(g);
+    return g;
+  }
+
+  // Live Portfolio Screen Texture
+  var scrCanvas = document.createElement('canvas');
+  scrCanvas.width = 512;
+  scrCanvas.height = 360;
+  var sctx = scrCanvas.getContext('2d');
+  var scrTex = new THREE.CanvasTexture(scrCanvas);
+  function drawScreen(progress) {
+    sctx.fillStyle = '#070a0e';
+    sctx.fillRect(0, 0, 512, 360);
+    // Dot matrix
+    sctx.fillStyle = '#141922';
+    for (var x = 8; x < 512; x += 16) {
+      for (var y = 8; y < 360; y += 16) sctx.fillRect(x, y, 1.5, 1.5);
+    }
+    if (progress > 0.25) {
+      var a = Math.min(1, (progress - 0.25) * 2.2);
+      sctx.globalAlpha = a;
+      // Top pill
+      sctx.fillStyle = '#12151c';
+      sctx.fillRect(28, 22, 84, 22);
+      sctx.fillStyle = '#45d3a0';
+      sctx.beginPath(); sctx.arc(42, 33, 4, 0, Math.PI * 2); sctx.fill();
+      sctx.fillStyle = '#e8ebef';
+      sctx.font = '600 11px monospace';
+      sctx.fillText('contact', 54, 37);
+
+      // Avatar + Name
+      var grad = sctx.createLinearGradient(28, 70, 74, 116);
+      grad.addColorStop(0, '#45d3a0'); grad.addColorStop(1, '#4d88ff');
+      sctx.fillStyle = grad;
+      sctx.beginPath(); sctx.arc(52, 92, 22, 0, Math.PI * 2); sctx.fill();
+
+      sctx.fillStyle = '#e8ebef';
+      sctx.font = '700 20px sans-serif';
+      sctx.fillText('B.M. Khashrul Alam', 88, 88);
+      sctx.fillStyle = '#8c95a1';
+      sctx.font = '500 13px monospace';
+      sctx.fillText('Full-Stack Engineer · Dhaka', 88, 110);
+
+      // Bio line + chips
+      sctx.fillStyle = '#c3c9d1';
+      sctx.font = '400 13px sans-serif';
+      sctx.fillText('Platforms that move money, power & people.', 28, 152);
+
+      // Experience tree
+      sctx.fillStyle = '#45d3a0';
+      sctx.font = '500 12px monospace';
+      sctx.fillText('~/experience', 28, 196);
+      sctx.fillStyle = '#9aa3b0';
+      sctx.fillText('├── ssl-wireless/     2021–now', 28, 220);
+      sctx.fillText('├── zcommerz/         GraphQL · 35 mod', 28, 242);
+      sctx.fillText('└── idcol-drs/        Solar · Modular', 28, 264);
+
+      // Bottom slider preview
+      sctx.fillStyle = '#151920';
+      sctx.fillRect(156, 308, 200, 24);
+      sctx.fillStyle = '#45d3a0';
+      sctx.fillRect(162, 312, 42, 16);
+      sctx.globalAlpha = 1;
+    }
+    // Scanlines
+    sctx.fillStyle = 'rgba(0,0,0,0.22)';
+    for (var sy = 0; sy < 360; sy += 4) sctx.fillRect(0, sy, 512, 1.5);
+    scrTex.needsUpdate = true;
+  }
+  drawScreen(0);
+
+  // 1. 3D CRT Monitor
+  var monitor = new THREE.Group();
+  monitor.position.set(-0.2, 0, -0.95);
+  scene.add(monitor);
+
+  var frontBody = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.05, 0.72), plasticLight);
+  frontBody.position.set(0, 1.06, 0);
+  frontBody.castShadow = true;
+  frontBody.receiveShadow = true;
+  monitor.add(frontBody);
+
+  var rearBody = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.68, 1.05), plasticMid);
+  rearBody.position.set(0, 1.02, -0.78);
+  rearBody.castShadow = true;
+  monitor.add(rearBody);
+
+  // Recessed screen bezel
+  var bezel = new THREE.Mesh(new THREE.BoxGeometry(2.14, 1.32, 0.08), plasticDark);
+  bezel.position.set(0, 1.3, 0.34);
+  monitor.add(bezel);
+
+  var screenMat = new THREE.MeshStandardMaterial({
+    map: scrTex, emissive: 0xffffff, emissiveMap: scrTex, emissiveIntensity: 0.9, roughness: 0.18, metalness: 0.1
+  });
+  var screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.98, 1.18), screenMat);
+  screenMesh.position.set(0, 1.3, 0.385);
+  monitor.add(screenMesh);
+
+  // Lower control strip: speaker vents, 3 buttons, tuning bar, knob, RGB
+  for (var v = 0; v < 7; v++) {
+    var vent = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.34, 0.03), plasticDark);
+    vent.position.set(-1.05 + v * 0.055, 0.34, 0.36);
+    monitor.add(vent);
+  }
+  for (var b = 0; b < 3; b++) {
+    var sw = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.16, 0.05), keyLightMat);
+    sw.position.set(-0.56 + b * 0.1, 0.34, 0.37);
+    sw.castShadow = true;
+    monitor.add(sw);
+  }
+  var tuningSlot = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.14, 0.04), plasticDark);
+  tuningSlot.position.set(0.12, 0.34, 0.355);
+  monitor.add(tuningSlot);
+  var tuningBar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.44, 16), keyLightMat);
+  tuningBar.rotation.z = Math.PI / 2;
+  tuningBar.position.set(0.12, 0.34, 0.38);
+  monitor.add(tuningBar);
+
+  var knobSocket = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.04), plasticDark);
+  knobSocket.position.set(0.84, 0.32, 0.355);
+  monitor.add(knobSocket);
+  var knob = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.09, 0.1, 24), metalMat);
+  knob.rotation.x = Math.PI / 2;
+  knob.position.set(0.84, 0.32, 0.40);
+  knob.castShadow = true;
+  monitor.add(knob);
+
+  addRgbBadge(monitor, 0.12, 0.16, 0.375, 1.0);
+
+  // 2. 3D Tenkeyless (TKL) Mechanical Keyboard
+  var kb = new THREE.Group();
+  kb.position.set(-0.28, 0.07, 0.72);
+  kb.rotation.x = 0.08;
+  scene.add(kb);
+
+  var kbBase = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.14, 1.06), plasticLight);
+  kbBase.castShadow = true;
+  kbBase.receiveShadow = true;
+  kb.add(kbBase);
+
+  var kbWell = new THREE.Mesh(new THREE.BoxGeometry(2.44, 0.04, 0.88), plasticDark);
+  kbWell.position.set(0, 0.065, -0.02);
+  kb.add(kbWell);
+
+  addRgbBadge(kb, 0.82, 0.01, 0.535, 0.85);
+
+  // Individual 3D cascading keycaps
+  var keycaps = [];
+  var rows = 5;
+  var cols = 14;
+  for (var r = 0; r < rows; r++) {
+    for (var c = 0; c < cols; c++) {
+      // Skip spacebar slots
+      if (r === 4 && c >= 4 && c <= 7) {
+        if (c !== 4) continue;
+      }
+      var isSpace = (r === 4 && c === 4);
+      var wKey = isSpace ? 0.62 : 0.138;
+      var isDark = (r === 0 || c === 0 || c >= 11 || r === 4) && !isSpace;
+      var kMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(wKey, 0.065, 0.135),
+        isDark ? keyDarkMat : keyLightMat
+      );
+      var kx = -1.08 + c * 0.164 + (isSpace ? 0.24 : 0);
+      var kz = -0.35 + r * 0.165;
+      var targetY = 0.115;
+      kMesh.position.set(kx, targetY + 0.55, kz);
+      kMesh.scale.set(0.8, 0.8, 0.8);
+      kMesh.visible = false;
+      kMesh.castShadow = true;
+      kb.add(kMesh);
+      keycaps.push({
+        mesh: kMesh,
+        targetY: targetY,
+        delay: (r * 0.14) + (c * 0.022)
+      });
+    }
+  }
+
+  // 3. 3D Retro 2-Button Mouse
+  var mouse = new THREE.Group();
+  mouse.position.set(1.52, 0.08, 0.85);
+  scene.add(mouse);
+
+  var mouseBody = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.88), plasticLight);
+  mouseBody.castShadow = true;
+  mouseBody.receiveShadow = true;
+  mouse.add(mouseBody);
+
+  var mLeft = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.34), keyDarkMat);
+  mLeft.position.set(-0.125, 0.085, -0.22);
+  mLeft.castShadow = true;
+  mouse.add(mLeft);
+
+  var mRight = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.34), keyDarkMat);
+  mRight.position.set(0.125, 0.085, -0.22);
+  mRight.castShadow = true;
+  mouse.add(mRight);
+
+  addRgbBadge(mouse, 0, -0.02, 0.445, 0.72);
+
+  // Resize handler
+  function onResize() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+  window.addEventListener('resize', onResize, { passive: true });
+
+  // Animation loop
+  var startTime = performance.now();
+  var running = true;
+  var diving = false;
+  var diveStart = 0;
+
+  // Listen for intro completion to trigger dive into CRT screen
+  var obs = new MutationObserver(function () {
+    var st = root.getAttribute('data-intro');
+    if (st === 'done' && !diving) {
+      diving = true;
+      diveStart = performance.now();
+    } else if (st === 'off') {
+      running = false;
+      obs.disconnect();
+      window.removeEventListener('resize', onResize);
+      renderer.dispose();
+    }
+  });
+  obs.observe(root, { attributes: true, attributeFilter: ['data-intro'] });
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animate(now) {
+    if (!running) return;
+    var elapsed = (now - startTime) / 1000;
+
+    // Cascade keycaps
+    for (var i = 0; i < keycaps.length; i++) {
+      var kc = keycaps[i];
+      var kt = Math.max(0, Math.min(1, (elapsed - kc.delay) / 0.28));
+      if (kt > 0) {
+        kc.mesh.visible = true;
+        var e = easeOutCubic(kt);
+        kc.mesh.position.y = kc.targetY + (1 - e) * 0.55;
+        var sc = 0.8 + 0.2 * e;
+        kc.mesh.scale.set(sc, sc, sc);
+      }
+    }
+
+    // Update CRT screen
+    drawScreen(Math.min(1, elapsed / 1.5));
+
+    if (!diving) {
+      var camT = easeOutCubic(Math.min(1, elapsed / 1.65));
+      camera.position.set(
+        -1.5 + camT * 3.8,
+        2.35 + camT * 0.55,
+        3.7 + camT * 0.9
+      );
+      camera.lookAt(-0.1, 0.55 + camT * 0.2, -0.15);
+    } else {
+      var dt = Math.min(1, (now - diveStart) / 650);
+      var de = easeOutCubic(dt);
+      camera.position.set(
+        2.3 + de * (-0.2 - 2.3),
+        2.9 + de * (1.3 - 2.9),
+        4.6 + de * (0.25 - 4.6)
+      );
+      camera.lookAt(-0.2, 1.3, -0.95);
+    }
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+})();

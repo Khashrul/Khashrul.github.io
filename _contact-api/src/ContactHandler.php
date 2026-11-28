@@ -15,7 +15,7 @@ final class ContactHandler
     public const TOPICS = [
         'Platform architecture',
         'Payment & API integrations',
-        'Senior backend or lead role',
+        'Senior full-stack or lead role',
         'Something else',
     ];
 
