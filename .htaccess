@@ -1,0 +1,8 @@
+# Used only when this repo is deployed to Hostinger (GitHub Pages ignores this file).
+# Hostinger's Git deploy clones the whole repository into the web root, .git included.
+# Never serve repository internals, dotfiles or the PHP API source from the main site.
+Options -Indexes
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.(env|gitignore|htaccess)
+RedirectMatch 404 ^/_contact-api(/|$)
+RedirectMatch 404 \.(md|lock|json)$

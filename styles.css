@@ -729,3 +729,18 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   .cf-submit { width: 100%; }
   .contact-direct .contact-actions .btn { width: auto; }
 }
+
+/* Browser autofill paints its own background; keep the card's colours instead. */
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--inv-ink);
+  caret-color: var(--inv-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--inv-bg) inset;
+  box-shadow: 0 0 0 1000px var(--inv-bg) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+.contact-form input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--inv-bg) inset, 0 0 0 3px rgba(69, 211, 160, .22);
+  box-shadow: 0 0 0 1000px var(--inv-bg) inset, 0 0 0 3px rgba(69, 211, 160, .22);
+}
