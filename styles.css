@@ -97,7 +97,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .btn-sm { padding: 9px 16px; min-height: 38px; font-size: 14px; }
 .btn-lg { padding: 17px 26px; min-height: 54px; font-size: 16px; }
 .btn-primary { background: var(--ink); color: var(--bg); }
-.btn-primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--accent)); }
+.btn-primary:hover { background: var(--ink-2); background: color-mix(in srgb, var(--ink) 86%, var(--accent)); }
 .btn-ghost { border-color: var(--line-strong); color: var(--ink); background: var(--surface); }
 .btn-ghost:hover { border-color: var(--ink); }
 .btn-invert { background: var(--inv-ink); color: var(--inv-bg); }
@@ -131,6 +131,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 /* ---------------- Header ---------------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
+  background: var(--bg); /* fallback: older iOS Safari and Samsung Internet lack color-mix() */
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: saturate(1.5) blur(12px); -webkit-backdrop-filter: saturate(1.5) blur(12px);
   border-bottom: 1px solid transparent; transition: border-color .2s ease;
@@ -216,7 +217,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 .ctab-solar { --c: var(--solar-fill); --c-soft: var(--solar-soft); }
 .ctab-ws { --c: var(--ws); --c-soft: var(--ws-soft); }
-.ctab:hover { border-color: var(--line-strong); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.ctab:hover { border-color: var(--line-strong); background: var(--surface); background: color-mix(in srgb, var(--surface) 55%, transparent); }
 .ctab[aria-selected="true"] { background: var(--surface); border-color: var(--line-strong); box-shadow: var(--shadow); }
 .ctab::before { content: ""; position: absolute; left: 18px; right: 18px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--c); transform: scaleX(0); transition: transform .25s ease; }
 .ctab[aria-selected="true"]::before { transform: scaleX(1); }
@@ -620,3 +621,20 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 /* the project link sits on its own line, so no dangling separator before it */
 .case-meta span:has(.meta-link) { flex-basis: 100%; }
 .case-meta span:has(+ span .meta-link)::after { content: none; }
+
+/* Phones: the three project tabs fit side by side instead of scrolling off screen. */
+@media (max-width: 720px) {
+  .case-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 0 0 12px; padding: 0; gap: 8px; }
+  .ctab { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; padding: 14px 6px 12px; border-radius: 12px; }
+  .ctab::before { left: 12px; right: 12px; }
+  .ctab .pmark { width: 36px; height: 36px; }
+  .ctab-name { font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
+  .ctab-desc { display: none; }
+  .ctab:hover { background: transparent; }
+  .ctab[aria-selected="true"]:hover { background: var(--surface); }
+}
+@media (max-width: 720px) {
+  /* role on its own line, so no separator dangles at a line end */
+  .case-meta span:first-child { flex-basis: 100%; }
+  .case-meta span:first-child::after { content: none; }
+}
