@@ -300,6 +300,7 @@
 
     <!-- ================= Header ================= -->
     <header class="site-header">
+      <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
       <div class="wrap header-inner">
         <a
           href="#top"
@@ -314,7 +315,7 @@
           <a href="#work">Work</a>
           <a href="#approach">Approach</a>
           <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
+          <a href="#skills">Toolkit</a>
           <a href="#contact" class="nav-contact-mobile">Contact</a>
         </nav>
 
@@ -401,151 +402,183 @@
     <main id="main">
       <!-- ================= Hero ================= -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="status">
-              <span class="pulse" aria-hidden="true"></span> Software Analyst
-              (Assistant Manager) at SSL Wireless
-            </p>
+        <div class="wrap">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="status-row">
+                <p class="status">
+                  <span class="pulse" aria-hidden="true"></span> Software Analyst
+                  (Assistant Manager) · SSL Wireless
+                </p>
+                <span class="status-loc mono">Dhaka · UTC+6</span>
+              </div>
 
-            <h1 id="hero-title">
-              <span class="hero-name">B.M. Khashrul Alam</span>
-              <span class="hero-line"
-                >Backend engineer for platforms that move
-                <em>money, power and people.</em></span
-              >
-            </h1>
+              <h1 id="hero-title">
+                <span class="hero-name">B.M. Khashrul Alam</span>
+                <span class="hero-line"
+                  >Backend engineer for platforms that move
+                  <em>money, power and people.</em></span
+                >
+              </h1>
 
-            <p class="lede">
-              I architected <strong>ZCOMMERZ</strong>, a multi-vendor commerce
-              platform, lead development of
-              <strong>IDCOL’s rooftop-solar platform</strong>, and built the
-              NestJS backend of
-              <strong>Othership’s workplace scheduler</strong>. Everything I
-              ship is auditable, secure by default and plain to run.
-            </p>
+              <p class="lede">
+                I architected <strong>ZCOMMERZ</strong>, a multi-vendor commerce
+                platform, lead development of
+                <strong>IDCOL’s rooftop-solar platform</strong>, and built the
+                NestJS backend of
+                <strong>Othership’s workplace scheduler</strong>. Everything I
+                ship is auditable, secure by default and plain to run.
+              </p>
 
-            <div class="hero-cta">
-              <a href="#work" class="btn btn-primary"
-                >View case studies
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+              <div class="hero-cta">
+                <a href="#work" class="btn btn-primary"
+                  >Explore case studies
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12l7 7 7-7" />
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost copy-email-btn"
+                  data-email="khashrul.cse@gmail.com"
+                  aria-label="Copy email address khashrul.cse@gmail.com"
                 >
-                  <path d="M12 5v14M5 12l7 7 7-7" />
-                </svg>
-              </a>
-              <a href="mailto:khashrul.cse@gmail.com" class="btn btn-ghost"
-                >Email me</a
-              >
-              <a
-                href="https://www.linkedin.com/in/b-m-khashrul-alam-2547a196/"
-                class="icon-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
-                  />
-                </svg>
-              </a>
-              <a
-                href="https://github.com/khashrul"
-                class="icon-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 0a12 12 0 0 0-3.8 23.39c.6.11.8-.26.8-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 12 0z"
-                  />
-                </svg>
-              </a>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="12" height="12" rx="2" />
+                    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                  </svg>
+                  <span class="copy-label">Copy email</span>
+                </button>
+                <div class="hero-socials">
+                  <a
+                    href="https://www.linkedin.com/in/b-m-khashrul-alam-2547a196/"
+                    class="icon-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com/khashrul"
+                    class="icon-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 0a12 12 0 0 0-3.8 23.39c.6.11.8-.26.8-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 12 0z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <dl class="stats">
-              <div>
-                <dt>production platforms</dt>
-                <dd>3</dd>
+            <aside class="hero-side" aria-label="Profile photo and recent work">
+              <figure class="portrait">
+                <picture
+                  ><source
+                    type="image/webp"
+                    srcset="
+                      assets/profile-360.webp 360w,
+                      assets/profile-720.webp 720w
+                    "
+                    sizes="(max-width: 720px) 96px, 360px" />
+                  <img
+                    src="profile.png"
+                    alt="B.M. Khashrul Alam"
+                    width="360"
+                    height="360"
+                    fetchpriority="high"
+                    decoding="async"
+                /></picture>
+                <figcaption>
+                  <span class="mono">Dhaka, BD</span
+                  ><span class="mono">PCI-DSS · FinTech</span>
+                </figcaption>
+              </figure>
+              <div class="log-card">
+                <p class="log-head mono">Recently shipped</p>
+                <ul class="log-list">
+                  <li>
+                    <a href="#case-solar" class="log-link">
+                      <span class="tag tag-solar">IDCOL</span>
+                      <span>Audited remote halt / resume of household inverters</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#case-shop" class="log-link">
+                      <span class="tag tag-shop">ZCOMMERZ</span>
+                      <span>Locked, idempotent payment callbacks</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#case-shop" class="log-link">
+                      <span class="tag tag-shop">ZCOMMERZ</span>
+                      <span>GraphQL cost ceiling and credential throttling</span>
+                    </a>
+                  </li>
+                </ul>
               </div>
-              <div>
-                <dt>commits authored in 2026</dt>
-                <dd>~2k</dd>
-              </div>
-              <div>
-                <dt>domain modules shipped</dt>
-                <dd>40+</dd>
-              </div>
-              <div>
-                <dt>years in software</dt>
-                <dd>7+</dd>
-              </div>
-            </dl>
+            </aside>
           </div>
 
-          <aside class="hero-side" aria-label="Profile photo and recent work">
-            <figure class="portrait">
-              <picture
-                ><source
-                  type="image/webp"
-                  srcset="
-                    assets/profile-360.webp 360w,
-                    assets/profile-720.webp 720w
-                  "
-                  sizes="(max-width: 720px) 112px, 360px" />
-                <img
-                  src="profile.png"
-                  alt="B.M. Khashrul Alam"
-                  width="360"
-                  height="360"
-                  fetchpriority="high"
-                  decoding="async"
-              /></picture>
-              <figcaption>
-                <span class="mono">Dhaka, Bangladesh</span
-                ><span class="mono">UTC+6</span>
-              </figcaption>
-            </figure>
-            <div class="log-card">
-              <p class="log-head mono">Recently shipped</p>
-              <ul class="log-list">
-                <li>
-                  <span class="tag tag-solar">IDCOL</span> Audited remote halt /
-                  resume of household inverters
-                </li>
-                <li>
-                  <span class="tag tag-shop">ZCOMMERZ</span> Locked, idempotent
-                  payment callbacks
-                </li>
-                <li>
-                  <span class="tag tag-shop">ZCOMMERZ</span> GraphQL cost
-                  ceiling and credential throttling
-                </li>
-              </ul>
+          <dl class="stats" aria-label="Career metrics">
+            <div>
+              <dt>production platforms</dt>
+              <dd>3</dd>
             </div>
-          </aside>
+            <div>
+              <dt>commits authored in 2026</dt>
+              <dd>~2k</dd>
+            </div>
+            <div>
+              <dt>domain modules shipped</dt>
+              <dd>40+</dd>
+            </div>
+            <div>
+              <dt>years in software</dt>
+              <dd>7+</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -557,96 +590,68 @@
               <p class="kicker">Selected work</p>
               <h2 id="work-title">Three platforms, built end to end</h2>
             </div>
-            <p class="work-hint">Pick a project to read its case study.</p>
+            <p class="work-hint">
+              Scroll through all three case studies or jump directly to a system.
+            </p>
           </header>
 
-          <div
-            class="case-tabs"
-            role="tablist"
-            aria-label="Case studies"
-            hidden
-          >
-            <button
-              type="button"
-              role="tab"
-              class="ctab ctab-shop"
-              id="tab-shop"
-              aria-controls="case-shop"
-              aria-selected="true"
-              tabindex="0"
-            >
+          <nav class="case-jump" aria-label="Jump to case study">
+            <a href="#case-shop" class="cjump cjump-shop is-active">
               <span class="pmark" data-p="zcommerz" aria-hidden="true"
                 ><img
                   src="assets/logos/zcommerz-mark.png"
                   alt=""
-                  width="28"
-                  height="28"
+                  width="24"
+                  height="24"
                   loading="lazy"
                   decoding="async"
                 /><span class="pmark-num mono">01</span></span
-              ><span class="ctab-text"
-                ><span class="ctab-name">ZCOMMERZ</span
-                ><span class="ctab-desc"
-                  >Multi-vendor commerce · GraphQL</span
-                ></span
-              ></button
-            ><button
-              type="button"
-              role="tab"
-              class="ctab ctab-solar"
-              id="tab-solar"
-              aria-controls="case-solar"
-              aria-selected="false"
-              tabindex="-1"
-            >
+              >
+              <span class="cjump-text">
+                <span class="cjump-name">ZCOMMERZ</span>
+                <span class="cjump-desc">Multi-vendor commerce · GraphQL</span>
+              </span>
+            </a>
+            <a href="#case-solar" class="cjump cjump-solar">
               <span class="pmark" data-p="idcol" aria-hidden="true"
                 ><img
                   src="assets/logos/idcol-mark.png"
                   alt=""
-                  width="28"
-                  height="28"
+                  width="24"
+                  height="24"
                   loading="lazy"
                   decoding="async"
                 /><span class="pmark-num mono">02</span></span
-              ><span class="ctab-text"
-                ><span class="ctab-name">IDCOL DRS Platform</span
-                ><span class="ctab-desc"
-                  >Rooftop solar finance · Laravel modular</span
-                ></span
-              ></button
-            ><button
-              type="button"
-              role="tab"
-              class="ctab ctab-ws"
-              id="tab-ws"
-              aria-controls="case-ws"
-              aria-selected="false"
-              tabindex="-1"
-            >
+              >
+              <span class="cjump-text">
+                <span class="cjump-name">IDCOL DRS Platform</span>
+                <span class="cjump-desc">Rooftop solar finance · Modular</span>
+              </span>
+            </a>
+            <a href="#case-ws" class="cjump cjump-ws">
               <span class="pmark" data-p="othership" aria-hidden="true"
                 ><img
                   src="assets/logos/othership-mark.svg"
                   alt=""
-                  width="28"
-                  height="28"
+                  width="24"
+                  height="24"
                   loading="lazy"
                   decoding="async"
                 /><span class="pmark-num mono">03</span></span
-              ><span class="ctab-text"
-                ><span class="ctab-name">Othership Scheduler</span
-                ><span class="ctab-desc"
-                  >Hybrid-office scheduling · NestJS</span
-                ></span
               >
-            </button>
-          </div>
+              <span class="cjump-text">
+                <span class="cjump-name">Othership Scheduler</span>
+                <span class="cjump-desc">Hybrid-office scheduling · NestJS</span>
+              </span>
+            </a>
+          </nav>
+
           <div class="case-panels">
+            <!-- 01: ZCOMMERZ -->
             <article
               class="case case-shop"
               id="case-shop"
-              role="tabpanel"
-              aria-labelledby="tab-shop"
-              tabindex="0"
+              aria-labelledby="case-shop-title"
             >
               <header class="case-head">
                 <div class="case-title">
@@ -674,7 +679,7 @@
                           <path d="M7 17 17 7M8 7h9v9" /></svg></a
                     ></span>
                   </p>
-                  <h3>
+                  <h3 id="case-shop-title">
                     <span class="pmark" data-p="zcommerz" aria-hidden="true"
                       ><img
                         src="assets/logos/zcommerz-mark.png"
@@ -698,6 +703,7 @@
                   <li><b>40</b><span>test suites</span></li>
                 </ul>
               </header>
+
               <div class="case-grid">
                 <dl class="psr">
                   <div>
@@ -724,6 +730,7 @@
                     </dd>
                   </div>
                 </dl>
+
                 <div class="decisions-wrap">
                   <h4 class="sub">Key decisions</h4>
                   <ol class="decisions">
@@ -747,31 +754,46 @@
                     </li>
                   </ol>
                 </div>
+
                 <figure class="diagram" aria-labelledby="dg-shop-cap">
-                  <figcaption id="dg-shop-cap">Architecture</figcaption>
+                  <figcaption id="dg-shop-cap">
+                    <span>Architecture</span>
+                    <span class="dg-hint mono">Click node to inspect</span>
+                  </figcaption>
                   <div class="dg-row dg-clients">
-                    <span>Storefronts</span><span>Seller app</span
-                    ><span>Admin</span>
+                    <button type="button" class="dg-node" data-spec="Multi-tenant storefronts, seller mobile app, and central admin all consume one unified API.">Storefronts</button>
+                    <button type="button" class="dg-node" data-spec="Dedicated seller workflows scoped strictly to the authenticated merchant tenant.">Seller app</button>
+                    <button type="button" class="dg-node" data-spec="Platform-wide operations, billing, and merchant onboarding controls.">Admin</button>
                   </div>
                   <div class="dg-arrow" aria-hidden="true"></div>
-                  <div class="dg-gateway">
-                    <b>GraphQL · Lighthouse</b
-                    ><small>tenant resolver · rate limits · cost ceiling</small>
-                  </div>
+                  <button type="button" class="dg-gateway dg-node" data-spec="Lighthouse GraphQL gateway: resolves tenant by domain, enforces query-cost ceilings, and rate-limits credential mutations.">
+                    <b>GraphQL · Lighthouse</b>
+                    <small>tenant resolver · rate limits · cost ceiling</small>
+                  </button>
                   <div class="dg-arrow" aria-hidden="true"></div>
                   <div class="dg-modules">
-                    <span>Product</span><span>Order</span><span>Cart</span
-                    ><span>Seller</span><span>Campaign</span
-                    ><span>LiveChat</span><span>Daraz</span><span>Pathao</span
-                    ><span class="more">+27</span>
+                    <button type="button" class="dg-node" data-spec="Catalog, variants, pricing, and OpenSearch sync.">Product</button>
+                    <button type="button" class="dg-node" data-spec="Checkout, idempotent SSLCommerz callbacks, and fulfillment state.">Order</button>
+                    <button type="button" class="dg-node" data-spec="Session-backed cart calculations and promo rules.">Cart</button>
+                    <button type="button" class="dg-node" data-spec="Tenant isolation, custom domains, and staff RBAC.">Seller</button>
+                    <button type="button" class="dg-node" data-spec="Discount rules, flash sales, and coupon validation.">Campaign</button>
+                    <button type="button" class="dg-node" data-spec="Real-time buyer-merchant messaging over Laravel Reverb.">LiveChat</button>
+                    <button type="button" class="dg-node" data-spec="Two-way product and order sync with Daraz marketplace.">Daraz</button>
+                    <button type="button" class="dg-node" data-spec="Automated consignment creation and tracking with Pathao & eCourier.">Pathao</button>
+                    <span class="more">+27</span>
                   </div>
                   <div class="dg-arrow" aria-hidden="true"></div>
                   <div class="dg-row dg-infra">
-                    <span>MariaDB</span><span>OpenSearch</span><span>Redis</span
-                    ><span>Reverb</span><span>S3</span>
+                    <button type="button" class="dg-node" data-spec="Primary relational store for orders, tenants, and transactions.">MariaDB</button>
+                    <button type="button" class="dg-node" data-spec="Faceted product discovery with channel-level filtering.">OpenSearch</button>
+                    <button type="button" class="dg-node" data-spec="Horizon queues, distributed locks, and tenant caching.">Redis</button>
+                    <button type="button" class="dg-node" data-spec="WebSocket server for live chat and real-time notifications.">Reverb</button>
+                    <button type="button" class="dg-node" data-spec="Media assets, exports, and storefront uploads.">S3</button>
                   </div>
+                  <p class="dg-inspector" aria-live="polite">Select any layer above to inspect its responsibility.</p>
                 </figure>
               </div>
+
               <footer class="case-foot">
                 <ul class="stack" aria-label="Technology used">
                   <li>
@@ -886,12 +908,12 @@
                 </details>
               </footer>
             </article>
+
+            <!-- 02: IDCOL DRS -->
             <article
               class="case case-solar"
               id="case-solar"
-              role="tabpanel"
-              aria-labelledby="tab-solar"
-              tabindex="0"
+              aria-labelledby="case-solar-title"
             >
               <header class="case-head">
                 <div class="case-title">
@@ -919,7 +941,7 @@
                           <path d="M7 17 17 7M8 7h9v9" /></svg></a
                     ></span>
                   </p>
-                  <h3>
+                  <h3 id="case-solar-title">
                     <span class="pmark" data-p="idcol" aria-hidden="true"
                       ><img
                         src="assets/logos/idcol-mark.png"
@@ -943,6 +965,7 @@
                   <li><b>81</b><span>migrations</span></li>
                 </ul>
               </header>
+
               <div class="case-grid">
                 <dl class="psr">
                   <div>
@@ -968,6 +991,7 @@
                     </dd>
                   </div>
                 </dl>
+
                 <div class="decisions-wrap">
                   <h4 class="sub">Key decisions</h4>
                   <ol class="decisions">
@@ -992,32 +1016,43 @@
                     </li>
                   </ol>
                 </div>
+
                 <figure class="diagram" aria-labelledby="dg-solar-cap">
-                  <figcaption id="dg-solar-cap">Module boundaries</figcaption>
+                  <figcaption id="dg-solar-cap">
+                    <span>Module boundaries</span>
+                    <span class="dg-hint mono">Click node to inspect</span>
+                  </figcaption>
                   <div class="dg-row dg-clients">
-                    <span>PMU</span><span>DA portal</span><span>Field</span
-                    ><span>Inspector</span><span>Owner</span>
+                    <button type="button" class="dg-node" data-spec="Programme Management Unit: oversees DA onboarding, approvals, and fleet telemetry.">PMU</button>
+                    <button type="button" class="dg-node" data-spec="Demand Aggregator portal for branch management, applications, and installations.">DA portal</button>
+                    <button type="button" class="dg-node" data-spec="Field-agent APIs for on-site household data capture and installation wizards.">Field</button>
+                    <button type="button" class="dg-node" data-spec="Inspector checklist app tied to each physical solar installation.">Inspector</button>
+                    <button type="button" class="dg-node" data-spec="Household owner view of application status and net-metered generation.">Owner</button>
                   </div>
                   <div class="dg-arrow" aria-hidden="true"></div>
                   <div class="dg-modules dg-features">
-                    <span>DemandAggregator</span><span>Household</span
-                    ><span>FieldAgent</span><span>Inspection</span>
+                    <button type="button" class="dg-node" data-spec="DA registration, branch hierarchy, system-issued codes, and role scopes.">DemandAggregator</button>
+                    <button type="button" class="dg-node" data-spec="Household eligibility, financing lifecycle, and inverter telemetry curves.">Household</button>
+                    <button type="button" class="dg-node" data-spec="On-site survey workflows, document uploads, and installation tracking.">FieldAgent</button>
+                    <button type="button" class="dg-node" data-spec="Independent inspection verification and commissioning sign-off.">Inspection</button>
                   </div>
                   <div class="dg-arrow" aria-hidden="true">
                     <small>contracts only</small>
                   </div>
-                  <div class="dg-layer">
+                  <button type="button" class="dg-layer dg-node" data-spec="Shared reference data: administrative geography, partner banks, and settlement accounts.">
                     <b>MasterData</b><small>geography · banks · accounts</small>
-                  </div>
+                  </button>
                   <div class="dg-arrow" aria-hidden="true"></div>
-                  <div class="dg-layer dg-core">
+                  <button type="button" class="dg-layer dg-core dg-node" data-spec="Foundation layer: immutable audit logs, maker-checker state machine, document store, and blind-indexed PII.">
                     <b>Core</b
                     ><small
                       >audit · maker-checker · documents · blind index</small
                     >
-                  </div>
+                  </button>
+                  <p class="dg-inspector" aria-live="polite">Select any layer above to inspect its responsibility.</p>
                 </figure>
               </div>
+
               <footer class="case-foot">
                 <ul class="stack" aria-label="Technology used">
                   <li>
@@ -1105,12 +1140,12 @@
                 </details>
               </footer>
             </article>
+
+            <!-- 03: Othership -->
             <article
               class="case case-ws"
               id="case-ws"
-              role="tabpanel"
-              aria-labelledby="tab-ws"
-              tabindex="0"
+              aria-labelledby="case-ws-title"
             >
               <header class="case-head">
                 <div class="case-title">
@@ -1137,7 +1172,7 @@
                           <path d="M7 17 17 7M8 7h9v9" /></svg></a
                     ></span>
                   </p>
-                  <h3>
+                  <h3 id="case-ws-title">
                     <span class="pmark" data-p="othership" aria-hidden="true"
                       ><img
                         src="assets/logos/othership-mark.svg"
@@ -1161,6 +1196,7 @@
                   <li><b>4</b><span>workplace integrations</span></li>
                 </ul>
               </header>
+
               <div class="case-grid">
                 <dl class="psr">
                   <div>
@@ -1179,6 +1215,7 @@
                     </dd>
                   </div>
                 </dl>
+
                 <div class="ws-wrap">
                   <h4 class="sub">What the platform covers</h4>
                   <ul class="ws-features">
@@ -1206,7 +1243,33 @@
                     </li>
                   </ul>
                 </div>
+
+                <figure class="diagram" aria-labelledby="dg-ws-cap">
+                  <figcaption id="dg-ws-cap">
+                    <span>Service topology</span>
+                    <span class="dg-hint mono">Click node to inspect</span>
+                  </figcaption>
+                  <div class="dg-row dg-clients">
+                    <button type="button" class="dg-node" data-spec="Web floorplan UI for booking desks, rooms, and viewing team office days.">Web app</button>
+                    <button type="button" class="dg-node" data-spec="Two-way calendar sync for room availability and invites.">M365 / Google</button>
+                    <button type="button" class="dg-node" data-spec="Daily attendance prompts and booking notifications in chat.">Teams / Slack</button>
+                  </div>
+                  <div class="dg-arrow" aria-hidden="true"></div>
+                  <button type="button" class="dg-gateway dg-node" data-spec="Typed REST API layer with DTO validation, auth guards, and conflict-free booking locks.">
+                    <b>NestJS · TypeScript REST API</b>
+                    <small>typed services · guards · scheduling engine</small>
+                  </button>
+                  <div class="dg-arrow" aria-hidden="true"></div>
+                  <div class="dg-modules dg-features">
+                    <button type="button" class="dg-node" data-spec="Desk & meeting room reservations on interactive office floorplans.">Bookings</button>
+                    <button type="button" class="dg-node" data-spec="Recurring hybrid-work schedules for teams and departments.">Schedules</button>
+                    <button type="button" class="dg-node" data-spec="Pre-arrival guest registration and host notifications.">Visitors</button>
+                    <button type="button" class="dg-node" data-spec="Occupancy trends and space utilization reporting.">Analytics</button>
+                  </div>
+                  <p class="dg-inspector" aria-live="polite">Select any layer above to inspect its responsibility.</p>
+                </figure>
               </div>
+
               <footer class="case-foot">
                 <ul class="stack" aria-label="Technology used">
                   <li>
@@ -1280,7 +1343,10 @@
             <li>
               <span class="p-num mono">01</span>
               <div>
-                <h3>Every change that matters leaves a trail</h3>
+                <div class="p-head">
+                  <h3>Every change that matters leaves a trail</h3>
+                  <span class="p-tag mono">Auditability</span>
+                </div>
                 <p>
                   Approvals, settlements, status changes and inverter commands
                   are audited: who, when and why. Maker-checker is built into
@@ -1291,7 +1357,10 @@
             <li>
               <span class="p-num mono">02</span>
               <div>
-                <h3>Boundaries you can enforce</h3>
+                <div class="p-head">
+                  <h3>Boundaries you can enforce</h3>
+                  <span class="p-tag mono">Modularity</span>
+                </div>
                 <p>
                   Modules own their tables and expose contracts, with no upward
                   or circular dependencies. New programmes plug in without
@@ -1302,7 +1371,10 @@
             <li>
               <span class="p-num mono">03</span>
               <div>
-                <h3>Show the truth, including gaps</h3>
+                <div class="p-head">
+                  <h3>Show the truth, including gaps</h3>
+                  <span class="p-tag mono">Observability</span>
+                </div>
                 <p>
                   Unreported values read "—", stale readings show their real
                   timestamp, and dashboards only count systems that are actually
@@ -1313,7 +1385,10 @@
             <li>
               <span class="p-num mono">04</span>
               <div>
-                <h3>AI drafts, people decide</h3>
+                <div class="p-head">
+                  <h3>AI drafts, people decide</h3>
+                  <span class="p-tag mono">Human-in-the-loop</span>
+                </div>
                 <p>
                   Model output stays a suggestion until a person accepts it.
                   Anything automatic is opt-in, can be undone, and never
@@ -1324,7 +1399,10 @@
             <li>
               <span class="p-num mono">05</span>
               <div>
-                <h3>Secure by default</h3>
+                <div class="p-head">
+                  <h3>Secure by default</h3>
+                  <span class="p-tag mono">PCI-DSS</span>
+                </div>
                 <p>
                   Idempotent payment callbacks, rate-limited credential
                   endpoints, blind-indexed identifiers, and placeholder values
@@ -1335,7 +1413,10 @@
             <li>
               <span class="p-num mono">06</span>
               <div>
-                <h3>AI-assisted, human-reviewed</h3>
+                <div class="p-head">
+                  <h3>AI-assisted, human-reviewed</h3>
+                  <span class="p-tag mono">Delivery</span>
+                </div>
                 <p>
                   I pair with Claude Code from spec to tests. AI-generated
                   commits are tagged and scored, so reviewers always know what
@@ -1447,8 +1528,8 @@
             <p class="kicker">Toolkit</p>
             <h2 id="skills-title">What I work with, and where</h2>
             <p class="section-sub">
-              Every tool here is tied to a project. Choose one to see exactly
-              what went into it.
+              Every tool here is tied to a production system. Filter by project
+              to see exactly what went into it.
             </p>
           </header>
 
@@ -1626,251 +1707,153 @@
             </li>
           </ul>
 
-          <h3 class="tk-title">Supporting tools</h3>
-          <div class="support-grid">
-            <div class="support-col">
+          <h3 class="tk-title">Supporting ecosystem</h3>
+          <div class="eco-grid">
+            <div class="eco-group">
               <h4>Data &amp; search</h4>
-              <ul>
-                <li class="srow" data-projects="shop">
-                  <svg class="ti b-redis" aria-hidden="true">
-                    <use href="#i-redis" /></svg
-                  ><span class="srow-name">Redis</span
-                  ><span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"
-                    ><i class="pd pd-shop"></i
-                  ></span>
+              <ul class="eco-chips">
+                <li class="schip" data-projects="shop">
+                  <svg class="ti b-redis" aria-hidden="true"><use href="#i-redis" /></svg>
+                  <span>Redis</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
-                <li class="srow" data-projects="shop">
-                  <svg class="ti b-opensearch" aria-hidden="true">
-                    <use href="#i-opensearch" /></svg
-                  ><span class="srow-name">OpenSearch</span
-                  ><span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"
-                    ><i class="pd pd-shop"></i
-                  ></span>
+                <li class="schip" data-projects="shop">
+                  <svg class="ti b-opensearch" aria-hidden="true"><use href="#i-opensearch" /></svg>
+                  <span>OpenSearch</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
-                <li class="srow" data-projects="shop earlier">
-                  <svg class="ti b-elasticsearch" aria-hidden="true">
-                    <use href="#i-elasticsearch" /></svg
-                  ><span class="srow-name">Elasticsearch</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: ZCOMMERZ, Earlier work"
-                    ><i class="pd pd-shop"></i><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="shop earlier">
+                  <svg class="ti b-elasticsearch" aria-hidden="true"><use href="#i-elasticsearch" /></svg>
+                  <span>Elasticsearch</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ, Earlier work"><i class="pd pd-shop"></i><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-postgresql" aria-hidden="true">
-                    <use href="#i-postgresql" /></svg
-                  ><span class="srow-name">PostgreSQL</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-postgresql" aria-hidden="true"><use href="#i-postgresql" /></svg>
+                  <span>PostgreSQL</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-apachesolr" aria-hidden="true">
-                    <use href="#i-apachesolr" /></svg
-                  ><span class="srow-name">Apache Solr</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-apachesolr" aria-hidden="true"><use href="#i-apachesolr" /></svg>
+                  <span>Apache Solr</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
               </ul>
             </div>
-            <div class="support-col">
-              <h4>Infrastructure</h4>
-              <ul>
-                <li class="srow" data-projects="shop">
-                  <svg class="ti b-nginx" aria-hidden="true">
-                    <use href="#i-nginx" /></svg
-                  ><span class="srow-name">Nginx</span
-                  ><span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"
-                    ><i class="pd pd-shop"></i
-                  ></span>
+
+            <div class="eco-group">
+              <h4>Infrastructure &amp; cloud</h4>
+              <ul class="eco-chips">
+                <li class="schip" data-projects="shop">
+                  <svg class="ti b-nginx" aria-hidden="true"><use href="#i-nginx" /></svg>
+                  <span>Nginx</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
-                <li class="srow" data-projects="solar">
-                  <svg class="ti b-gitlab" aria-hidden="true">
-                    <use href="#i-gitlab" /></svg
-                  ><span class="srow-name">GitLab CI</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: IDCOL DRS"
-                    ><i class="pd pd-solar"></i
-                  ></span>
+                <li class="schip" data-projects="solar">
+                  <svg class="ti b-gitlab" aria-hidden="true"><use href="#i-gitlab" /></svg>
+                  <span>GitLab CI</span>
+                  <span class="pdots" role="img" aria-label="Used in: IDCOL DRS"><i class="pd pd-solar"></i></span>
                 </li>
-                <li class="srow" data-projects="shop solar ws earlier">
-                  <svg class="ti b-git" aria-hidden="true">
-                    <use href="#i-git" /></svg
-                  ><span class="srow-name">Git</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: ZCOMMERZ, IDCOL DRS, Othership, Earlier work"
-                    ><i class="pd pd-shop"></i><i class="pd pd-solar"></i
-                    ><i class="pd pd-ws"></i><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="shop solar ws earlier">
+                  <svg class="ti b-git" aria-hidden="true"><use href="#i-git" /></svg>
+                  <span>Git</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ, IDCOL DRS, Othership, Earlier work"><i class="pd pd-shop"></i><i class="pd pd-solar"></i><i class="pd pd-ws"></i><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="shop earlier">
-                  <svg class="ti b-aws" aria-hidden="true">
-                    <use href="#i-aws" /></svg
-                  ><span class="srow-name">AWS &amp; S3</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: ZCOMMERZ, Earlier work"
-                    ><i class="pd pd-shop"></i><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="shop earlier">
+                  <svg class="ti b-aws" aria-hidden="true"><use href="#i-aws" /></svg>
+                  <span>AWS &amp; S3</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ, Earlier work"><i class="pd pd-shop"></i><i class="pd pd-earlier"></i></span>
                 </li>
               </ul>
             </div>
-            <div class="support-col">
-              <h4>Integrations</h4>
-              <ul>
-                <li class="srow" data-projects="shop">
-                  <span class="tech-badge" aria-hidden="true">SSL</span
-                  ><span class="srow-name">SSLCommerz</span
-                  ><span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"
-                    ><i class="pd pd-shop"></i
-                  ></span>
+
+            <div class="eco-group">
+              <h4>Integrations &amp; messaging</h4>
+              <ul class="eco-chips">
+                <li class="schip" data-projects="shop">
+                  <span class="tech-badge" aria-hidden="true">SSL</span>
+                  <span>SSLCommerz</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
-                <li class="srow" data-projects="shop">
-                  <svg class="ti b-firebase" aria-hidden="true">
-                    <use href="#i-firebase" /></svg
-                  ><span class="srow-name">Firebase</span
-                  ><span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"
-                    ><i class="pd pd-shop"></i
-                  ></span>
+                <li class="schip" data-projects="shop">
+                  <svg class="ti b-firebase" aria-hidden="true"><use href="#i-firebase" /></svg>
+                  <span>Firebase</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
-                <li class="srow" data-projects="shop">
-                  <svg class="ti b-facebook" aria-hidden="true">
-                    <use href="#i-facebook" /></svg
-                  ><span class="srow-name">Meta APIs</span
-                  ><span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"
-                    ><i class="pd pd-shop"></i
-                  ></span>
+                <li class="schip" data-projects="shop">
+                  <svg class="ti b-facebook" aria-hidden="true"><use href="#i-facebook" /></svg>
+                  <span>Meta APIs</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
-                <li class="srow" data-projects="shop">
-                  <svg class="ti b-whatsapp" aria-hidden="true">
-                    <use href="#i-whatsapp" /></svg
-                  ><span class="srow-name">WhatsApp</span
-                  ><span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"
-                    ><i class="pd pd-shop"></i
-                  ></span>
+                <li class="schip" data-projects="shop">
+                  <svg class="ti b-whatsapp" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+                  <span>WhatsApp</span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
               </ul>
             </div>
-            <div class="support-col">
-              <h4>Frontend</h4>
-              <ul>
-                <li class="srow" data-projects="solar earlier">
-                  <svg class="ti b-javascript" aria-hidden="true">
-                    <use href="#i-javascript" /></svg
-                  ><span class="srow-name">JavaScript</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: IDCOL DRS, Earlier work"
-                    ><i class="pd pd-solar"></i><i class="pd pd-earlier"></i
-                  ></span>
+
+            <div class="eco-group">
+              <h4>Frontend &amp; runtimes</h4>
+              <ul class="eco-chips">
+                <li class="schip" data-projects="ws earlier">
+                  <svg class="ti b-nodedotjs" aria-hidden="true"><use href="#i-nodedotjs" /></svg>
+                  <span>Node.js</span>
+                  <span class="pdots" role="img" aria-label="Used in: Othership, Earlier work"><i class="pd pd-ws"></i><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-react" aria-hidden="true">
-                    <use href="#i-react" /></svg
-                  ><span class="srow-name">React</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="solar earlier">
+                  <svg class="ti b-javascript" aria-hidden="true"><use href="#i-javascript" /></svg>
+                  <span>JavaScript</span>
+                  <span class="pdots" role="img" aria-label="Used in: IDCOL DRS, Earlier work"><i class="pd pd-solar"></i><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-nextdotjs" aria-hidden="true">
-                    <use href="#i-nextdotjs" /></svg
-                  ><span class="srow-name">Next.js</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-react" aria-hidden="true"><use href="#i-react" /></svg>
+                  <span>React</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-antdesign" aria-hidden="true">
-                    <use href="#i-antdesign" /></svg
-                  ><span class="srow-name">Ant Design</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-nextdotjs" aria-hidden="true"><use href="#i-nextdotjs" /></svg>
+                  <span>Next.js</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-jquery" aria-hidden="true">
-                    <use href="#i-jquery" /></svg
-                  ><span class="srow-name">jQuery</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-antdesign" aria-hidden="true"><use href="#i-antdesign" /></svg>
+                  <span>Ant Design</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
-              </ul>
-            </div>
-            <div class="support-col">
-              <h4>Frameworks &amp; runtimes</h4>
-              <ul>
-                <li class="srow" data-projects="ws earlier">
-                  <svg class="ti b-nodedotjs" aria-hidden="true">
-                    <use href="#i-nodedotjs" /></svg
-                  ><span class="srow-name">Node.js</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Othership, Earlier work"
-                    ><i class="pd pd-ws"></i><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-jquery" aria-hidden="true"><use href="#i-jquery" /></svg>
+                  <span>jQuery</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-magento" aria-hidden="true">
-                    <use href="#i-magento" /></svg
-                  ><span class="srow-name">Magento 2</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-magento" aria-hidden="true"><use href="#i-magento" /></svg>
+                  <span>Magento 2</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="srow" data-projects="earlier">
-                  <svg class="ti b-yii" aria-hidden="true">
-                    <use href="#i-yii" /></svg
-                  ><span class="srow-name">Yii</span
-                  ><span
-                    class="pdots"
-                    role="img"
-                    aria-label="Used in: Earlier work"
-                    ><i class="pd pd-earlier"></i
-                  ></span>
+                <li class="schip" data-projects="earlier">
+                  <svg class="ti b-yii" aria-hidden="true"><use href="#i-yii" /></svg>
+                  <span>Yii</span>
+                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <p class="practices">
-            <span>Practices</span> Modular monoliths · Microservices ·
-            Multi-tenancy · Maker-checker workflows · GraphQL &amp; REST API
-            design · Queues &amp; WebSockets · Subscription billing · Inverter
-            telemetry · PHPUnit &amp; Pest · PCI-DSS security hardening
-          </p>
+          <div class="practices">
+            <span class="practices-label mono">Practices</span>
+            <ul class="practices-tags">
+              <li>Modular monoliths</li>
+              <li>Microservices</li>
+              <li>Multi-tenancy</li>
+              <li>Maker-checker workflows</li>
+              <li>GraphQL &amp; REST API design</li>
+              <li>Queues &amp; WebSockets</li>
+              <li>Subscription billing</li>
+              <li>Inverter telemetry</li>
+              <li>PHPUnit &amp; Pest</li>
+              <li>PCI-DSS security hardening</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -1887,6 +1870,12 @@
               I'm happy to talk architecture, integrations or a team role.
             </p>
 
+            <ul class="contact-topics" aria-label="Topics I can help with">
+              <li>Platform architecture</li>
+              <li>Payment &amp; API integrations</li>
+              <li>Senior backend &amp; lead roles</li>
+            </ul>
+
             <div class="contact-actions">
               <a
                 href="mailto:khashrul.cse@gmail.com"
@@ -1895,7 +1884,7 @@
               >
               <button
                 type="button"
-                class="btn btn-outline-invert btn-lg"
+                class="btn btn-outline-invert btn-lg copy-email-btn"
                 id="copy-email"
                 data-email="khashrul.cse@gmail.com"
               >
@@ -1913,7 +1902,7 @@
                   <rect x="9" y="9" width="12" height="12" rx="2" />
                   <path d="M5 15V5a2 2 0 0 1 2-2h10" />
                 </svg>
-                <span>Copy email</span>
+                <span class="copy-label">Copy email</span>
               </button>
             </div>
             <p

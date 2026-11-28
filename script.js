@@ -1,5 +1,6 @@
-// Portfolio interactions: theme toggle, mobile menu, header state,
-// active-section nav, reveal-on-scroll and copy-email. No dependencies.
+// Portfolio interactions: theme toggle, mobile menu, scroll progress,
+// active-section nav, sticky case-study jump bar, interactive diagram
+// inspector, toolkit filter, reveal-on-scroll and copy-email. No dependencies.
 (function () {
   'use strict';
 
@@ -44,14 +45,28 @@
     });
   }
 
-  /* ---------- Header border once scrolled ---------- */
-  function onScroll() { root.classList.toggle('scrolled', window.scrollY > 8); }
+  /* ---------- Header border + reading progress ---------- */
+  var progressBar = document.getElementById('read-progress-bar');
+  function onScroll() {
+    var y = window.scrollY;
+    root.classList.toggle('scrolled', y > 8);
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + '%';
+    }
+  }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* ---------- Active nav link + reveal ---------- */
+  /* ---------- Active nav link + case jump spy + reveal ---------- */
   var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]')) : [];
   var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+
+  var jumpLinks = Array.prototype.slice.call(document.querySelectorAll('.case-jump .cjump'));
+  var caseArticles = jumpLinks
     .map(function (a) { return document.querySelector(a.getAttribute('href')); })
     .filter(Boolean);
 
@@ -68,6 +83,18 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
 
+    if (jumpLinks.length) {
+      var caseSpy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          jumpLinks.forEach(function (a) {
+            a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      caseArticles.forEach(function (c) { caseSpy.observe(c); });
+    }
+
     var revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -76,21 +103,20 @@
         }
       });
     }, { rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.case-tabs, .principles li, .tl-item, .core-card').forEach(function (el) {
-      // Anything already on screen at load stays visible; only content below the fold animates in.
+    document.querySelectorAll('.case, .principles li, .tl-item, .core-card, .eco-group').forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       el.classList.add('reveal');
       revealer.observe(el);
     });
   }
 
-  /* ---------- Copy email ---------- */
-  var copyBtn = document.getElementById('copy-email');
+  /* ---------- Copy email (hero + contact card) ---------- */
+  var copyButtons = Array.prototype.slice.call(document.querySelectorAll('.copy-email-btn'));
   var copyStatus = document.getElementById('copy-status');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var email = copyBtn.getAttribute('data-email');
-      var label = copyBtn.querySelector('span');
+  copyButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var email = btn.getAttribute('data-email');
+      var label = btn.querySelector('.copy-label');
       function done(ok) {
         if (copyStatus) copyStatus.textContent = ok ? 'Email address copied.' : 'Couldn’t copy. The address is ' + email + '.';
         if (ok && label) {
@@ -104,53 +130,29 @@
         done(false);
       }
     });
-  }
+  });
 
-  /* ---------- Work: accessible case-study tabs ---------- */
-  // Without JS the tablist stays hidden and all three case studies are shown stacked.
-  var tablist = document.querySelector('.case-tabs');
-  if (tablist) {
-    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    tablist.hidden = false;
+  /* ---------- Interactive architecture diagram inspector ---------- */
+  document.querySelectorAll('.diagram').forEach(function (diagram) {
+    var nodes = Array.prototype.slice.call(diagram.querySelectorAll('.dg-node[data-spec]'));
+    var inspector = diagram.querySelector('.dg-inspector');
+    if (!nodes.length || !inspector) return;
 
-    var selectTab = function (index, opts) {
-      opts = opts || {};
-      tabs.forEach(function (t, i) {
-        var on = i === index;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        panels[i].hidden = !on;
-      });
-      if (opts.focus) tabs[index].focus();
-      if (opts.updateHash) {
-        try { history.replaceState(null, '', '#' + panels[index].id); } catch (e) { /* file:// or sandboxed */ }
-      }
-    };
-
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { selectTab(i, { updateHash: true }); });
-      t.addEventListener('keydown', function (e) {
-        var next = null;
-        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
-        if (next !== null) { e.preventDefault(); selectTab(next, { focus: true, updateHash: true }); }
+    nodes.forEach(function (node) {
+      node.addEventListener('click', function () {
+        var wasSelected = node.classList.contains('is-selected');
+        nodes.forEach(function (n) { n.classList.remove('is-selected'); });
+        if (wasSelected) {
+          inspector.textContent = 'Select any layer above to inspect its responsibility.';
+          inspector.classList.remove('has-spec');
+        } else {
+          node.classList.add('is-selected');
+          inspector.textContent = node.getAttribute('data-spec');
+          inspector.classList.add('has-spec');
+        }
       });
     });
-
-    // Deep links such as #case-solar open the matching tab.
-    var fromHash = function (scroll) {
-      var i = panels.findIndex(function (p) { return '#' + p.id === window.location.hash; });
-      if (i === -1) return false;
-      selectTab(i);
-      if (scroll) document.getElementById('work').scrollIntoView();
-      return true;
-    };
-    if (!fromHash(true)) selectTab(0);
-    window.addEventListener('hashchange', function () { fromHash(true); });
-  }
+  });
 
   /* ---------- Toolkit: filter tools by project (dims, never reflows) ---------- */
   var tkFilter = document.querySelector('.tk-filter');
