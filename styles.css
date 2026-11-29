@@ -479,19 +479,23 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .hero-cta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
 .hero-socials { display: inline-flex; align-items: center; gap: 8px; }
 
-.hero-side { display: grid; gap: 14px; justify-items: stretch; }
+.hero-side { display: grid; gap: 16px; justify-items: stretch; }
 .portrait {
-  position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3.4;
-  background: linear-gradient(155deg, var(--accent-soft), var(--solar-soft) 60%, var(--ws-soft));
-  border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  display: grid; justify-items: center; gap: 12px;
   transition: transform .25s ease;
 }
 .portrait:hover { transform: translateY(-2px); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.portrait picture {
+  display: block; width: 210px; height: 210px; border-radius: 50%; overflow: hidden;
+  background: linear-gradient(155deg, var(--accent-soft), var(--solar-soft) 60%, var(--ws-soft));
+  border: 3px solid color-mix(in srgb, var(--accent) 50%, var(--line-strong));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent), var(--shadow);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
 .portrait figcaption {
-  position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between;
-  padding: 8px 12px; border-radius: 10px; font-size: 11.5px; color: #f3f2ee;
-  background: rgba(10, 12, 16, .68); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 6px 14px; border-radius: 999px; font-size: 11.5px; color: var(--ink-2);
+  background: var(--pill-bg); border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm);
 }
 
 /* Interactive ~/experience terminal tree */
