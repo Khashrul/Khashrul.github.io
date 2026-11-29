@@ -347,6 +347,10 @@
       cfThumb.style.transform = 'translateX(' + (clamped * w).toFixed(1) + 'px)';
     }
     if (cfSlider) cfSlider.setAttribute('aria-valuenow', String(nearest));
+    if (cfWrap && cfCards[nearest]) {
+      var activeCase = cfCards[nearest].getAttribute('data-case');
+      if (activeCase) cfWrap.setAttribute('data-active-case', activeCase);
+    }
   }
 
   if (cfWrap && cfCards.length) {
