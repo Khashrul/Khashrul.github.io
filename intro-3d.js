@@ -289,10 +289,37 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
   addRgbBadge(mouse, 0, -0.02, 0.445, 0.72);
 
+  // Fit the whole workstation (monitor, keyboard, mouse) on any viewport.
+  // The shot was framed for 16:9 at 36° FOV; narrower screens widen the FOV
+  // to keep the same horizontal coverage (capped to avoid fisheye), and any
+  // remainder is made up by pulling the camera back along its view line.
+  var camFit = 1;
+  var BASE_TAN = Math.tan(THREE.MathUtils.degToRad(18)); // half of 36°
+  var MAX_TAN = Math.tan(THREE.MathUtils.degToRad(33));  // cap FOV at 66°
+  // The workstation itself is roughly square on screen at the base framing, so
+  // only viewports narrower than ~1.15:1 need extra horizontal room.
+  var REF_ASPECT = 1.15;
+  var MARGIN = 1.2; // breathing room so the mouse and keyboard edges never clip
+  function fitCamera() {
+    var aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    var tanHalf = BASE_TAN * MARGIN * Math.max(1, REF_ASPECT / aspect);
+    camFit = 1;
+    if (tanHalf > MAX_TAN) { camFit = tanHalf / MAX_TAN; tanHalf = MAX_TAN; }
+    camera.aspect = aspect;
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanHalf));
+    camera.updateProjectionMatrix();
+    scene.fog.density = 0.045 / camFit; // keep the same haze when pulled back
+  }
+  // Place the camera at (x,y,z) looking at (tx,ty,tz), pushed back by factor f
+  function placeCamera(x, y, z, tx, ty, tz, f) {
+    camera.position.set(tx + (x - tx) * f, ty + (y - ty) * f, tz + (z - tz) * f);
+    camera.lookAt(tx, ty, tz);
+  }
+  fitCamera();
+
   // Resize handler
   function onResize() {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
+    fitCamera();
     renderer.setSize(window.innerWidth, window.innerHeight);
   }
   window.addEventListener('resize', onResize, { passive: true });
@@ -342,21 +369,24 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
     if (!diving) {
       var camT = easeOutCubic(Math.min(1, elapsed / 1.65));
-      camera.position.set(
+      placeCamera(
         -1.5 + camT * 3.8,
         2.35 + camT * 0.55,
-        3.7 + camT * 0.9
+        3.7 + camT * 0.9,
+        -0.1, 0.55 + camT * 0.2, -0.15,
+        camFit
       );
-      camera.lookAt(-0.1, 0.55 + camT * 0.2, -0.15);
     } else {
       var dt = Math.min(1, (now - diveStart) / 650);
       var de = easeOutCubic(dt);
-      camera.position.set(
+      // Ease the fit factor back to 1 so the dive still lands on the screen
+      placeCamera(
         2.3 + de * (-0.2 - 2.3),
         2.9 + de * (1.3 - 2.9),
-        4.6 + de * (0.25 - 4.6)
+        4.6 + de * (0.25 - 4.6),
+        -0.2, 1.3, -0.95,
+        camFit + (1 - camFit) * de
       );
-      camera.lookAt(-0.2, 1.3, -0.95);
     }
 
     renderer.render(scene, camera);

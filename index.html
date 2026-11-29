@@ -25,7 +25,7 @@
     <!-- SEO -->
     <meta
       name="description"
-      content="B.M. Khashrul Alam, full-stack engineer (backend-focused) and Software Analyst (Assistant Manager) at SSL Wireless, Dhaka. Architect of ZCOMMERZ, a multi-vendor commerce platform (Laravel + GraphQL), IDCOL's rooftop-solar DRS platform, and the NestJS backend for Othership's Workplace Scheduler."
+      content="B.M. Khashrul Alam, full-stack engineer (backend-focused) and Software Analyst (Assistant Manager) at SSL Wireless, Dhaka. Architect of ZCOMMERZ, a multi-vendor commerce platform (Laravel + GraphQL), IDCOL's rooftop-solar DRS platform, the NestJS backend for Othership's Workplace Scheduler, and core backend work on the OTL manufacturing ERP."
     />
     <meta name="author" content="B.M. Khashrul Alam" />
     <meta name="robots" content="index, follow" />
@@ -36,7 +36,7 @@
     <meta property="og:title" content="B.M. Khashrul Alam | Full-Stack Engineer" />
     <meta
       property="og:description"
-      content="Full-stack, backend-first engineering for platforms that move money, power and people: ZCOMMERZ (a GraphQL commerce platform I architected), IDCOL's rooftop-solar platform and a NestJS workplace scheduler."
+      content="Full-stack, backend-first engineering for platforms that move money, power and people: ZCOMMERZ (a GraphQL commerce platform I architected), IDCOL's rooftop-solar platform, a NestJS workplace scheduler and a manufacturing ERP."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://khashrul.github.io/" />
@@ -110,6 +110,8 @@
           "Payment gateway integration",
           "Modular monolith architecture",
           "Maker-checker workflows",
+          "ERP systems",
+          "MongoDB",
           "LLM integration",
           "Magento 2"
         ]
@@ -120,7 +122,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap"
       rel="stylesheet"
     />
 
@@ -511,9 +513,8 @@
         <div class="wrap">
           <div class="hero-grid">
             <div class="hero-copy">
-              <svg class="signature-bg" viewBox="0 0 420 120" fill="none" aria-hidden="true">
-                <path class="sig-path" d="M24 92 C32 45, 42 18, 48 18 C46 54, 40 82, 38 94 M42 64 C58 46, 78 32, 92 26 M48 58 C64 68, 76 86, 94 88 C110 89, 124 66, 134 54 C128 70, 126 84, 134 86 C144 88, 158 64, 168 56 C164 72, 162 84, 172 86 C184 88, 200 64, 212 50 C208 66, 210 84, 222 86 C236 88, 250 62, 260 44 C264 26, 256 18, 250 32 C244 52, 246 82, 262 86 C276 89, 290 66, 302 54 C298 70, 300 84, 312 86 C328 88, 348 56, 366 24 C360 54, 358 78, 372 84 C384 89, 398 76, 408 66" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <!-- Handwritten signature: in normal flow (not absolute) so it never overlaps the status row -->
+              <p class="signature" aria-hidden="true">Khashrul Alam</p>
 
               <div class="status-row">
                 <p class="status">
@@ -546,9 +547,11 @@
               <p class="lede">
                 I architected <strong>ZCOMMERZ</strong>, a multi-vendor commerce
                 platform, lead development of
-                <strong>IDCOL’s rooftop-solar platform</strong>, and built the
+                <strong>IDCOL’s rooftop-solar platform</strong>, built the
                 NestJS backend of
-                <strong>Othership’s workplace scheduler</strong>. I work
+                <strong>Othership’s workplace scheduler</strong>, and extend
+                the <strong>OTL manufacturing ERP</strong> across trade,
+                production and reporting. I work
                 backend-first, from data model and APIs through to the React and
                 Next.js screens on top, and everything I ship is auditable,
                 secure by default and plain to run.
@@ -701,11 +704,11 @@
           <dl class="stats" aria-label="Career metrics">
             <div>
               <dt>production platforms</dt>
-              <dd>3</dd>
+              <dd>4</dd>
             </div>
             <div>
               <dt>commits authored in 2026</dt>
-              <dd>~2k</dd>
+              <dd>3k+</dd>
             </div>
             <div>
               <dt>domain modules shipped</dt>
@@ -725,7 +728,7 @@
           <header class="section-head work-head">
             <div>
               <p class="kicker">Selected work</p>
-              <h2 id="work-title">Three platforms, built end to end</h2>
+              <h2 id="work-title">Four platforms, built end to end</h2>
             </div>
             <p class="work-sub mono">Drag, scrub or click any card to inspect its architecture</p>
           </header>
@@ -801,7 +804,7 @@
                         <span>Core · Audit · Maker-Checker</span>
                       </div>
                       <div class="cf-metrics-row">
-                        <div><b>~690</b><span>commits</span></div>
+                        <div><b>~700</b><span>commits</span></div>
                         <div><b>6</b><span>modules</span></div>
                         <div><b>81</b><span>migrations</span></div>
                       </div>
@@ -841,7 +844,7 @@
                         <span>Bookings · Visitors · Teams</span>
                       </div>
                       <div class="cf-metrics-row">
-                        <div><b>Live</b><span>production</span></div>
+                        <div><b>~3,000</b><span>commits</span></div>
                         <div><b>5</b><span>capabilities</span></div>
                         <div><b>4</b><span>integrations</span></div>
                       </div>
@@ -854,12 +857,12 @@
                   <div class="cf-floor" aria-hidden="true"></div>
                 </article>
 
-                <!-- Card 04: Earlier Work -->
-                <article class="cf-card cf-earlier" data-index="3" data-case="case-earlier">
+                <!-- Card 04: OTL ERP -->
+                <article class="cf-card cf-erp" data-index="3" data-case="case-erp">
                   <div class="cf-card-body">
                     <div class="cf-glint" aria-hidden="true"></div>
                     <div class="cf-top">
-                      <span class="cf-eyebrow mono">~/archive · 2016 – 2025</span>
+                      <span class="cf-eyebrow mono">~/live · manufacturing ERP</span>
                       <span class="cf-num mono">04</span>
                     </div>
                     <div class="cf-visual">
@@ -868,25 +871,64 @@
                           <span class="pmark-num mono">04</span>
                         </span>
                         <div>
-                          <h4>Earlier Systems</h4>
-                          <p class="mono">Magento 2 · ERP · Yii / Solr</p>
+                          <h4>OTL ERP</h4>
+                          <p class="mono">Laravel 8 · MySQL · Queues</p>
                         </div>
                       </div>
                       <div class="cf-mini-arch">
-                        <span>Magento 2.x Extensions</span>
+                        <span>Web · Mobile · Report portal</span>
                         <i class="cf-pulse-line"></i>
-                        <span class="cf-arch-core">Enterprise ERP Modules</span>
+                        <span class="cf-arch-core">ERP API + Report API</span>
                         <i class="cf-pulse-line"></i>
-                        <span>Apache Solr · PostgreSQL</span>
+                        <span>Import · Export · Production · Inventory</span>
                       </div>
                       <div class="cf-metrics-row">
-                        <div><b>7+</b><span>years</span></div>
-                        <div><b>REST</b><span>&amp; GraphQL</span></div>
-                        <div><b>Next.js</b><span>&amp; Laravel</span></div>
+                        <div><b>~3,000</b><span>commits</span></div>
+                        <div><b>22</b><span>route modules</span></div>
+                        <div><b>3</b><span>repositories</span></div>
                       </div>
                     </div>
                     <div class="cf-foot">
-                      <span class="cf-title">Commerce, ERP &amp; search</span>
+                      <span class="cf-title">Trade, production &amp; reporting</span>
+                      <button type="button" class="cf-open-btn" data-open-case="case-erp">Inspect case ↗</button>
+                    </div>
+                  </div>
+                  <div class="cf-floor" aria-hidden="true"></div>
+                </article>
+
+                <!-- Card 05: Earlier Work -->
+                <article class="cf-card cf-earlier" data-index="4" data-case="case-earlier">
+                  <div class="cf-card-body">
+                    <div class="cf-glint" aria-hidden="true"></div>
+                    <div class="cf-top">
+                      <span class="cf-eyebrow mono">~/archive · 2016 – 2026</span>
+                      <span class="cf-num mono">05</span>
+                    </div>
+                    <div class="cf-visual">
+                      <div class="cf-brand-row">
+                        <span class="pmark" aria-hidden="true">
+                          <span class="pmark-num mono">05</span>
+                        </span>
+                        <div>
+                          <h4>More Systems</h4>
+                          <p class="mono">GraphQL commerce · NestJS · Magento</p>
+                        </div>
+                      </div>
+                      <div class="cf-mini-arch">
+                        <span>ESDF · DreamCommerce · Women for World</span>
+                        <i class="cf-pulse-line"></i>
+                        <span class="cf-arch-core">Laravel + GraphQL Commerce</span>
+                        <i class="cf-pulse-line"></i>
+                        <span>Case Mgmt · BAJUS · Yii / Solr</span>
+                      </div>
+                      <div class="cf-metrics-row">
+                        <div><b>7+</b><span>years</span></div>
+                        <div><b>10+</b><span>projects</span></div>
+                        <div><b>6k+</b><span>commits since 2023</span></div>
+                      </div>
+                    </div>
+                    <div class="cf-foot">
+                      <span class="cf-title">Commerce, case work &amp; search</span>
                       <button type="button" class="cf-open-btn" data-open-case="case-earlier">Inspect archive ↗</button>
                     </div>
                   </div>
@@ -898,12 +940,13 @@
             <!-- Tactile Bottom Metallic Slider -->
             <div class="cf-controls">
               <button type="button" class="cf-nav-btn" id="cf-prev" aria-label="Previous project">←</button>
-              <div class="cf-slider-track" id="cf-slider" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" tabindex="0">
+              <div class="cf-slider-track" id="cf-slider" role="slider" aria-label="Scroll through projects" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" tabindex="0">
                 <div class="cf-slider-thumb" id="cf-thumb" aria-hidden="true"></div>
                 <button type="button" class="cf-tick is-active" data-goto="0">01</button>
                 <button type="button" class="cf-tick" data-goto="1">02</button>
                 <button type="button" class="cf-tick" data-goto="2">03</button>
                 <button type="button" class="cf-tick" data-goto="3">04</button>
+                <button type="button" class="cf-tick" data-goto="4">05</button>
               </div>
               <button type="button" class="cf-nav-btn" id="cf-next" aria-label="Next project">→</button>
             </div>
@@ -1222,7 +1265,7 @@
                   </p>
                 </div>
                 <ul class="case-figs" aria-label="Key figures">
-                  <li><b>~690</b><span>of ~740 commits</span></li>
+                  <li><b>~700</b><span>of ~760 commits</span></li>
                   <li><b>6</b><span>bounded modules</span></li>
                   <li><b>5</b><span>user-facing apps</span></li>
                   <li><b>81</b><span>migrations</span></li>
@@ -1413,7 +1456,7 @@
               <header class="case-head">
                 <div class="case-title">
                   <p class="case-meta">
-                    <span>NestJS backend</span><span>Othership (UK)</span
+                    <span>NestJS backend</span><span>Jan 2023 – May 2025</span><span>Othership (UK)</span
                     ><span
                       ><a
                         href="https://hwms.othership.com/"
@@ -1454,7 +1497,7 @@
                 </div>
                 <ul class="case-figs" aria-label="Key figures">
                   <li><b>Live</b><span>in production</span></li>
-                  <li><b>NestJS</b><span>typed services</span></li>
+                  <li><b>~3,000</b><span>commits authored</span></li>
                   <li><b>5</b><span>capability areas</span></li>
                   <li><b>4</b><span>workplace integrations</span></li>
                 </ul>
@@ -1554,23 +1597,187 @@
                 </ul>
               </footer>
             </article>
+
+            <!-- 04: OTL ERP -->
+            <article
+              class="case case-erp"
+              id="case-erp"
+              aria-labelledby="case-erp-title"
+            >
+              <header class="case-head">
+                <div class="case-title">
+                  <p class="case-meta">
+                    <span>Backend engineer</span
+                    ><span>Jun 2025 – present</span><span>SSL Wireless</span>
+                  </p>
+                  <h3 id="case-erp-title">
+                    <span class="pmark" aria-hidden="true"
+                      ><span class="pmark-num mono">04</span></span
+                    >OTL Manufacturing ERP
+                  </h3>
+                  <p class="case-tagline">
+                    One system for a manufacturer’s trade documents, factory
+                    floor, stock and sales force, plus the reports management
+                    runs the business on.
+                  </p>
+                </div>
+                <ul class="case-figs" aria-label="Key figures">
+                  <li><b>~3,000</b><span>commits, 3 repos</span></li>
+                  <li><b>22</b><span>route modules</span></li>
+                  <li><b>107</b><span>migrations</span></li>
+                  <li><b>Live</b><span>daily operations</span></li>
+                </ul>
+              </header>
+
+              <div class="case-grid">
+                <dl class="psr">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>
+                      A manufacturer’s ERP covers import and export trade
+                      documents, the factory floor, warehouses and a field
+                      sales team, and its biggest reports must run without
+                      slowing day-to-day work.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>My role</dt>
+                    <dd>
+                      Core backend engineer on the ERP API, and drove the
+                      report-performance work across the report API and
+                      report portal.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Shipped</dt>
+                    <dd>
+                      Export PI, LC/SC and commercial-invoice flows, delivery
+                      limits, marketing-person visit plans, a management
+                      dashboard and streamed Excel/PDF reports.
+                    </dd>
+                  </div>
+                </dl>
+
+                <div class="decisions-wrap">
+                  <h4 class="sub">Key decisions</h4>
+                  <ol class="decisions">
+                    <li>
+                      <b>Reports off the main API.</b>Heavy reporting moved to
+                      its own Laravel service and portal, so a big export never
+                      slows order entry.
+                    </li>
+                    <li>
+                      <b>Stream, don’t buffer.</b>Large XLSX exports are
+                      written row by row and PDFs are merged in queued jobs,
+                      instead of building whole files in memory.
+                    </li>
+                    <li>
+                      <b>Targeted lookups.</b>Fetch PI lines and LC/SC per PI
+                      rather than scanning every PI, and index the tables
+                      reports actually filter on.
+                    </li>
+                    <li>
+                      <b>Permission on every route.</b>Spatie roles plus
+                      per-user warehouse scopes and an activity log, to keep
+                      one user out of another’s records.
+                    </li>
+                  </ol>
+                </div>
+
+                <figure class="diagram" aria-labelledby="dg-erp-cap">
+                  <figcaption id="dg-erp-cap">
+                    <span>System layout</span>
+                    <span class="dg-hint mono">Click node to inspect</span>
+                  </figcaption>
+                  <div class="dg-row dg-clients">
+                    <button type="button" class="dg-node" data-spec="Main ERP web app used by commercial, production, store and admin teams.">ERP web</button>
+                    <button type="button" class="dg-node" data-spec="Mobile endpoints for the field sales team: visit plans, customer profiles and feedback.">Mobile</button>
+                    <button type="button" class="dg-node" data-spec="Laravel + jQuery report portal: management dashboard, sales statements, competitor intelligence, target vs achievement.">Report portal</button>
+                  </div>
+                  <div class="dg-arrow" aria-hidden="true"></div>
+                  <button type="button" class="dg-gateway dg-node" data-spec="Laravel 8 REST API with Passport auth, Spatie permissions and service/repository layers. The report API shares its OAuth keys.">
+                    <b>ERP API · Report API</b>
+                    <small>Laravel 8 · Passport · Spatie permissions</small>
+                  </button>
+                  <div class="dg-arrow" aria-hidden="true"></div>
+                  <div class="dg-modules dg-features">
+                    <button type="button" class="dg-node" data-spec="Import PI, shipment, permit, bill of entry and QC.">Import</button>
+                    <button type="button" class="dg-node" data-spec="Export booking, PI, LC/SC, commercial invoice, payments and delivery-request limits.">Export</button>
+                    <button type="button" class="dg-node" data-spec="Production, bag production, hand-over, faulty goods and machine maintenance.">Production</button>
+                    <button type="button" class="dg-node" data-spec="Warehouses, stock movement and user-wise warehouse permissions.">Inventory</button>
+                    <button type="button" class="dg-node" data-spec="Marketing persons, visit plans, customer profiles and targets.">Sales force</button>
+                  </div>
+                  <p class="dg-inspector" aria-live="polite">Select any layer above to inspect its responsibility.</p>
+                </figure>
+              </div>
+
+              <footer class="case-foot">
+                <ul class="stack" aria-label="Technology used">
+                  <li>
+                    <svg class="ti b-laravel" aria-hidden="true">
+                      <use href="#i-laravel" /></svg
+                    >Laravel 8
+                  </li>
+                  <li>
+                    <svg class="ti b-php" aria-hidden="true">
+                      <use href="#i-php" /></svg
+                    >PHP 8
+                  </li>
+                  <li>
+                    <svg class="ti b-mysql" aria-hidden="true">
+                      <use href="#i-mysql" /></svg
+                    >MySQL
+                  </li>
+                  <li>Laravel Passport</li>
+                  <li>Spatie Permission</li>
+                  <li>Laravel Excel</li>
+                  <li>mPDF · Snappy</li>
+                  <li>Queues</li>
+                  <li>
+                    <svg class="ti b-jquery" aria-hidden="true">
+                      <use href="#i-jquery" /></svg
+                    >jQuery
+                  </li>
+                  <li>
+                    <svg class="ti b-docker" aria-hidden="true">
+                      <use href="#i-docker" /></svg
+                    >Docker
+                  </li>
+                </ul>
+              </footer>
+            </article>
           </div>
 
           <div class="earlier" id="case-earlier">
-            <h3 class="earlier-title">Earlier work</h3>
+            <h3 class="earlier-title">More work</h3>
             <ul class="earlier-list">
+              <li>
+                <b>GraphQL commerce backends</b
+                ><span
+                  >ESDF, DreamCommerce and Women for World marketplaces on
+                  Laravel + GraphQL (2023 – 2026).</span
+                >
+              </li>
+              <li>
+                <b>Case management API</b
+                ><span
+                  >NestJS 11 and MongoDB: issue tracking, notifications and
+                  user assignment (2025).</span
+                >
+              </li>
+              <li>
+                <b>Logistics &amp; web projects</b
+                ><span
+                  >CGL shipment and packing flows (2022 – 2023), the BAJUS
+                  member portal and SSL’s product showcase on Laravel 12
+                  (2026).</span
+                >
+              </li>
               <li>
                 <b>Magento 2 commerce</b
                 ><span
                   >Custom 2.x extensions for payments, shipping and third-party
                   integrations; storefronts on Laravel and Next.js.</span
-                >
-              </li>
-              <li>
-                <b>Enterprise ERP</b
-                ><span
-                  >Finance, HR, inventory and sales modules on Laravel and
-                  NestJS, integrated over REST and GraphQL.</span
                 >
               </li>
               <li>
@@ -1730,6 +1937,15 @@
                     Docker/Kubernetes deployment.
                   </li>
                   <li>
+                    Core backend engineer on the OTL manufacturing ERP since
+                    2025: export/LC flows, sales-force tools and streamed
+                    reports.
+                  </li>
+                  <li>
+                    Built the NestJS backend of Othership’s Workplace Scheduler
+                    (2023 – 2025), about 3,000 commits over two years.
+                  </li>
+                  <li>
                     Integrate payment gateways, couriers, marketplaces and
                     banking systems under Bangladesh Bank regulation and PCI-DSS
                     controls.
@@ -1837,6 +2053,14 @@
             <button
               type="button"
               class="tk-btn"
+              data-filter="erp"
+              aria-pressed="false"
+            >
+              <i class="pd pd-erp" aria-hidden="true"></i>OTL ERP
+            </button>
+            <button
+              type="button"
+              class="tk-btn"
               data-filter="earlier"
               aria-pressed="false"
             >
@@ -1847,7 +2071,7 @@
 
           <h3 class="tk-title">Core stack</h3>
           <ul class="core-grid">
-            <li class="core-card" data-projects="shop solar earlier">
+            <li class="core-card" data-projects="shop solar erp earlier">
               <div class="core-icons">
                 <svg class="ti ti-lg b-laravel" aria-hidden="true">
                   <use href="#i-laravel" /></svg
@@ -1863,10 +2087,10 @@
               <span
                 class="pdots"
                 role="img"
-                aria-label="Used in: ZCOMMERZ, IDCOL DRS, Earlier work"
+                aria-label="Used in: ZCOMMERZ, IDCOL DRS, OTL ERP, Earlier work"
                 ><i class="pd pd-shop"></i><i class="pd pd-solar"></i
                 ><i class="pd pd-earlier"></i
-              ></span>
+              ><i class="pd pd-erp"></i></span>
             </li>
             <li class="core-card" data-projects="ws earlier">
               <div class="core-icons">
@@ -1906,7 +2130,7 @@
                 ><i class="pd pd-shop"></i><i class="pd pd-earlier"></i
               ></span>
             </li>
-            <li class="core-card" data-projects="shop solar earlier">
+            <li class="core-card" data-projects="shop solar erp earlier">
               <div class="core-icons">
                 <svg class="ti ti-lg b-mariadb" aria-hidden="true">
                   <use href="#i-mariadb" /></svg
@@ -1922,12 +2146,12 @@
               <span
                 class="pdots"
                 role="img"
-                aria-label="Used in: ZCOMMERZ, IDCOL DRS, Earlier work"
+                aria-label="Used in: ZCOMMERZ, IDCOL DRS, OTL ERP, Earlier work"
                 ><i class="pd pd-shop"></i><i class="pd pd-solar"></i
                 ><i class="pd pd-earlier"></i
-              ></span>
+              ><i class="pd pd-erp"></i></span>
             </li>
-            <li class="core-card" data-projects="shop solar">
+            <li class="core-card" data-projects="shop solar erp">
               <div class="core-icons">
                 <svg class="ti ti-lg b-docker" aria-hidden="true">
                   <use href="#i-docker" /></svg
@@ -1943,11 +2167,11 @@
               <span
                 class="pdots"
                 role="img"
-                aria-label="Used in: ZCOMMERZ, IDCOL DRS"
+                aria-label="Used in: ZCOMMERZ, IDCOL DRS, OTL ERP"
                 ><i class="pd pd-shop"></i><i class="pd pd-solar"></i
-              ></span>
+              ><i class="pd pd-erp"></i></span>
             </li>
-            <li class="core-card" data-projects="shop solar">
+            <li class="core-card" data-projects="shop solar erp">
               <div class="core-icons">
                 <svg class="ti ti-lg b-claude" aria-hidden="true">
                   <use href="#i-claude" /></svg
@@ -1964,9 +2188,9 @@
               <span
                 class="pdots"
                 role="img"
-                aria-label="Used in: ZCOMMERZ, IDCOL DRS"
+                aria-label="Used in: ZCOMMERZ, IDCOL DRS, OTL ERP"
                 ><i class="pd pd-shop"></i><i class="pd pd-solar"></i
-              ></span>
+              ><i class="pd pd-erp"></i></span>
             </li>
           </ul>
 
@@ -2011,15 +2235,15 @@
                   <span>Nginx</span>
                   <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ"><i class="pd pd-shop"></i></span>
                 </li>
-                <li class="schip" data-projects="solar">
+                <li class="schip" data-projects="solar erp">
                   <svg class="ti b-gitlab" aria-hidden="true"><use href="#i-gitlab" /></svg>
                   <span>GitLab CI</span>
-                  <span class="pdots" role="img" aria-label="Used in: IDCOL DRS"><i class="pd pd-solar"></i></span>
+                  <span class="pdots" role="img" aria-label="Used in: IDCOL DRS, OTL ERP"><i class="pd pd-solar"></i><i class="pd pd-erp"></i></span>
                 </li>
-                <li class="schip" data-projects="shop solar ws earlier">
+                <li class="schip" data-projects="shop solar ws erp earlier">
                   <svg class="ti b-git" aria-hidden="true"><use href="#i-git" /></svg>
                   <span>Git</span>
-                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ, IDCOL DRS, Othership, Earlier work"><i class="pd pd-shop"></i><i class="pd pd-solar"></i><i class="pd pd-ws"></i><i class="pd pd-earlier"></i></span>
+                  <span class="pdots" role="img" aria-label="Used in: ZCOMMERZ, IDCOL DRS, Othership, OTL ERP, Earlier work"><i class="pd pd-shop"></i><i class="pd pd-solar"></i><i class="pd pd-ws"></i><i class="pd pd-erp"></i><i class="pd pd-earlier"></i></span>
                 </li>
                 <li class="schip" data-projects="shop earlier">
                   <svg class="ti b-aws" aria-hidden="true"><use href="#i-aws" /></svg>
@@ -2063,10 +2287,10 @@
                   <span>Node.js</span>
                   <span class="pdots" role="img" aria-label="Used in: Othership, Earlier work"><i class="pd pd-ws"></i><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="schip" data-projects="solar earlier">
+                <li class="schip" data-projects="solar erp earlier">
                   <svg class="ti b-javascript" aria-hidden="true"><use href="#i-javascript" /></svg>
                   <span>JavaScript</span>
-                  <span class="pdots" role="img" aria-label="Used in: IDCOL DRS, Earlier work"><i class="pd pd-solar"></i><i class="pd pd-earlier"></i></span>
+                  <span class="pdots" role="img" aria-label="Used in: IDCOL DRS, OTL ERP, Earlier work"><i class="pd pd-solar"></i><i class="pd pd-erp"></i><i class="pd pd-earlier"></i></span>
                 </li>
                 <li class="schip" data-projects="earlier">
                   <svg class="ti b-react" aria-hidden="true"><use href="#i-react" /></svg>
@@ -2083,10 +2307,10 @@
                   <span>Ant Design</span>
                   <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
                 </li>
-                <li class="schip" data-projects="earlier">
+                <li class="schip" data-projects="erp earlier">
                   <svg class="ti b-jquery" aria-hidden="true"><use href="#i-jquery" /></svg>
                   <span>jQuery</span>
-                  <span class="pdots" role="img" aria-label="Used in: Earlier work"><i class="pd pd-earlier"></i></span>
+                  <span class="pdots" role="img" aria-label="Used in: OTL ERP, Earlier work"><i class="pd pd-erp"></i><i class="pd pd-earlier"></i></span>
                 </li>
                 <li class="schip" data-projects="earlier">
                   <svg class="ti b-magento" aria-hidden="true"><use href="#i-magento" /></svg>

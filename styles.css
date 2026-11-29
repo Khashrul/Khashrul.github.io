@@ -20,6 +20,7 @@
   --accent: #0b7356;  --accent-soft: #e1f0e9;
   --solar: #965605;   --solar-soft: #f9ecd6;   --solar-fill: #c98411;
   --ws: #4a4fcf;      --ws-soft: #e9e9fb;
+  --erp: #b02f5c;     --erp-soft: #fbe6ee;
 
   --inv-bg: #14161a;  --inv-ink: #f3f2ee;  --inv-muted: #a6abb3;  --inv-line: #2c3138;  --inv-accent: #45d3a0;
   --shadow-sm: 0 1px 2px rgba(20, 20, 15, .06);
@@ -52,6 +53,7 @@
   --accent: #45d3a0;  --accent-soft: #0f271e;
   --solar: #f2b44e;   --solar-soft: #2a1f0d; --solar-fill: #f2b44e;
   --ws: #9a9fff;      --ws-soft: #1c1d3a;
+  --erp: #ff86ae;     --erp-soft: #2e1420;
 
   --inv-bg: #e9ebee;  --inv-ink: #101215;  --inv-muted: #4d535b;  --inv-line: #cdd1d6;  --inv-accent: #0b7356;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .45), inset 0 1px rgba(255, 255, 255, .06);
@@ -350,16 +352,17 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .hero-copy { position: relative; }
 
-.signature-bg {
-  position: absolute; top: -44px; left: -14px; width: 320px; height: auto;
-  color: var(--line-strong); opacity: .55; pointer-events: none; z-index: 0;
+/* Signature sits in normal flow above the status row, so it can't collide with it */
+.signature {
+  position: relative; z-index: 0; display: inline-block; margin: 0 0 6px -4px; padding-right: 12px;
+  font: 400 clamp(40px, 5.2vw, 58px)/1 "Mrs Saint Delafield", "Segoe Script", cursive;
+  color: var(--muted); opacity: .8; white-space: nowrap; pointer-events: none; user-select: none;
 }
-.sig-path {
-  stroke-dasharray: 1200; stroke-dashoffset: 1200;
-}
-:root[data-intro="done"] .sig-path,
-:root[data-intro="off"] .sig-path {
-  animation: drawSig 1.8s cubic-bezier(.45, .05, .55, .95) .15s forwards;
+/* Hidden while the intro plays, then "written" left to right */
+:root[data-intro="on"] .signature { clip-path: inset(0 100% 0 0); }
+:root[data-intro="done"] .signature,
+:root[data-intro="off"] .signature {
+  animation: drawSig 1.8s cubic-bezier(.45, .05, .55, .95) .15s both;
 }
 :root[data-intro="done"] .contact-pill {
   animation: contactDrop .7s cubic-bezier(.22, 1, .36, 1) .4s both;
@@ -368,7 +371,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes drawSig { to { stroke-dashoffset: 0; } }
+@keyframes drawSig { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 .status-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .status { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
@@ -478,6 +481,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .cf-card.is-dragging { transition: none; }
 .cf-solar { --c: var(--solar-fill); --c-soft: var(--solar-soft); }
 .cf-ws { --c: var(--ws); --c-soft: var(--ws-soft); }
+.cf-erp { --c: var(--erp); --c-soft: var(--erp-soft); }
 .cf-earlier { --c: var(--muted); --c-soft: var(--pill-bg); }
 
 .cf-card-body {
@@ -548,7 +552,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 .cf-nav-btn:hover { background: var(--pill-hover); transform: translateY(-1px); }
 .cf-slider-track {
-  position: relative; display: grid; grid-template-columns: repeat(4, 52px); align-items: center;
+  position: relative; display: grid; grid-template-columns: repeat(5, 52px); align-items: center;
   padding: 4px; border-radius: 999px; background: var(--pill-bg); touch-action: none; user-select: none; cursor: ew-resize;
   border: 1px solid var(--line-strong); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .45);
 }
@@ -606,6 +610,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 .case-solar { --c: var(--solar); --c-soft: var(--solar-soft); }
 .case-ws { --c: var(--ws); --c-soft: var(--ws-soft); }
+.case-erp { --c: var(--erp); --c-soft: var(--erp-soft); }
 
 .case-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px 32px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px dashed var(--line-strong); }
 .case-title { flex: 1 1 420px; min-width: 0; }
@@ -687,6 +692,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .dg-modules .more { background: transparent; border-style: dashed; color: var(--muted); }
 .dg-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dg-features .dg-node { font-weight: 500; color: var(--ink); }
+.dg-features .dg-node:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .dg-arrow { height: 16px; position: relative; display: grid; place-items: center; }
 .dg-arrow::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1.5px; background: var(--line-strong); }
 .dg-arrow::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); border: 4px solid transparent; border-top-color: var(--line-strong); border-bottom: 0; }
@@ -765,6 +771,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .pd-shop { background: var(--accent); }
 .pd-solar { background: var(--solar-fill); }
 .pd-ws { background: var(--ws); }
+.pd-erp { background: var(--erp); }
 .pd-earlier { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
 .pdots { display: inline-flex; gap: 4px; align-items: center; }
 
@@ -933,7 +940,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 
 /* ---------------- Reduced Motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
-  .sig-path { animation: none; stroke-dashoffset: 0; }
+  .signature { animation: none !important; clip-path: none !important; }
   .cf-pulse-line::after, .pulse::after { animation: none; }
   .js .pv-reveal { opacity: 1; filter: none; transform: none; transition: none; }
   .cf-card, .cf-slider-thumb, .page-shell { transition: none; }
@@ -991,7 +998,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   .section { padding: 68px 0; }
   .coverflow-stage { height: 500px; }
   .cf-card { width: min(330px, calc(100vw - 36px)); margin-left: calc(min(330px, calc(100vw - 36px)) / -2); }
-  .cf-slider-track { grid-template-columns: repeat(4, 42px); }
+  .cf-slider-track { grid-template-columns: repeat(5, 42px); }
   .cf-slider-thumb { width: 42px; }
 
   .case { padding: 20px 16px 18px; border-radius: 18px; }
