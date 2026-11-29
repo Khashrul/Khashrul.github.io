@@ -94,6 +94,8 @@ body {
   overflow: hidden; perspective: 1200px;
   transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1), filter .7s ease;
 }
+/* No scrolling behind the intro, so the page is still at the top when it hands over */
+:root[data-intro="on"], :root[data-intro="on"] body { overflow: hidden; }
 :root[data-intro="on"] .page-shell {
   opacity: 0; transform: scale(0.92);
 }
@@ -411,32 +413,22 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .menu-btn { display: none; }
 
 /* ---------------- Hero ---------------- */
-.hero { padding: 48px 0 72px; position: relative; }
+.hero { padding: 20px 0 72px; position: relative; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .hero-copy { position: relative; }
 
-/* Hand-drawn autograph: in normal flow above the status row, so it never overlaps.
-   Each pen stroke draws on in sequence (pathLength=1 makes dash maths length-independent). */
+/* Signature (Dynalight script): in normal flow above the status row, so it never overlaps.
+   script.js reveals it left to right while the pen writes; without JS it simply shows. */
 .signature {
-  display: block; width: min(500px, 100%); height: auto; margin: -10px 0 0 -12px;
+  display: block; width: min(330px, 100%); height: auto; margin: -10px 0 4px -6px;
   overflow: visible; color: var(--ink); pointer-events: none; user-select: none;
-  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 16%, transparent));
 }
-.sig-s { stroke-dasharray: 1; stroke-dashoffset: 0; }
-/* Blank while the intro plays, then signed stroke by stroke */
-:root[data-intro="on"] .sig-s { stroke-dashoffset: 1; }
-:root[data-intro="on"] .sig-dot { opacity: 0; }
-:root[data-intro="done"] .sig-s, :root[data-intro="off"] .sig-s { animation: sigInk var(--d) cubic-bezier(.5, .05, .5, .95) var(--t) both; }
-:root[data-intro="done"] .sig-dot, :root[data-intro="off"] .sig-dot { animation: sigDot .3s cubic-bezier(.34, 1.56, .64, 1) 2.95s both; transform-box: fill-box; transform-origin: center; }
-.sig-s1 { --t: .15s; --d: .32s; }
-.sig-s2 { --t: .45s; --d: .3s; }
-.sig-s3 { --t: .8s;  --d: 1.05s; }
-.sig-s4 { --t: 1.9s; --d: 1s; }
-@keyframes sigInk { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes sigDot { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
-/* Pen: hidden unless script.js drives it; when it does, CSS stroke animations step aside */
-.sig-pen { opacity: 0; filter: drop-shadow(4px 7px 5px rgba(0, 0, 0, .45)); }
-.signature.sig-js .sig-s, .signature.sig-js .sig-dot { animation: none !important; }
+.sig-text, .sig-shadow { font: 400 68px "Dynalight", "Segoe Script", cursive; word-spacing: -0.14em; }
+.sig-text { fill: currentColor; }
+/* Faint offset edge in the accent colour, like ink catching the light */
+.sig-shadow { fill: var(--accent); opacity: .2; }
+/* Pen: hidden unless script.js drives it */
+.sig-pen { opacity: 0; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .45)); }
 :root[data-intro="done"] .contact-pill {
   animation: contactDrop .7s cubic-bezier(.22, 1, .36, 1) .4s both;
 }
@@ -1027,7 +1019,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 
 /* ---------------- Reduced Motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
-  .sig-s, .sig-dot { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
   .contact-menu, .cm-item, .cm-ico, .contact-pill svg { transition: none !important; animation: none !important; }
   .cf-pulse-line::after, .pulse::after { animation: none; }
   .js .pv-reveal { opacity: 1; filter: none; transform: none; transition: none; }
@@ -1071,7 +1062,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 
   .hero { padding: 24px 0 56px; }
   .hero-copy { text-align: center; }
-  .signature { margin-inline: auto; width: min(360px, 94%); }
+  .signature { margin-inline: auto; width: min(290px, 86%); }
   .status-row, .status, .hero-cta, .hero-socials { justify-content: center; }
   .hero-avatar { display: block; }
   .hero-name { flex-direction: column; gap: 8px; font-size: 18px; color: var(--ink); }

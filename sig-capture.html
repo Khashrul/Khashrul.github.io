@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Signature Capture</title>
+<style>
+  :root { --bg:#06080b; --surface:#11151b; --ink:#e8ebef; --muted:#8c95a1; --line:#2d3440; --accent:#45d3a0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; padding: 28px 16px 60px; }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 16px; }
+  h1 { margin: 0; font-size: 22px; }
+  p { margin: 0; color: var(--muted); font-size: 14px; }
+  .pad { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 300px; touch-action: none; cursor: crosshair; }
+  .baseline { position: absolute; left: 6%; right: 6%; top: 68%; border-top: 1px dashed #2d3440; pointer-events: none; }
+  .baseline::before { content: "×"; position: absolute; left: -14px; top: -14px; color: var(--muted); font-size: 16px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 13.5px Inter, sans-serif; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #06231a; font-weight: 600; }
+  button:disabled { opacity: .4; cursor: default; }
+  .preview { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; min-height: 120px; display: grid; place-items: center; }
+  .preview svg { width: min(520px, 100%); height: auto; color: var(--ink); overflow: visible; }
+  .status { font: 13px monospace; color: var(--accent); min-height: 1.4em; }
+  ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sign your name</h1>
+  <ol>
+    <li>Sign “Khashrul Alam” in the box, the way you normally sign. Lift the pen between strokes as you naturally would.</li>
+    <li>Press <b>Preview replay</b> to watch it played back at your signing speed. Use <b>Clear</b> and sign again until you like it.</li>
+    <li>Press <b>Download</b>, then tell Claude it’s saved. It’ll be put on the site with the pen animation.</li>
+  </ol>
+
+  <div class="pad"><canvas id="pad"></canvas><div class="baseline"></div></div>
+
+  <div class="bar">
+    <button id="undo" disabled>Undo stroke</button>
+    <button id="clear" disabled>Clear</button>
+    <button id="play" disabled>Preview replay</button>
+    <button id="dl" class="primary" disabled>Download signature</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <div class="preview" id="preview"><p>Your replay preview appears here.</p></div>
+</div>
+
+<script>
+(function () {
+  var cv = document.getElementById('pad'), ctx = cv.getContext('2d');
+  var strokes = [], cur = null, dpr = Math.max(1, window.devicePixelRatio || 1);
+  var btn = function (id) { return document.getElementById(id); };
+
+  function resize() {
+    var r = cv.getBoundingClientRect();
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); redraw();
+  }
+  function pos(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; }
+
+  // Live drawing with speed-based width (faster = thinner), like real ink
+  function drawSeg(a, b) {
+    var d = Math.hypot(b.x - a.x, b.y - a.y), dt = Math.max(1, b.t - a.t);
+    var w = Math.max(1.2, Math.min(3.6, 3.6 - (d / dt) * 1.4));
+    ctx.strokeStyle = '#e8ebef'; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  function redraw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    strokes.forEach(function (s) {
+      if (s.length === 1) { ctx.fillStyle = '#e8ebef'; ctx.beginPath(); ctx.arc(s[0].x, s[0].y, 1.8, 0, 7); ctx.fill(); }
+      for (var i = 1; i < s.length; i++) drawSeg(s[i - 1], s[i]);
+    });
+  }
+  function sync() {
+    var has = strokes.length > 0;
+    ['undo', 'clear', 'play', 'dl'].forEach(function (id) { btn(id).disabled = !has; });
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); sync();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!cur) return;
+    var evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+    if (!evs.length) evs = [e];
+    evs.forEach(function (ev) {
+      var p = pos(ev), last = cur[cur.length - 1];
+      if (Math.hypot(p.x - last.x, p.y - last.y) >= 1.5) { cur.push(p); drawSeg(last, p); }
+    });
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) {
+    cv.addEventListener(n, function () { if (cur) { redraw(); } cur = null; });
+  });
+
+  btn('undo').onclick = function () { strokes.pop(); redraw(); sync(); };
+  btn('clear').onclick = function () { strokes = []; redraw(); sync(); btn('preview').innerHTML = '<p>Your replay preview appears here.</p>'; };
+
+  // Smooth points into an SVG path (quadratic curves through midpoints)
+  function toPath(s, ox, oy) {
+    var P = s.map(function (p) { return { x: +(p.x - ox).toFixed(1), y: +(p.y - oy).toFixed(1) }; });
+    if (P.length === 1) return 'M' + P[0].x + ' ' + P[0].y + ' l0.1 0';
+    if (P.length === 2) return 'M' + P[0].x + ' ' + P[0].y + ' L' + P[1].x + ' ' + P[1].y;
+    var d = 'M' + P[0].x + ' ' + P[0].y;
+    for (var i = 1; i < P.length - 1; i++) {
+      var mx = ((P[i].x + P[i + 1].x) / 2).toFixed(1), my = ((P[i].y + P[i + 1].y) / 2).toFixed(1);
+      d += ' Q' + P[i].x + ' ' + P[i].y + ' ' + mx + ' ' + my;
+    }
+    var L = P[P.length - 1]; return d + ' L' + L.x + ' ' + L.y;
+  }
+
+  function buildSvg() {
+    var xs = [], ys = [];
+    strokes.forEach(function (s) { s.forEach(function (p) { xs.push(p.x); ys.push(p.y); }); });
+    var pad = 8, minX = Math.min.apply(0, xs) - pad, minY = Math.min.apply(0, ys) - pad;
+    var w = Math.max.apply(0, xs) - minX + pad, h = Math.max.apply(0, ys) - minY + pad;
+    // Stroke width tuned so it renders ~2.4px when the signature is shown 500px wide
+    var base = 2.4 * w / 500;
+    var paths = strokes.map(function (s) {
+      var len = 0; for (var i = 1; i < s.length; i++) len += Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y);
+      var dur = Math.max(60, Math.round(s[s.length - 1].t - s[0].t));
+      var speed = len / dur; // px per ms
+      var sw = (base * Math.max(.7, Math.min(1.2, 1.25 - speed * .35))).toFixed(2);
+      return '<path class="sig-s" pathLength="1" stroke-width="' + sw + '" data-d="' + dur + '" d="' + toPath(s, minX, minY) + '"/>';
+    });
+    return '<svg class="signature" viewBox="0 0 ' + Math.round(w) + ' ' + Math.round(h) + '" aria-hidden="true">\n' +
+      '  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">\n    ' +
+      paths.join('\n    ') + '\n  </g>\n</svg>';
+  }
+
+  // Replay preview at the captured speed
+  btn('play').onclick = function () {
+    var box = btn('preview'); box.innerHTML = buildSvg();
+    var ps = Array.prototype.slice.call(box.querySelectorAll('.sig-s'));
+    ps.forEach(function (p) { p.style.strokeDasharray = '1'; p.style.strokeDashoffset = '1'; });
+    var delay = 0;
+    ps.forEach(function (p, i) {
+      var d = +p.getAttribute('data-d');
+      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: d, delay: delay, fill: 'forwards', easing: 'linear' });
+      delay += d + 120;
+    });
+  };
+
+  btn('dl').onclick = function () {
+    var blob = new Blob([buildSvg()], { type: 'image/svg+xml' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-signature.svg';
+    document.body.appendChild(a); a.click(); a.remove();
+    btn('status').textContent = 'Saved my-signature.svg to your Downloads folder.';
+  };
+
+  window.addEventListener('resize', resize); resize();
+})();
+</script>
+</body>
+</html>

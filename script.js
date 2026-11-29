@@ -36,88 +36,70 @@
     });
   })();
 
-  /* ---------- Signature: fountain pen writes the autograph ---------- */
-  // Drives each stroke's dashoffset and keeps the pen's nib on the drawing tip,
-  // lifting in small arcs between strokes, tapping the full stop, then leaving.
+  /* ---------- Signature: fountain pen writes the name ---------- */
+  // The name is set in a script font; a clip rect reveals it left to right while
+  // the pen's nib rides the leading edge with a natural up-and-down writing bob.
   (function () {
     var svg = document.querySelector('.signature');
+    var text = svg && svg.querySelector('.sig-text');
+    var reveal = svg && svg.querySelector('.sig-reveal');
     var pen = svg && svg.querySelector('.sig-pen');
-    var strokes = svg ? Array.prototype.slice.call(svg.querySelectorAll('.sig-s')) : [];
-    var dot = svg && svg.querySelector('.sig-dot');
-    if (!svg || !pen || !dot || !strokes.length || reducedMotion || !strokes[0].getTotalLength) return;
+    if (!svg || !text || !reveal || !text.getBBox) return;
 
-    svg.classList.add('sig-js');
-    strokes.forEach(function (s) { s.style.strokeDashoffset = '1'; });
-    dot.style.opacity = '0';
-
-    var SKEW = Math.tan(-8 * Math.PI / 180); // strokes live in a skewX(-8) group
-    var lens = strokes.map(function (s) { return s.getTotalLength(); });
-    function at(i, f) {
-      var p = strokes[i].getPointAtLength(lens[i] * Math.max(0, Math.min(1, f)));
-      return { x: p.x + p.y * SKEW, y: p.y };
+    var box = null;
+    // Fit the viewBox to the rendered text so it's never clipped or padded oddly
+    function fit() {
+      try { box = text.getBBox(); } catch (e) { return; }
+      if (!box || !box.width) return;
+      var pad = 6;
+      svg.setAttribute('viewBox', [box.x - pad, box.y - pad, box.width + pad * 2 + 2, box.height + pad * 2 + 2].map(function (n) { return n.toFixed(1); }).join(' '));
     }
-    var DOT = { x: 700, y: 100 };
-    var EXIT = { x: 760, y: 40 };
+    var fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('68px "Dynalight"').catch(function () {}) : Promise.resolve();
 
-    // Timeline (ms): draw = ink a stroke, lift = travel between strokes
-    var steps = [
-      { k: 'draw', i: 0, d: 340 },
-      { k: 'draw', i: 1, d: 300 },
-      { k: 'lift', from: function () { return at(1, 1); }, to: function () { return at(2, 0); }, d: 200 },
-      { k: 'draw', i: 2, d: 1100 },
-      { k: 'lift', from: function () { return at(2, 1); }, to: function () { return at(3, 0); }, d: 170 },
-      { k: 'draw', i: 3, d: 1050 },
-      { k: 'lift', from: function () { return at(3, 1); }, to: function () { return DOT; }, d: 240 },
-      { k: 'tap', d: 160 },
-      { k: 'exit', d: 600 }
-    ];
-    var total = steps.reduce(function (a, s) { return a + s.d; }, 0);
-    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-
-    function place(p, lift, extraRot) {
-      var wobble = Math.sin(performance.now() / 90) * 1.6;
-      pen.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + (p.y - (lift || 0)).toFixed(2) + ') rotate(' + (wobble + (extraRot || 0)).toFixed(2) + ')');
-    }
+    if (reducedMotion || !pen) { fontReady.then(fit); return; }
+    reveal.setAttribute('width', '0'); // hidden until signed
 
     function run() {
-      var start = performance.now();
+      fit();
+      if (!box) { reveal.setAttribute('width', '520'); return; }
+      var x0 = box.x - 4, x1 = box.x + box.width + 6;
+      var top = box.y + box.height * 0.22, bottom = box.y + box.height * 0.78;
+      var D = 2300, start = performance.now();
+      function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
       function frame(now) {
-        var t = now - start, acc = 0, si = 0;
-        while (si < steps.length - 1 && t > acc + steps[si].d) { acc += steps[si].d; si++; }
-        var s = steps[si], f = Math.max(0, Math.min(1, (t - acc) / s.d));
-        // Strokes before the current draw step are complete
-        steps.forEach(function (st, j) { if (j < si && st.k === 'draw') strokes[st.i].style.strokeDashoffset = '0'; });
-        pen.style.opacity = String(Math.min(1, t / 140));
-
-        if (s.k === 'draw') {
-          var e = ease(f);
-          strokes[s.i].style.strokeDashoffset = String(1 - e);
-          place(at(s.i, e));
-        } else if (s.k === 'lift') {
-          var a = s.from(), b = s.to(), e2 = ease(f);
-          place({ x: a.x + (b.x - a.x) * e2, y: a.y + (b.y - a.y) * e2 }, Math.sin(Math.PI * f) * 16, -4 * Math.sin(Math.PI * f));
-        } else if (s.k === 'tap') {
-          place(DOT, Math.abs(Math.sin(Math.PI * f)) * 6);
-          if (f > .45) dot.style.opacity = '1';
-        } else { // exit
-          var e3 = ease(f);
-          place({ x: DOT.x + (EXIT.x - DOT.x) * e3, y: DOT.y + (EXIT.y - DOT.y) * e3 }, 0, 8 * e3);
-          pen.style.opacity = String(1 - e3);
-        }
-        if (t < total) requestAnimationFrame(frame);
-        else { pen.style.opacity = '0'; strokes.forEach(function (st) { st.style.strokeDashoffset = '0'; }); dot.style.opacity = '1'; }
+        var t = Math.min(1, (now - start) / D);
+        var e = ease(t);
+        var x = x0 + (x1 - x0) * e;
+        reveal.setAttribute('x', (x0 - 40).toFixed(1));
+        reveal.setAttribute('width', (x - x0 + 40).toFixed(1));
+        // Bob between x-height and baseline ~11 times across the name, like letters being formed
+        var bob = 0.5 + 0.5 * Math.sin(e * Math.PI * 22);
+        var y = top + (bottom - top) * bob;
+        var wobble = Math.sin(now / 80) * 2;
+        pen.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + wobble.toFixed(1) + ')');
+        pen.style.opacity = String(Math.min(1, t * 8));
+        if (t < 1) { requestAnimationFrame(frame); return; }
+        // Lift away and fade
+        var liftStart = performance.now();
+        (function lift(n) {
+          var u = Math.min(1, (n - liftStart) / 500), le = ease(u);
+          pen.setAttribute('transform', 'translate(' + (x + 30 * le).toFixed(1) + ' ' + (y - 34 * le).toFixed(1) + ') rotate(' + (8 * le).toFixed(1) + ')');
+          pen.style.opacity = String(1 - le);
+          if (u < 1) requestAnimationFrame(lift);
+          else { reveal.setAttribute('x', '-40'); reveal.setAttribute('width', '9999'); }
+        })(liftStart);
       }
       requestAnimationFrame(frame);
     }
 
-    // Sign once the intro hands over (or right away if it's already finished)
+    function startWhenReady() { fontReady.then(function () { setTimeout(run, 150); }); }
     if (root.getAttribute('data-intro') === 'on') {
       var mo = new MutationObserver(function () {
-        if (root.getAttribute('data-intro') !== 'on') { mo.disconnect(); setTimeout(run, 150); }
+        if (root.getAttribute('data-intro') !== 'on') { mo.disconnect(); startWhenReady(); }
       });
       mo.observe(root, { attributes: true, attributeFilter: ['data-intro'] });
     } else {
-      setTimeout(run, 150);
+      startWhenReady();
     }
   })();
 
