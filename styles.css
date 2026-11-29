@@ -1269,11 +1269,21 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   .site-nav a.active { box-shadow: none; background: var(--bg-alt); }
   .nav-contact-mobile { display: block; }
 
-  .hero { padding: 24px 0 56px; }
+  .hero { padding: 20px 0 52px; }
   .hero-copy { text-align: center; }
-  .status-row, .status, .hero-cta, .hero-socials { justify-content: center; }
-  .hero-avatar { display: block; }
-  .hero-name { flex-direction: column; gap: 8px; font-size: 18px; color: var(--ink); }
+  .status-row, .hero-cta, .hero-socials { justify-content: center; }
+  .status {
+    justify-content: center; font-size: 12.5px; line-height: 1.4;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--pill-bg); border: 1px solid var(--line);
+  }
+  .hero-avatar {
+    display: block; width: 88px; height: 88px;
+    border: 2.5px solid color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent), var(--shadow);
+  }
+  .hero-name { flex-direction: column; gap: 10px; font-size: 17px; color: var(--ink); }
+  .hero-line { font-size: clamp(30px, 8.2vw, 40px); line-height: 1.24; }
   .lede { margin-left: auto; margin-right: auto; font-size: 16px; }
   .hero-cta .btn { flex: 1 1 auto; }
   .stats { grid-template-columns: 1fr 1fr; margin-top: 32px; padding-top: 0; }
