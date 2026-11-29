@@ -102,9 +102,11 @@ body {
 :root[data-intro="on"] .page-shell {
   opacity: 0;
   pointer-events: none;
+  will-change: opacity;
 }
 :root[data-intro="done"] .page-shell {
   opacity: 1;
+  transition: opacity .48s cubic-bezier(.22, 1, .36, 1);
 }
 
 :root[data-intro="on"] .intro-loader { display: grid; }
@@ -112,7 +114,7 @@ body {
   display: grid;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .42s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .48s cubic-bezier(.22, 1, .36, 1);
 }
 :root[data-intro="off"] .intro-loader { display: none; }
 

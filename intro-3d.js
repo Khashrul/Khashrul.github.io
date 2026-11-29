@@ -556,10 +556,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
   window.addEventListener('resize', onResize, { passive: true });
 
-  // Animation loop: assemble -> power -> boot -> zoom -> fade
+  // Animation loop: assemble -> power -> boot -> zoom (+ overlapped fade) -> off
   var startTime = performance.now();
   var running = true;
   var stage = 'assemble';
+  var fadeStarted = false;
   var SCR_X = -0.2, SCR_Y = 1.3, SCR_Z = -0.565;
 
   // Spherical state captured at start of zoom
@@ -567,8 +568,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   var zDistStart = 5.2, zAzStart = 0.45, zElStart = 0.38;
 
   function finishFade() {
-    if (stage === 'fade' || stage === 'off') return;
-    stage = 'fade';
+    if (fadeStarted) return;
+    fadeStarted = true;
     root.setAttribute('data-intro', 'done');
     setTimeout(function () {
       stage = 'off';
@@ -578,7 +579,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       setTimeout(function () {
         try { renderer.dispose(); } catch (e) {}
       }, 450);
-    }, 420);
+    }, 500);
   }
   window.__intro3dSkip = finishFade;
 
@@ -646,7 +647,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
         zAzStart = Math.atan2(dx, dz);
       }
     } else if (stage === 'zoom') {
-      var zt = Math.min(1, (elapsed - 2.95) / 1.10);
+      var zt = Math.min(1, (elapsed - 2.95) / 1.22);
       var a = easeInOutQuart(zt);
 
       var tx = zLookX + (SCR_X - zLookX) * a;
@@ -657,7 +658,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       var el = zElStart * (1 - a);
 
       var halfTan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      var dMatch = Math.min(0.56 / halfTan, 0.94 / (halfTan * camera.aspect));
+      var dMatch = Math.min(0.585 / halfTan, 0.985 / (halfTan * camera.aspect));
       // Exponential interpolation gives constant apparent zoom speed
       var d = zDistStart * Math.pow(dMatch / zDistStart, a);
 
@@ -668,7 +669,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       );
       camera.lookAt(tx, ty, tz);
 
-      if (zt >= 1) finishFade();
+      // Gently dim fake 2D CRT text into #06080b dot-matrix as real page fades in
+      if (zt > 0.62) {
+        var dim = smoothstep(Math.min(1, (zt - 0.62) / 0.38));
+        screenMat.opacity = 1 - 0.85 * dim;
+      }
+
+      // Overlap fade with the final glide so motion never freezes before handoff
+      if (zt >= 0.68 && !fadeStarted) finishFade();
     }
 
     renderer.render(scene, camera);
