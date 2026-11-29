@@ -105,7 +105,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   var avatarImg = new Image();
   var avatarReady = false;
   avatarImg.onload = function () { avatarReady = true; drawScreen(); };
-  avatarImg.src = 'assets/profile-360.webp';
+  avatarImg.src = 'assets/profile-360.webp?v=20261129t';
 
   function drawScreen() {
     // Matches --bg (#06080b) and --dot (#141820) of the live portfolio
