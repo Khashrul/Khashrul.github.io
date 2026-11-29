@@ -299,10 +299,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   // The workstation itself is roughly square on screen at the base framing, so
   // only viewports narrower than ~1.15:1 need extra horizontal room.
   var REF_ASPECT = 1.15;
-  var MARGIN = 1.2; // breathing room so the mouse and keyboard edges never clip
+  // Opening shot stays close and immersive (margin 1); as the camera settles
+  // the margin eases up so the final frame shows the whole workstation.
+  var MARGIN_START = 1.0;
+  var MARGIN_END = 1.16;
+  var margin = MARGIN_START;
   function fitCamera() {
     var aspect = window.innerWidth / Math.max(1, window.innerHeight);
-    var tanHalf = BASE_TAN * MARGIN * Math.max(1, REF_ASPECT / aspect);
+    var tanHalf = BASE_TAN * margin * Math.max(1, REF_ASPECT / aspect);
     camFit = 1;
     if (tanHalf > MAX_TAN) { camFit = tanHalf / MAX_TAN; tanHalf = MAX_TAN; }
     camera.aspect = aspect;
@@ -369,6 +373,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
     if (!diving) {
       var camT = easeOutCubic(Math.min(1, elapsed / 1.65));
+      margin = MARGIN_START + (MARGIN_END - MARGIN_START) * camT;
+      fitCamera();
       placeCamera(
         -1.5 + camT * 3.8,
         2.35 + camT * 0.55,
