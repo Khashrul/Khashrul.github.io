@@ -315,11 +315,17 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .header-left { display: flex; align-items: center; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
-.brand-mark {
-  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: var(--ink); color: var(--bg); font: 600 12px/1 var(--font-mono);
+/* Brand logo = the signature; script.js has the pen write it after the intro */
+.brand-logo {
+  display: block; height: 32px; width: auto; aspect-ratio: 466.4 / 86.8; overflow: visible;
+  color: var(--ink); transition: color .2s ease, transform .2s ease;
 }
-.brand-name { font-family: var(--font-head); font-size: 15.5px; letter-spacing: -0.01em; }
+.brand:hover .brand-logo { color: var(--accent); transform: translateY(-1px); }
+.sig-text { fill: currentColor; }
+/* Faint offset edge in the accent colour, like ink catching the light */
+.sig-shadow { fill: var(--accent); opacity: .22; }
+/* Pen: hidden unless script.js drives it */
+.sig-pen { opacity: 0; pointer-events: none; filter: drop-shadow(2px 4px 3px rgba(0, 0, 0, .45)); }
 
 .contact-menu-wrap { position: relative; }
 /* Contact menu: solid panel (nothing bleeds through), springy open, staggered rows */
@@ -413,22 +419,10 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .menu-btn { display: none; }
 
 /* ---------------- Hero ---------------- */
-.hero { padding: 20px 0 72px; position: relative; }
+.hero { padding: 40px 0 72px; position: relative; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .hero-copy { position: relative; }
 
-/* Signature (Dynalight script): in normal flow above the status row, so it never overlaps.
-   script.js reveals it left to right while the pen writes; without JS it simply shows. */
-.signature {
-  display: block; width: min(330px, 100%); height: auto; margin: -10px 0 4px -6px;
-  overflow: visible; color: var(--ink); pointer-events: none; user-select: none;
-}
-.sig-text, .sig-shadow { font: 400 68px "Dynalight", "Segoe Script", cursive; word-spacing: -0.14em; }
-.sig-text { fill: currentColor; }
-/* Faint offset edge in the accent colour, like ink catching the light */
-.sig-shadow { fill: var(--accent); opacity: .2; }
-/* Pen: hidden unless script.js drives it */
-.sig-pen { opacity: 0; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, .45)); }
 :root[data-intro="done"] .contact-pill {
   animation: contactDrop .7s cubic-bezier(.22, 1, .36, 1) .4s both;
 }
@@ -1062,7 +1056,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 
   .hero { padding: 24px 0 56px; }
   .hero-copy { text-align: center; }
-  .signature { margin-inline: auto; width: min(290px, 86%); }
   .status-row, .status, .hero-cta, .hero-socials { justify-content: center; }
   .hero-avatar { display: block; }
   .hero-name { flex-direction: column; gap: 8px; font-size: 18px; color: var(--ink); }

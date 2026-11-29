@@ -36,25 +36,23 @@
     });
   })();
 
-  /* ---------- Signature: fountain pen writes the name ---------- */
-  // The name is set in a script font; a clip rect reveals it left to right while
+  /* ---------- Brand logo: fountain pen writes the signature ---------- */
+  // After the intro, a clip rect reveals the signature logo left to right while
   // the pen's nib rides the leading edge with a natural up-and-down writing bob.
   (function () {
-    var svg = document.querySelector('.signature');
+    var svg = document.querySelector('.brand-logo');
     var text = svg && svg.querySelector('.sig-text');
     var reveal = svg && svg.querySelector('.sig-reveal');
     var pen = svg && svg.querySelector('.sig-pen');
     if (!svg || !text || !reveal || !text.getBBox) return;
 
     var box = null;
-    // Fit the viewBox to the rendered text so it's never clipped or padded oddly
+    // Measure the lettering (the logo's viewBox is already exact, so don't change it)
     function fit() {
-      try { box = text.getBBox(); } catch (e) { return; }
-      if (!box || !box.width) return;
-      var pad = 6;
-      svg.setAttribute('viewBox', [box.x - pad, box.y - pad, box.width + pad * 2 + 2, box.height + pad * 2 + 2].map(function (n) { return n.toFixed(1); }).join(' '));
+      try { box = text.getBBox(); } catch (e) { box = null; }
     }
-    var fontReady = (document.fonts && document.fonts.load) ? document.fonts.load('68px "Dynalight"').catch(function () {}) : Promise.resolve();
+    // The signature is outlined vector art (#logo-signature), so no font to wait for
+    var fontReady = Promise.resolve();
 
     if (reducedMotion || !pen) { fontReady.then(fit); return; }
     reveal.setAttribute('width', '0'); // hidden until signed
