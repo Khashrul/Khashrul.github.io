@@ -28,10 +28,13 @@
       root.setAttribute('data-intro', 'done');
       setTimeout(function () { root.setAttribute('data-intro', 'off'); }, 420);
     }
-    // Fallback timer only if 3D WebGL did not take over
+    // Fallback only if 3D WebGL fails to initialize within 900ms
+    setTimeout(function () {
+      if (!window.__intro3dActive && !finished) root.setAttribute('data-intro-fallback', 'on');
+    }, 900);
     var timer = setTimeout(function () {
       if (!window.__intro3dActive) finishIntro();
-    }, 2200);
+    }, 2600);
     if (skipBtn) skipBtn.addEventListener('click', function (e) { e.stopPropagation(); clearTimeout(timer); finishIntro(); });
     loader.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
     document.addEventListener('keydown', function onIntroKey(e) {

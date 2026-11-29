@@ -14,9 +14,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   } catch (e) {
+    root.setAttribute('data-intro-fallback', 'on');
     return;
   }
   window.__intro3dActive = true;
+  root.removeAttribute('data-intro-fallback');
 
   // Hide CSS fallback once WebGL is ready
   var fallback = loader.querySelector('.crt-desk');
@@ -577,7 +579,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       window.removeEventListener('resize', onResize);
       root.setAttribute('data-intro', 'off');
       setTimeout(function () {
-        try { renderer.dispose(); } catch (e) {}
+        try {
+          renderer.dispose();
+          renderer.forceContextLoss();
+        } catch (e) {}
       }, 450);
     }, 500);
   }

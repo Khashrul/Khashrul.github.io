@@ -119,11 +119,12 @@ body {
 :root[data-intro="off"] .intro-loader { display: none; }
 
 .crt-desk {
-  display: grid; gap: 28px; justify-items: center;
+  display: none; gap: 28px; justify-items: center;
   transform: rotateX(26deg) rotateZ(-20deg) scale(1);
   transform-style: preserve-3d;
   animation: deskCamera 2s cubic-bezier(.22, 1, .36, 1) forwards;
 }
+:root[data-intro-fallback="on"] .crt-desk { display: grid; }
 @keyframes deskCamera {
   0% { opacity: 0; transform: rotateX(34deg) rotateZ(-28deg) scale(1.22) translateY(36px); }
   20% { opacity: 1; }
