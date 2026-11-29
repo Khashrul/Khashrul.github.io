@@ -93,14 +93,7 @@ body {
   background: radial-gradient(circle at 50% 42%, #1b1e25 0%, #0a0c10 75%);
   overflow: hidden;
   will-change: opacity;
-  transition: opacity .35s ease;
 }
-.crt-bloom {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 10;
-  background: radial-gradient(circle at 50% 48%, rgba(69, 211, 160, 0.45) 0%, rgba(19, 21, 26, 0.85) 60%, rgba(6, 8, 11, 0.98) 90%);
-  transition: opacity .22s ease;
-}
-:root[data-intro="done"] .crt-bloom { opacity: 1; }
 
 /* No scrolling behind the intro, so the page is still at the top when it hands over */
 :root[data-intro="on"], :root[data-intro="on"] body,
@@ -112,7 +105,6 @@ body {
 }
 :root[data-intro="done"] .page-shell {
   opacity: 1;
-  transition: opacity .32s ease .06s;
 }
 
 :root[data-intro="on"] .intro-loader { display: grid; }
@@ -120,7 +112,7 @@ body {
   display: grid;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .32s ease .06s;
+  transition: opacity .42s cubic-bezier(.22, 1, .36, 1);
 }
 :root[data-intro="off"] .intro-loader { display: none; }
 

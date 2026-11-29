@@ -16,6 +16,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   } catch (e) {
     return;
   }
+  window.__intro3dActive = true;
 
   // Hide CSS fallback once WebGL is ready
   var fallback = loader.querySelector('.crt-desk');
@@ -91,89 +92,110 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     return g;
   }
 
-  // Live Portfolio Screen Texture
+  // Live Portfolio Screen Texture (high-DPI, drawn once)
   var scrCanvas = document.createElement('canvas');
-  scrCanvas.width = 512;
-  scrCanvas.height = 360;
+  scrCanvas.width = 1024;
+  scrCanvas.height = 610;
   var sctx = scrCanvas.getContext('2d');
   var scrTex = new THREE.CanvasTexture(scrCanvas);
   scrTex.colorSpace = THREE.SRGBColorSpace;
-  // Profile photo for the on-screen avatar (drawn once loaded; gradient until then)
+  scrTex.minFilter = THREE.LinearFilter;
+  scrTex.magFilter = THREE.LinearFilter;
+
   var avatarImg = new Image();
   var avatarReady = false;
-  avatarImg.onload = function () { avatarReady = true; };
+  avatarImg.onload = function () { avatarReady = true; drawScreen(); };
   avatarImg.src = 'assets/profile-360.webp';
-  function drawScreen(progress) {
-    sctx.fillStyle = '#070a0e';
-    sctx.fillRect(0, 0, 512, 360);
-    // Dot matrix
-    sctx.fillStyle = '#141922';
-    for (var x = 8; x < 512; x += 16) {
-      for (var y = 8; y < 360; y += 16) sctx.fillRect(x, y, 1.5, 1.5);
+
+  function drawScreen() {
+    // Matches --bg (#06080b) and --dot (#141820) of the live portfolio
+    sctx.fillStyle = '#06080b';
+    sctx.fillRect(0, 0, 1024, 610);
+    sctx.fillStyle = '#141820';
+    for (var x = 16; x < 1024; x += 24) {
+      for (var y = 16; y < 610; y += 24) sctx.fillRect(x, y, 2, 2);
     }
-    if (progress > 0.25) {
-      var a = Math.min(1, (progress - 0.25) * 2.2);
-      sctx.globalAlpha = a;
-      // Top pill
-      sctx.fillStyle = '#12151c';
-      sctx.fillRect(28, 22, 84, 22);
-      sctx.fillStyle = '#45d3a0';
-      sctx.beginPath(); sctx.arc(42, 33, 4, 0, Math.PI * 2); sctx.fill();
-      sctx.fillStyle = '#e8ebef';
-      sctx.font = '600 11px monospace';
-      sctx.fillText('contact', 54, 37);
 
-      // Avatar + Name
-      var grad = sctx.createLinearGradient(28, 70, 74, 116);
-      grad.addColorStop(0, '#45d3a0'); grad.addColorStop(1, '#4d88ff');
-      if (avatarReady) {
-        // Photo clipped to a circle, framed by an accent ring
-        sctx.save();
-        sctx.beginPath(); sctx.arc(52, 92, 22, 0, Math.PI * 2); sctx.clip();
-        var iw = avatarImg.naturalWidth, ih = avatarImg.naturalHeight, side = Math.min(iw, ih);
-        sctx.drawImage(avatarImg, (iw - side) / 2, Math.max(0, (ih - side) * 0.2), side, side, 30, 70, 44, 44);
-        sctx.restore();
-        sctx.strokeStyle = grad; sctx.lineWidth = 2.5;
-        sctx.beginPath(); sctx.arc(52, 92, 23.5, 0, Math.PI * 2); sctx.stroke();
-      } else {
-        sctx.fillStyle = grad;
-        sctx.beginPath(); sctx.arc(52, 92, 22, 0, Math.PI * 2); sctx.fill();
-      }
+    // Top bar mock
+    sctx.fillStyle = '#121418';
+    sctx.beginPath();
+    sctx.roundRect(72, 46, 130, 32, 16);
+    sctx.fill();
+    sctx.fillStyle = '#45d3a0';
+    sctx.beginPath(); sctx.arc(94, 62, 5, 0, Math.PI * 2); sctx.fill();
+    sctx.fillStyle = '#e8ebef';
+    sctx.font = '600 15px monospace';
+    sctx.fillText('contact', 110, 67);
 
-      sctx.fillStyle = '#e8ebef';
-      sctx.font = '700 20px sans-serif';
-      sctx.fillText('B.M. Khashrul Alam', 88, 88);
-      sctx.fillStyle = '#8c95a1';
-      sctx.font = '500 13px monospace';
-      sctx.fillText('Full-Stack Engineer · Dhaka', 88, 110);
-
-      // Bio line + chips
-      sctx.fillStyle = '#c3c9d1';
-      sctx.font = '400 13px sans-serif';
-      sctx.fillText('Platforms that move money, power & people.', 28, 152);
-
-      // Experience tree
-      sctx.fillStyle = '#45d3a0';
-      sctx.font = '500 12px monospace';
-      sctx.fillText('~/experience', 28, 196);
-      sctx.fillStyle = '#9aa3b0';
-      sctx.fillText('├── ssl-wireless/     2021–now', 28, 220);
-      sctx.fillText('├── zcommerz/         GraphQL · 35 mod', 28, 242);
-      sctx.fillText('└── idcol-drs/        Solar · Modular', 28, 264);
-
-      // Bottom slider preview
-      sctx.fillStyle = '#151920';
-      sctx.fillRect(156, 308, 200, 24);
-      sctx.fillStyle = '#45d3a0';
-      sctx.fillRect(162, 312, 42, 16);
-      sctx.globalAlpha = 1;
+    // Avatar + Name
+    var grad = sctx.createLinearGradient(72, 128, 148, 204);
+    grad.addColorStop(0, '#45d3a0'); grad.addColorStop(1, '#4d88ff');
+    if (avatarReady) {
+      sctx.save();
+      sctx.beginPath(); sctx.arc(108, 162, 34, 0, Math.PI * 2); sctx.clip();
+      var iw = avatarImg.naturalWidth, ih = avatarImg.naturalHeight, side = Math.min(iw, ih);
+      sctx.drawImage(avatarImg, (iw - side) / 2, Math.max(0, (ih - side) * 0.2), side, side, 74, 128, 68, 68);
+      sctx.restore();
+      sctx.strokeStyle = grad; sctx.lineWidth = 3;
+      sctx.beginPath(); sctx.arc(108, 162, 36, 0, Math.PI * 2); sctx.stroke();
+    } else {
+      sctx.fillStyle = grad;
+      sctx.beginPath(); sctx.arc(108, 162, 34, 0, Math.PI * 2); sctx.fill();
     }
-    // Scanlines
-    sctx.fillStyle = 'rgba(0,0,0,0.22)';
-    for (var sy = 0; sy < 360; sy += 4) sctx.fillRect(0, sy, 512, 1.5);
+
+    sctx.fillStyle = '#e8ebef';
+    sctx.font = '700 32px sans-serif';
+    sctx.fillText('B.M. Khashrul Alam', 164, 154);
+    sctx.fillStyle = '#8c95a1';
+    sctx.font = '500 18px monospace';
+    sctx.fillText('Full-Stack Engineer · Dhaka', 164, 184);
+
+    // Headline + colored chips
+    sctx.fillStyle = '#e8ebef';
+    sctx.font = '650 28px sans-serif';
+    sctx.fillText('Full-stack engineer for platforms that move', 72, 250);
+
+    var chips = [
+      { text: 'money', color: '#45d3a0', x: 72, w: 102 },
+      { text: 'power', color: '#f2b44e', x: 194, w: 100 },
+      { text: 'people.', color: '#9a9fff', x: 344, w: 112 }
+    ];
+    chips.forEach(function (ch) {
+      sctx.fillStyle = '#121418';
+      sctx.strokeStyle = '#2d3440';
+      sctx.lineWidth = 1.5;
+      sctx.beginPath();
+      sctx.roundRect(ch.x, 268, ch.w, 38, 9);
+      sctx.fill();
+      sctx.stroke();
+      sctx.fillStyle = ch.color;
+      sctx.font = 'italic 26px Georgia, serif';
+      sctx.fillText(ch.text, ch.x + 14, 295);
+    });
+    sctx.fillStyle = '#e8ebef';
+    sctx.font = '650 26px sans-serif';
+    sctx.fillText(',', 178, 295);
+    sctx.fillText('and', 300, 295);
+
+    // Experience tree
+    sctx.fillStyle = '#45d3a0';
+    sctx.font = '500 17px monospace';
+    sctx.fillText('~/experience', 72, 365);
+    sctx.fillStyle = '#9aa3b0';
+    sctx.fillText('├── ssl-wireless/     2021–now', 72, 400);
+    sctx.fillText('├── zcommerz/         GraphQL · 35 mod', 72, 432);
+    sctx.fillText('└── idcol-drs/        Solar · Modular', 72, 464);
+
+    // Bottom slider preview
+    sctx.fillStyle = '#121418';
+    sctx.strokeStyle = '#2d3440';
+    sctx.beginPath(); sctx.roundRect(352, 526, 320, 38, 19); sctx.fill(); sctx.stroke();
+    sctx.fillStyle = '#45d3a0';
+    sctx.beginPath(); sctx.roundRect(358, 532, 60, 26, 13); sctx.fill();
+
     scrTex.needsUpdate = true;
   }
-  drawScreen(0);
+  drawScreen();
 
   // 1. 3D CRT Monitor
   var monitor = new THREE.Group();
@@ -191,17 +213,72 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   rearBody.castShadow = true;
   monitor.add(rearBody);
 
-  // Recessed screen bezel
+  // Recessed screen bezel (dark CRT glass backing)
   var bezel = new THREE.Mesh(new THREE.BoxGeometry(2.14, 1.32, 0.08), plasticDark);
   bezel.position.set(0, 1.3, 0.34);
   monitor.add(bezel);
 
-  var screenMat = new THREE.MeshStandardMaterial({
-    map: scrTex, emissive: 0xffffff, emissiveMap: scrTex, emissiveIntensity: 0.9, roughness: 0.18, metalness: 0.1
+  // Dark off-state CRT glass
+  var glassBacking = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.98, 1.18),
+    new THREE.MeshStandardMaterial({ color: 0x050709, roughness: 0.14, metalness: 0.25 })
+  );
+  glassBacking.position.set(0, 1.3, 0.382);
+  monitor.add(glassBacking);
+
+  var screenMat = new THREE.MeshBasicMaterial({
+    map: scrTex, transparent: true, opacity: 0
   });
   var screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.98, 1.18), screenMat);
   screenMesh.position.set(0, 1.3, 0.385);
   monitor.add(screenMesh);
+
+  // CRT Power-On Beam & Static Shader Overlay
+  var staticMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uOpen: { value: 0 },
+      uOpacity: { value: 0 }
+    },
+    vertexShader: [
+      'varying vec2 vUv;',
+      'void main() {',
+      '  vUv = uv;',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'varying vec2 vUv;',
+      'uniform float uTime;',
+      'uniform float uOpen;',
+      'uniform float uOpacity;',
+      'float hash(vec2 p) {',
+      '  p = fract(p * vec2(123.34, 456.21));',
+      '  p += dot(p, p + 45.32);',
+      '  return fract(p.x * p.y);',
+      '}',
+      'void main() {',
+      '  vec2 uv = vUv;',
+      '  float r = length((uv - 0.5) * vec2(1.15, 1.0));',
+      '  float vig = pow(smoothstep(0.78, 0.05, r), 1.4);',
+      '  float t = floor(uTime * 30.0);',
+      '  float n = hash(floor(uv * vec2(220.0, 140.0)) + t);',
+      '  float scan = 0.85 + 0.15 * sin(uv.y * 360.0);',
+      '  float line = exp(-abs(uv.y - 0.5) * 32.0);',
+      '  float hot = (1.0 - smoothstep(0.0, 0.35, uOpen)) * 2.4 * line;',
+      '  vec3 phosphor = vec3(0.42, 0.62, 0.58) * (0.35 + 0.65 * n) * scan + vec3(0.75, 0.95, 0.9) * hot;',
+      '  float alpha = uOpacity * clamp(vig + hot, 0.0, 1.0);',
+      '  gl_FragColor = vec4(phosphor * vig + vec3(0.8, 1.0, 0.92) * hot, alpha);',
+      '}'
+    ].join('\n')
+  });
+  var staticMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.98, 1.18), staticMat);
+  staticMesh.position.set(0, 1.3, 0.388);
+  staticMesh.scale.set(0.001, 0.001, 1);
+  staticMesh.visible = false;
+  monitor.add(staticMesh);
 
   // Lower control strip: speaker vents, 3 buttons, tuning bar, knob, RGB
   for (var v = 0; v < 7; v++) {
@@ -334,27 +411,111 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     }
   }
 
-  // 3. 3D Retro 2-Button Mouse
+  // 3. 3D Sculpted Retro 2-Button Mouse + Cord
   var mouse = new THREE.Group();
-  mouse.position.set(1.52, 0.08, 0.85);
+  mouse.position.set(1.52, 0, 0.85);
   scene.add(mouse);
 
-  var mouseBody = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.88), plasticLight);
+  // Dark bottom base pad (two-tone seam on desk)
+  var skirtShape = new THREE.Shape();
+  var sw2 = 0.24, sl2 = 0.42, sr = 0.12;
+  skirtShape.moveTo(-sw2 + sr, -sl2);
+  skirtShape.lineTo(sw2 - sr, -sl2);
+  skirtShape.quadraticCurveTo(sw2, -sl2, sw2, -sl2 + sr);
+  skirtShape.lineTo(sw2, sl2 - sr);
+  skirtShape.quadraticCurveTo(sw2, sl2, sw2 - sr, sl2);
+  skirtShape.lineTo(-sw2 + sr, sl2);
+  skirtShape.quadraticCurveTo(-sw2, sl2, -sw2, sl2 - sr);
+  skirtShape.lineTo(-sw2, -sl2 + sr);
+  skirtShape.quadraticCurveTo(-sw2, -sl2, -sw2 + sr, -sl2);
+
+  var skirtGeo = new THREE.ExtrudeGeometry(skirtShape, {
+    depth: 0.022, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.01, bevelSegments: 3
+  });
+  skirtGeo.rotateX(Math.PI / 2);
+  var mouseSkirt = new THREE.Mesh(skirtGeo, plasticDark);
+  mouseSkirt.position.y = 0.028;
+  mouseSkirt.castShadow = true;
+  mouseSkirt.receiveShadow = true;
+  mouse.add(mouseSkirt);
+
+  // Ergonomic curved side-profile extruded along X with smooth bevels
+  var mProfile = new THREE.Shape();
+  mProfile.moveTo(-0.38, 0.02);
+  mProfile.lineTo(0.38, 0.02);
+  mProfile.quadraticCurveTo(0.41, 0.09, 0.34, 0.145);
+  mProfile.bezierCurveTo(0.22, 0.20, 0.02, 0.205, -0.10, 0.175);
+  mProfile.lineTo(-0.34, 0.11);
+  mProfile.quadraticCurveTo(-0.40, 0.08, -0.38, 0.02);
+
+  var shellGeo = new THREE.ExtrudeGeometry(mProfile, {
+    depth: 0.38, bevelEnabled: true, bevelThickness: 0.065, bevelSize: 0.045, bevelSegments: 8, curveSegments: 20
+  });
+  shellGeo.center();
+  // Extruded along +Z in 2D shape space; rotateY(-PI/2) puts profile Z->X, profile X->Z
+  shellGeo.rotateY(-Math.PI / 2);
+  var mouseBody = new THREE.Mesh(shellGeo, plasticLight);
+  mouseBody.position.set(0, 0.115, 0);
   mouseBody.castShadow = true;
   mouseBody.receiveShadow = true;
   mouse.add(mouseBody);
 
-  var mLeft = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.34), keyDarkMat);
-  mLeft.position.set(-0.125, 0.085, -0.22);
+  // Bevelled retro mouse buttons conforming to the front slope
+  function makeMouseButton() {
+    var bs = new THREE.Shape();
+    var bw = 0.092, bh = 0.145, br = 0.024;
+    bs.moveTo(-bw + br, -bh);
+    bs.lineTo(bw - br, -bh);
+    bs.quadraticCurveTo(bw, -bh, bw, -bh + br);
+    bs.lineTo(bw, bh - br);
+    bs.quadraticCurveTo(bw, bh, bw - br, bh);
+    bs.lineTo(-bw + br, bh);
+    bs.quadraticCurveTo(-bw, bh, -bw, bh - br);
+    bs.lineTo(-bw, -bh + br);
+    bs.quadraticCurveTo(-bw, -bh, -bw + br, -bh);
+    var bg = new THREE.ExtrudeGeometry(bs, {
+      depth: 0.024, bevelEnabled: true, bevelThickness: 0.009, bevelSize: 0.009, bevelSegments: 4
+    });
+    bg.rotateX(Math.PI / 2);
+    return bg;
+  }
+  var btnGeo = makeMouseButton();
+  var mLeft = new THREE.Mesh(btnGeo, keyDarkMat);
+  mLeft.position.set(-0.108, 0.174, -0.205);
+  mLeft.rotation.x = 0.23;
   mLeft.castShadow = true;
   mouse.add(mLeft);
 
-  var mRight = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.34), keyDarkMat);
-  mRight.position.set(0.125, 0.085, -0.22);
+  var mRight = new THREE.Mesh(btnGeo, keyDarkMat);
+  mRight.position.set(0.108, 0.174, -0.205);
+  mRight.rotation.x = 0.23;
   mRight.castShadow = true;
   mouse.add(mRight);
 
-  addRgbBadge(mouse, 0, -0.02, 0.445, 0.72);
+  // Recessed dark button well seam
+  var btnWell = new THREE.Mesh(new THREE.BoxGeometry(0.415, 0.015, 0.315), plasticDark);
+  btnWell.position.set(0, 0.158, -0.205);
+  btnWell.rotation.x = 0.23;
+  mouse.add(btnWell);
+
+  // Side RGB badge
+  var sideBadge = addRgbBadge(mouse, 0.258, 0.075, 0.16, 0.65);
+  sideBadge.rotation.y = Math.PI / 2;
+
+  // Curved retro mouse cable sweeping to behind the monitor
+  var cordCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(1.52, 0.045, 0.43),
+    new THREE.Vector3(1.52, 0.016, 0.20),
+    new THREE.Vector3(1.68, 0.014, -0.18),
+    new THREE.Vector3(1.42, 0.014, -0.68),
+    new THREE.Vector3(0.65, 0.016, -0.95)
+  ]);
+  var mouseCord = new THREE.Mesh(
+    new THREE.TubeGeometry(cordCurve, 44, 0.014, 10, false),
+    plasticMid
+  );
+  mouseCord.castShadow = true;
+  scene.add(mouseCord);
 
   // Fit the whole workstation (monitor, keyboard, mouse) on any viewport.
   // The shot was framed for 16:9 at 36° FOV; narrower screens widen the FOV
@@ -395,42 +556,41 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
   window.addEventListener('resize', onResize, { passive: true });
 
-  // Animation loop
+  // Animation loop: assemble -> power -> boot -> zoom -> fade
   var startTime = performance.now();
   var running = true;
-  var diving = false;
-  var diveStart = 0;
-  var diveStartX = 2.3, diveStartY = 2.9, diveStartZ = 4.6;
-  var diveLookX = -0.1, diveLookY = 0.75, diveLookZ = -0.15;
+  var stage = 'assemble';
+  var SCR_X = -0.2, SCR_Y = 1.3, SCR_Z = -0.565;
 
-  // Listen for intro completion to trigger dive into CRT screen
-  var obs = new MutationObserver(function () {
-    var st = root.getAttribute('data-intro');
-    if (st === 'done' && !diving) {
-      diving = true;
-      diveStart = performance.now();
-      diveStartX = camera.position.x;
-      diveStartY = camera.position.y;
-      diveStartZ = camera.position.z;
-    } else if (st === 'off') {
+  // Spherical state captured at start of zoom
+  var zLookX = -0.1, zLookY = 0.75, zLookZ = -0.15;
+  var zDistStart = 5.2, zAzStart = 0.45, zElStart = 0.38;
+
+  function finishFade() {
+    if (stage === 'fade' || stage === 'off') return;
+    stage = 'fade';
+    root.setAttribute('data-intro', 'done');
+    setTimeout(function () {
+      stage = 'off';
       running = false;
-      obs.disconnect();
       window.removeEventListener('resize', onResize);
+      root.setAttribute('data-intro', 'off');
       setTimeout(function () {
         try { renderer.dispose(); } catch (e) {}
-      }, 500);
-    }
-  });
-  obs.observe(root, { attributes: true, attributeFilter: ['data-intro'] });
+      }, 450);
+    }, 420);
+  }
+  window.__intro3dSkip = finishFade;
 
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeInOutQuart(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+  function smoothstep(t) { return t * t * (3 - 2 * t); }
 
   function animate(now) {
     if (!running) return;
     var elapsed = (now - startTime) / 1000;
 
-    // Cascade keycaps
+    // 1. Cascade keycaps during assemble (0 -> 1.15s)
     for (var i = 0; i < keycaps.length; i++) {
       var kc = keycaps[i];
       var kt = Math.max(0, Math.min(1, (elapsed - kc.delay) / 0.28));
@@ -443,12 +603,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       }
     }
 
-    // Update CRT screen only while animating (avoids continuous GPU texture re-uploads)
-    if (elapsed <= 1.55) {
-      drawScreen(elapsed / 1.5);
-    }
-
-    if (!diving) {
+    if (stage === 'assemble') {
       var camT = easeOutCubic(Math.min(1, elapsed / 1.65));
       margin = MARGIN_START + (MARGIN_END - MARGIN_START) * camT;
       fitCamera();
@@ -459,36 +614,61 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
         -0.1, 0.55 + camT * 0.2, -0.15,
         camFit
       );
-    } else {
-      var dt = Math.min(1, (now - diveStart) / 360);
-      var de = easeInOutCubic(dt);
-      
-      // Target screen center: x: -0.2, y: 1.3, z: -0.565
-      var endCamX = -0.2;
-      var endCamY = 1.3;
-      var endCamZ = -0.46;
-      var endLookX = -0.2;
-      var endLookY = 1.3;
-      var endLookZ = -0.565;
+      screenGlow.intensity = 0;
+      if (elapsed >= 1.75) stage = 'power';
+    } else if (stage === 'power') {
+      var pt = elapsed - 1.75;
+      staticMesh.visible = true;
+      var sx = pt < 0.14 ? easeOutCubic(pt / 0.14) : 1;
+      var sy = pt < 0.14 ? 0.015 : 0.015 + 0.985 * easeOutCubic(Math.min(1, (pt - 0.14) / 0.30));
+      staticMesh.scale.set(Math.max(0.001, sx), sy, 1);
+      staticMat.uniforms.uTime.value = elapsed;
+      staticMat.uniforms.uOpen.value = Math.min(1, pt / 0.44);
+      staticMat.uniforms.uOpacity.value = 1;
+      screenGlow.intensity = 2.2 * sx * Math.sqrt(sy);
+      if (pt >= 0.55) stage = 'boot';
+    } else if (stage === 'boot') {
+      var bt = elapsed - 2.30;
+      var b = smoothstep(Math.min(1, bt / 0.45));
+      screenMat.opacity = b;
+      staticMat.uniforms.uTime.value = elapsed;
+      staticMat.uniforms.uOpacity.value = Math.pow(1 - b, 1.6);
+      screenGlow.intensity = 2.2 - 1.45 * b;
+      if (bt >= 0.45) staticMesh.visible = false;
+      if (bt >= 0.65) {
+        stage = 'zoom';
+        // Capture exact spherical coordinates relative to initial lookAt for seamless zoom
+        var dx = camera.position.x - zLookX;
+        var dy = camera.position.y - zLookY;
+        var dz = camera.position.z - zLookZ;
+        zDistStart = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        zElStart = Math.asin(Math.max(-0.99, Math.min(0.99, dy / zDistStart)));
+        zAzStart = Math.atan2(dx, dz);
+      }
+    } else if (stage === 'zoom') {
+      var zt = Math.min(1, (elapsed - 2.95) / 1.10);
+      var a = easeInOutQuart(zt);
+
+      var tx = zLookX + (SCR_X - zLookX) * a;
+      var ty = zLookY + (SCR_Y - zLookY) * a;
+      var tz = zLookZ + (SCR_Z - zLookZ) * a;
+
+      var az = zAzStart * (1 - a);
+      var el = zElStart * (1 - a);
+
+      var halfTan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      var dMatch = Math.min(0.56 / halfTan, 0.94 / (halfTan * camera.aspect));
+      // Exponential interpolation gives constant apparent zoom speed
+      var d = zDistStart * Math.pow(dMatch / zDistStart, a);
 
       camera.position.set(
-        diveStartX + (endCamX - diveStartX) * de,
-        diveStartY + (endCamY - diveStartY) * de,
-        diveStartZ + (endCamZ - diveStartZ) * de
+        tx + d * Math.cos(el) * Math.sin(az),
+        ty + d * Math.sin(el),
+        tz + d * Math.cos(el) * Math.cos(az)
       );
-      camera.lookAt(
-        diveLookX + (endLookX - diveLookX) * de,
-        diveLookY + (endLookY - diveLookY) * de,
-        diveLookZ + (endLookZ - diveLookZ) * de
-      );
+      camera.lookAt(tx, ty, tz);
 
-      // Boost screen phosphor emissive bloom during the plunge
-      if (screenMat) {
-        screenMat.emissiveIntensity = 0.9 + dt * 2.5;
-      }
-      if (screenGlow) {
-        screenGlow.intensity = 0.45 + dt * 3.0;
-      }
+      if (zt >= 1) finishFade();
     }
 
     renderer.render(scene, camera);

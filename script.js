@@ -21,14 +21,24 @@
     function finishIntro() {
       if (finished) return;
       finished = true;
+      if (window.__intro3dSkip) {
+        window.__intro3dSkip();
+        return;
+      }
       root.setAttribute('data-intro', 'done');
-      setTimeout(function () { root.setAttribute('data-intro', 'off'); }, 380);
+      setTimeout(function () { root.setAttribute('data-intro', 'off'); }, 420);
     }
-    var timer = setTimeout(finishIntro, 2400);
-    if (skipBtn) skipBtn.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
+    // Fallback timer only if 3D WebGL did not take over
+    var timer = setTimeout(function () {
+      if (!window.__intro3dActive) finishIntro();
+    }, 2200);
+    if (skipBtn) skipBtn.addEventListener('click', function (e) { e.stopPropagation(); clearTimeout(timer); finishIntro(); });
     loader.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
     document.addEventListener('keydown', function onIntroKey(e) {
-      if (finished) { document.removeEventListener('keydown', onIntroKey); return; }
+      if (finished || root.getAttribute('data-intro') !== 'on') {
+        document.removeEventListener('keydown', onIntroKey);
+        return;
+      }
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
         clearTimeout(timer);
         finishIntro();
