@@ -32,7 +32,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   scene.background = new THREE.Color(0x13151a);
   scene.fog = new THREE.FogExp2(0x13151a, 0.045);
 
-  var camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 40);
+  var camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.02, 40);
   camera.position.set(-1.5, 2.35, 3.7);
   camera.lookAt(0, 0.45, 0.35);
 
@@ -400,6 +400,8 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   var running = true;
   var diving = false;
   var diveStart = 0;
+  var diveStartX = 2.3, diveStartY = 2.9, diveStartZ = 4.6;
+  var diveLookX = -0.1, diveLookY = 0.75, diveLookZ = -0.15;
 
   // Listen for intro completion to trigger dive into CRT screen
   var obs = new MutationObserver(function () {
@@ -407,16 +409,22 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     if (st === 'done' && !diving) {
       diving = true;
       diveStart = performance.now();
+      diveStartX = camera.position.x;
+      diveStartY = camera.position.y;
+      diveStartZ = camera.position.z;
     } else if (st === 'off') {
       running = false;
       obs.disconnect();
       window.removeEventListener('resize', onResize);
-      renderer.dispose();
+      setTimeout(function () {
+        try { renderer.dispose(); } catch (e) {}
+      }, 500);
     }
   });
   obs.observe(root, { attributes: true, attributeFilter: ['data-intro'] });
 
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   function animate(now) {
     if (!running) return;
@@ -435,8 +443,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       }
     }
 
-    // Update CRT screen
-    drawScreen(Math.min(1, elapsed / 1.5));
+    // Update CRT screen only while animating (avoids continuous GPU texture re-uploads)
+    if (elapsed <= 1.55) {
+      drawScreen(elapsed / 1.5);
+    }
 
     if (!diving) {
       var camT = easeOutCubic(Math.min(1, elapsed / 1.65));
@@ -450,16 +460,35 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
         camFit
       );
     } else {
-      var dt = Math.min(1, (now - diveStart) / 650);
-      var de = easeOutCubic(dt);
-      // Ease the fit factor back to 1 so the dive still lands on the screen
-      placeCamera(
-        2.3 + de * (-0.2 - 2.3),
-        2.9 + de * (1.3 - 2.9),
-        4.6 + de * (0.25 - 4.6),
-        -0.2, 1.3, -0.95,
-        camFit + (1 - camFit) * de
+      var dt = Math.min(1, (now - diveStart) / 360);
+      var de = easeInOutCubic(dt);
+      
+      // Target screen center: x: -0.2, y: 1.3, z: -0.565
+      var endCamX = -0.2;
+      var endCamY = 1.3;
+      var endCamZ = -0.46;
+      var endLookX = -0.2;
+      var endLookY = 1.3;
+      var endLookZ = -0.565;
+
+      camera.position.set(
+        diveStartX + (endCamX - diveStartX) * de,
+        diveStartY + (endCamY - diveStartY) * de,
+        diveStartZ + (endCamZ - diveStartZ) * de
       );
+      camera.lookAt(
+        diveLookX + (endLookX - diveLookX) * de,
+        diveLookY + (endLookY - diveLookY) * de,
+        diveLookZ + (endLookZ - diveLookZ) * de
+      );
+
+      // Boost screen phosphor emissive bloom during the plunge
+      if (screenMat) {
+        screenMat.emissiveIntensity = 0.9 + dt * 2.5;
+      }
+      if (screenGlow) {
+        screenGlow.intensity = 0.45 + dt * 3.0;
+      }
     }
 
     renderer.render(scene, camera);

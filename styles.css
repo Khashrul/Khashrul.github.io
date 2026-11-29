@@ -91,17 +91,36 @@ body {
 .intro-loader {
   position: fixed; inset: 0; z-index: 200; display: none; place-items: center;
   background: radial-gradient(circle at 50% 42%, #1b1e25 0%, #0a0c10 75%);
-  overflow: hidden; perspective: 1200px;
-  transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1), filter .7s ease;
+  overflow: hidden;
+  will-change: opacity;
+  transition: opacity .35s ease;
 }
+.crt-bloom {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 10;
+  background: radial-gradient(circle at 50% 48%, rgba(69, 211, 160, 0.45) 0%, rgba(19, 21, 26, 0.85) 60%, rgba(6, 8, 11, 0.98) 90%);
+  transition: opacity .22s ease;
+}
+:root[data-intro="done"] .crt-bloom { opacity: 1; }
+
 /* No scrolling behind the intro, so the page is still at the top when it hands over */
-:root[data-intro="on"], :root[data-intro="on"] body { overflow: hidden; }
+:root[data-intro="on"], :root[data-intro="on"] body,
+:root[data-intro="done"], :root[data-intro="done"] body { overflow: hidden; }
+
 :root[data-intro="on"] .page-shell {
-  opacity: 0; transform: scale(0.92);
+  opacity: 0;
+  pointer-events: none;
 }
+:root[data-intro="done"] .page-shell {
+  opacity: 1;
+  transition: opacity .32s ease .06s;
+}
+
 :root[data-intro="on"] .intro-loader { display: grid; }
 :root[data-intro="done"] .intro-loader {
-  display: grid; opacity: 0; transform: scale(2.2) translateY(6%); filter: blur(10px); pointer-events: none;
+  display: grid;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .32s ease .06s;
 }
 :root[data-intro="off"] .intro-loader { display: none; }
 
@@ -229,11 +248,11 @@ body {
 .intro-skip:hover { color: #e8ebef; border-color: #5d636b; }
 .page-shell {
   position: relative; z-index: 1;
-  transition: filter .75s cubic-bezier(.7, 0, .2, 1), opacity .75s cubic-bezier(.7, 0, .2, 1), transform .75s cubic-bezier(.7, 0, .2, 1);
 }
 .page-shell.is-blurred {
   filter: blur(20px); opacity: .28; transform: scale(.94);
   pointer-events: none;
+  transition: filter .5s ease, opacity .5s ease, transform .5s ease;
 }
 
 h1, h2, h3, h4, h5 { font-family: var(--font-head); color: var(--ink); margin: 0; letter-spacing: -0.025em; line-height: 1.15; font-weight: 650; }
@@ -446,16 +465,18 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .hero-avatar { display: none; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 1px solid var(--line-strong); flex: none; }
 .hero-line {
   display: block; margin-top: 12px;
-  font-size: clamp(34px, 5vw, 58px); font-weight: 650; letter-spacing: -0.04em; line-height: 1.06;
+  font-size: clamp(34px, 5vw, 58px); font-weight: 650; letter-spacing: -0.035em; line-height: 1.22;
   text-wrap: balance;
 }
 .inline-chip {
-  display: inline-block; padding: 2px 12px 4px; border-radius: 10px;
+  display: inline-flex; align-items: baseline; vertical-align: baseline;
+  padding: 0 10px 2px; border-radius: 10px;
   background: var(--pill-bg); border: 1px solid var(--line-strong);
-  box-shadow: var(--shadow-sm); transform: translateY(-2px);
-  transition: transform .2s ease, border-color .2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.inline-chip:hover { transform: translateY(-4px); }
+.inline-chip em { line-height: 1; }
+.inline-chip:hover { transform: translateY(-2px); border-color: var(--muted); }
 .chip-money em { color: var(--accent); }
 .chip-power em { color: var(--solar); }
 .chip-people em { color: var(--ws); }

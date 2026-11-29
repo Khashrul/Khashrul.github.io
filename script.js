@@ -22,9 +22,9 @@
       if (finished) return;
       finished = true;
       root.setAttribute('data-intro', 'done');
-      setTimeout(function () { root.setAttribute('data-intro', 'off'); }, 700);
+      setTimeout(function () { root.setAttribute('data-intro', 'off'); }, 380);
     }
-    var timer = setTimeout(finishIntro, 2150);
+    var timer = setTimeout(finishIntro, 2400);
     if (skipBtn) skipBtn.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
     loader.addEventListener('click', function () { clearTimeout(timer); finishIntro(); });
     document.addEventListener('keydown', function onIntroKey(e) {
