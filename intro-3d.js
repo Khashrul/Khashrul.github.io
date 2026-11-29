@@ -97,6 +97,12 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   scrCanvas.height = 360;
   var sctx = scrCanvas.getContext('2d');
   var scrTex = new THREE.CanvasTexture(scrCanvas);
+  scrTex.colorSpace = THREE.SRGBColorSpace;
+  // Profile photo for the on-screen avatar (drawn once loaded; gradient until then)
+  var avatarImg = new Image();
+  var avatarReady = false;
+  avatarImg.onload = function () { avatarReady = true; };
+  avatarImg.src = 'assets/profile-360.webp';
   function drawScreen(progress) {
     sctx.fillStyle = '#070a0e';
     sctx.fillRect(0, 0, 512, 360);
@@ -120,8 +126,19 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       // Avatar + Name
       var grad = sctx.createLinearGradient(28, 70, 74, 116);
       grad.addColorStop(0, '#45d3a0'); grad.addColorStop(1, '#4d88ff');
-      sctx.fillStyle = grad;
-      sctx.beginPath(); sctx.arc(52, 92, 22, 0, Math.PI * 2); sctx.fill();
+      if (avatarReady) {
+        // Photo clipped to a circle, framed by an accent ring
+        sctx.save();
+        sctx.beginPath(); sctx.arc(52, 92, 22, 0, Math.PI * 2); sctx.clip();
+        var iw = avatarImg.naturalWidth, ih = avatarImg.naturalHeight, side = Math.min(iw, ih);
+        sctx.drawImage(avatarImg, (iw - side) / 2, Math.max(0, (ih - side) * 0.2), side, side, 30, 70, 44, 44);
+        sctx.restore();
+        sctx.strokeStyle = grad; sctx.lineWidth = 2.5;
+        sctx.beginPath(); sctx.arc(52, 92, 23.5, 0, Math.PI * 2); sctx.stroke();
+      } else {
+        sctx.fillStyle = grad;
+        sctx.beginPath(); sctx.arc(52, 92, 22, 0, Math.PI * 2); sctx.fill();
+      }
 
       sctx.fillStyle = '#e8ebef';
       sctx.font = '700 20px sans-serif';
@@ -234,25 +251,74 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
   addRgbBadge(kb, 0.82, 0.01, 0.535, 0.85);
 
-  // Individual 3D cascading keycaps
+  // Individual 3D cascading keycaps with printed legends.
+  // Realistic 6-row compact layout on a 14-column grid; '|N' widens a key to N columns.
+  var LAYOUT = [
+    ['Esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'Del'],
+    ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '⌫'],
+    ['Tab', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\'],
+    ['Caps', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", 'Enter', 'PgUp'],
+    ['Shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', 'Shift', '↑', 'PgDn'],
+    ['Ctrl', 'Win', 'Alt', '|6', 'Alt', 'Ctrl', '←', '↓', '→']
+  ];
+  var KEY_PITCH_X = 0.164;
+  var KEY_PITCH_Z = 0.142;
+  var KEY_W = 0.138;
+  var KEY_D = 0.12;
+  var maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+  // One cached top-face material per legend + colour; sides stay plain plastic
+  var legendCache = {};
+  function legendMaterial(label, dark, span) {
+    var id = label + '|' + dark + '|' + span;
+    if (legendCache[id]) return legendCache[id];
+    var cw = 128 * span, ch = 112;
+    var cv = document.createElement('canvas');
+    cv.width = cw; cv.height = ch;
+    var g = cv.getContext('2d');
+    g.fillStyle = dark ? '#676d78' : '#d9dde3';
+    g.fillRect(0, 0, cw, ch);
+    // Subtle dished-top shading like a real keycap
+    var grad = g.createRadialGradient(cw / 2, ch * 0.42, 4, cw / 2, ch / 2, Math.max(cw, ch) * 0.7);
+    grad.addColorStop(0, 'rgba(255,255,255,0.10)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.12)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, cw, ch);
+    if (label) {
+      var single = label.length === 1;
+      g.fillStyle = dark ? '#eef1f5' : '#262a31';
+      g.font = '700 ' + (single ? 62 : label.length <= 3 ? 38 : 30) + 'px Inter, "Helvetica Neue", Arial, sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(label, cw / 2, ch / 2 + 2);
+    }
+    var tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    var top = new THREE.MeshStandardMaterial({ map: tex, roughness: dark ? 0.48 : 0.42, metalness: 0.05 });
+    var side = dark ? keyDarkMat : keyLightMat;
+    // BoxGeometry face order: +x, -x, +y (top), -y, +z, -z
+    legendCache[id] = [side, side, top, side, side, side];
+    return legendCache[id];
+  }
+
   var keycaps = [];
-  var rows = 5;
-  var cols = 14;
-  for (var r = 0; r < rows; r++) {
-    for (var c = 0; c < cols; c++) {
-      // Skip spacebar slots
-      if (r === 4 && c >= 4 && c <= 7) {
-        if (c !== 4) continue;
-      }
-      var isSpace = (r === 4 && c === 4);
-      var wKey = isSpace ? 0.62 : 0.138;
-      var isDark = (r === 0 || c === 0 || c >= 11 || r === 4) && !isSpace;
+  for (var r = 0; r < LAYOUT.length; r++) {
+    var c = 0;
+    for (var k = 0; k < LAYOUT[r].length; k++) {
+      var label = LAYOUT[r][k];
+      var span = 1;
+      var isSpace = label.charAt(0) === '|';
+      if (isSpace) { span = parseInt(label.slice(1), 10); label = ''; }
+      // Modifiers, function row and the right-hand block are dark, like the original look
+      var isDark = !isSpace && (r === 0 || c === 0 || c >= 11 || r === LAYOUT.length - 1);
+      var wKey = (span - 1) * KEY_PITCH_X + KEY_W;
       var kMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(wKey, 0.065, 0.135),
-        isDark ? keyDarkMat : keyLightMat
+        new THREE.BoxGeometry(wKey, 0.065, KEY_D),
+        legendMaterial(label, isDark, span)
       );
-      var kx = -1.08 + c * 0.164 + (isSpace ? 0.24 : 0);
-      var kz = -0.35 + r * 0.165;
+      var kx = -1.08 + (c + (span - 1) / 2) * KEY_PITCH_X;
+      var kz = -0.37 + r * KEY_PITCH_Z;
       var targetY = 0.115;
       kMesh.position.set(kx, targetY + 0.55, kz);
       kMesh.scale.set(0.8, 0.8, 0.8);
@@ -262,8 +328,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       keycaps.push({
         mesh: kMesh,
         targetY: targetY,
-        delay: (r * 0.14) + (c * 0.022)
+        delay: (r * 0.12) + (c * 0.02)
       });
+      c += span;
     }
   }
 

@@ -145,7 +145,8 @@ body {
 .cms-hero { display: flex; align-items: center; gap: 10px; }
 .cms-avatar {
   width: 24px; height: 24px; border-radius: 50%;
-  background: linear-gradient(135deg, #45d3a0, #4d88ff); flex: none;
+  background: url("assets/profile-360.webp") center 20% / cover, linear-gradient(135deg, #45d3a0, #4d88ff);
+  box-shadow: 0 0 0 1.5px #45d3a0; flex: none;
 }
 .cms-lines { display: grid; gap: 2px; }
 .cms-lines b { font-size: 11px; color: #e8ebef; font-weight: 600; }
@@ -319,25 +320,87 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .brand-name { font-family: var(--font-head); font-size: 15.5px; letter-spacing: -0.01em; }
 
 .contact-menu-wrap { position: relative; }
+/* Contact menu: solid panel (nothing bleeds through), springy open, staggered rows */
+.contact-pill svg { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.contact-pill[aria-expanded="true"] { border-color: var(--accent); background: var(--pill-hover); }
+.contact-pill[aria-expanded="true"] svg { transform: rotate(180deg); }
+
 .contact-menu {
-  position: absolute; left: 0; top: calc(100% + 10px); min-width: 220px; padding: 6px;
-  border-radius: 14px; background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  position: absolute; left: 0; top: calc(100% + 12px); width: 300px; padding: 8px;
+  border-radius: 18px; background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 60px -18px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .2);
   display: grid; gap: 2px; z-index: 60;
+  transform-origin: 28px -8px;
+  opacity: 0; transform: translateY(-6px) scale(.94);
+  transition: opacity .18s ease, transform .32s cubic-bezier(.34, 1.56, .64, 1);
+}
+/* Little caret pointing at the pill */
+.contact-menu::before {
+  content: ""; position: absolute; top: -6px; left: 26px; width: 11px; height: 11px;
+  background: var(--surface); border-left: 1px solid var(--line-strong); border-top: 1px solid var(--line-strong);
+  transform: rotate(45deg); border-radius: 2px 0 0 0;
 }
 .contact-menu[hidden] { display: none; }
+.contact-menu.is-open { opacity: 1; transform: none; }
+
+.cm-head {
+  display: flex; align-items: center; gap: 11px; padding: 8px 10px 12px; margin-bottom: 4px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.cm-avatar {
+  width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: center 20%;
+  border: 1px solid var(--line-strong); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.cm-who { display: grid; gap: 3px; min-width: 0; }
+.cm-who b { font: 600 14px/1.2 var(--font-head); color: var(--ink); letter-spacing: -0.01em; }
+.cm-who span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); }
+.cm-live { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.cm-live::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: .5; animation: pulse 2.4s ease-out infinite; }
+
 .cm-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-  padding: 9px 12px; border-radius: 9px; border: 0; background: transparent;
+  position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
+  width: 100%; padding: 8px 10px; border-radius: 12px; border: 0; background: transparent;
   color: var(--ink-2); font: 500 13.5px/1.2 var(--font-sans); cursor: pointer; text-align: left;
   transition: background-color .15s ease, color .15s ease;
 }
-.cm-item:hover { background: var(--pill-hover); color: var(--ink); }
-.cm-item kbd {
-  font-size: 11px; padding: 3px 6px; border-radius: 5px;
-  border: 1px solid var(--line-strong); background: var(--pill-bg); color: var(--muted);
+.contact-menu.is-open .cm-item { animation: cmIn .38s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(60ms + var(--i, 0) * 45ms); }
+@keyframes cmIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+.cm-item:hover, .cm-item:focus-visible { background: var(--pill-hover); color: var(--ink); outline: none; }
+.cm-item:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+.cm-ico {
+  position: relative; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 10px -4px rgba(0, 0, 0, .6);
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
 }
+.cm-ico svg { grid-area: 1 / 1; transition: transform .25s ease, opacity .2s ease; }
+.cm-ico-in { background: linear-gradient(145deg, #1a8ae6, #0a66c2); }
+.cm-ico-gh { background: linear-gradient(145deg, #3d444d, #1f2328); }
+.cm-ico-mail { background: linear-gradient(145deg, #2bd39a, #0b7356); }
+.cm-ico-msg { background: linear-gradient(145deg, #8a8fff, #4a4fcf); }
+.cm-item:hover .cm-ico, .cm-item:focus-visible .cm-ico { transform: translateY(-2px) rotate(-6deg) scale(1.06); }
+.cm-item:hover .cm-ico-msg svg { transform: translate(2px, -2px); }
+
+/* Copy → check swap while "Copied" shows */
+.cm-i-check { opacity: 0; transform: scale(.4); }
+.cm-item.is-copied .cm-i-mail { opacity: 0; transform: scale(.4); }
+.cm-item.is-copied .cm-i-check { opacity: 1; transform: none; }
+
+.cm-text { display: grid; gap: 3px; min-width: 0; }
+.cm-text b { font-weight: 600; color: var(--ink); }
+.cm-text small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-go { color: var(--muted); opacity: 0; transform: translate(-4px, 4px); transition: opacity .2s ease, transform .2s ease; }
+.cm-item:hover .cm-go, .cm-item:focus-visible .cm-go { opacity: 1; transform: none; }
+.cm-item kbd {
+  grid-column: 4; font-size: 11px; min-width: 22px; text-align: center; padding: 3px 6px; border-radius: 6px;
+  border: 1px solid var(--line-strong); border-bottom-width: 2px; background: var(--pill-bg); color: var(--muted);
+}
+.cm-foot {
+  margin: 6px 4px 0; padding: 8px 6px 2px; border-top: 1px solid var(--line);
+  font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 4px;
+}
+.cm-foot kbd { font: inherit; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line-strong); }
 
 .site-nav { display: flex; gap: 2px; }
 .site-nav a { color: var(--muted); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: color .15s ease, background-color .15s ease; }
@@ -352,18 +415,28 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .hero-copy { position: relative; }
 
-/* Signature sits in normal flow above the status row, so it can't collide with it */
+/* Hand-drawn autograph: in normal flow above the status row, so it never overlaps.
+   Each pen stroke draws on in sequence (pathLength=1 makes dash maths length-independent). */
 .signature {
-  position: relative; z-index: 0; display: inline-block; margin: 0 0 6px -4px; padding-right: 12px;
-  font: 400 clamp(40px, 5.2vw, 58px)/1 "Mrs Saint Delafield", "Segoe Script", cursive;
-  color: var(--muted); opacity: .8; white-space: nowrap; pointer-events: none; user-select: none;
+  display: block; width: min(500px, 100%); height: auto; margin: -10px 0 0 -12px;
+  overflow: visible; color: var(--ink); pointer-events: none; user-select: none;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 16%, transparent));
 }
-/* Hidden while the intro plays, then "written" left to right */
-:root[data-intro="on"] .signature { clip-path: inset(0 100% 0 0); }
-:root[data-intro="done"] .signature,
-:root[data-intro="off"] .signature {
-  animation: drawSig 1.8s cubic-bezier(.45, .05, .55, .95) .15s both;
-}
+.sig-s { stroke-dasharray: 1; stroke-dashoffset: 0; }
+/* Blank while the intro plays, then signed stroke by stroke */
+:root[data-intro="on"] .sig-s { stroke-dashoffset: 1; }
+:root[data-intro="on"] .sig-dot { opacity: 0; }
+:root[data-intro="done"] .sig-s, :root[data-intro="off"] .sig-s { animation: sigInk var(--d) cubic-bezier(.5, .05, .5, .95) var(--t) both; }
+:root[data-intro="done"] .sig-dot, :root[data-intro="off"] .sig-dot { animation: sigDot .3s cubic-bezier(.34, 1.56, .64, 1) 2.95s both; transform-box: fill-box; transform-origin: center; }
+.sig-s1 { --t: .15s; --d: .32s; }
+.sig-s2 { --t: .45s; --d: .3s; }
+.sig-s3 { --t: .8s;  --d: 1.05s; }
+.sig-s4 { --t: 1.9s; --d: 1s; }
+@keyframes sigInk { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sigDot { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+/* Pen: hidden unless script.js drives it; when it does, CSS stroke animations step aside */
+.sig-pen { opacity: 0; filter: drop-shadow(4px 7px 5px rgba(0, 0, 0, .45)); }
+.signature.sig-js .sig-s, .signature.sig-js .sig-dot { animation: none !important; }
 :root[data-intro="done"] .contact-pill {
   animation: contactDrop .7s cubic-bezier(.22, 1, .36, 1) .4s both;
 }
@@ -371,7 +444,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes drawSig { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 .status-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .status { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
@@ -463,7 +535,22 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; max-width: none; }
 .work-sub { font-size: 12.5px; color: var(--muted); }
 
-.coverflow-wrap { margin-top: 8px; }
+/* Scroll focus: --focus goes 0 → 1 as the showcase reaches mid-screen (set in script.js).
+   The stage zooms in and a spotlight brightens behind the active card. */
+.coverflow-wrap { --focus: 1; position: relative; margin-top: 8px; isolation: isolate; }
+.coverflow-wrap::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 42%; width: min(1100px, 120%); aspect-ratio: 2 / 1;
+  transform: translate(-50%, -50%) scale(calc(.7 + .3 * var(--focus)));
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--ws) 7%, transparent) 55%, transparent);
+  opacity: var(--focus); pointer-events: none; filter: blur(8px);
+}
+.js .coverflow-wrap .coverflow-stage {
+  transform: scale(calc(.86 + .16 * var(--focus)));
+  transform-origin: 50% 45%;
+  opacity: calc(.45 + .55 * var(--focus));
+  will-change: transform;
+}
+.js .coverflow-wrap .cf-controls { opacity: calc(.3 + .7 * var(--focus)); }
 .coverflow-wrap[hidden] { display: none; }
 .coverflow-stage {
   position: relative; height: 550px; overflow: hidden; touch-action: pan-y; overscroll-behavior-x: contain;
@@ -940,7 +1027,8 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 
 /* ---------------- Reduced Motion ---------------- */
 @media (prefers-reduced-motion: reduce) {
-  .signature { animation: none !important; clip-path: none !important; }
+  .sig-s, .sig-dot { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  .contact-menu, .cm-item, .cm-ico, .contact-pill svg { transition: none !important; animation: none !important; }
   .cf-pulse-line::after, .pulse::after { animation: none; }
   .js .pv-reveal { opacity: 1; filter: none; transform: none; transition: none; }
   .cf-card, .cf-slider-thumb, .page-shell { transition: none; }
@@ -983,6 +1071,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 
   .hero { padding: 24px 0 56px; }
   .hero-copy { text-align: center; }
+  .signature { margin-inline: auto; width: min(360px, 94%); }
   .status-row, .status, .hero-cta, .hero-socials { justify-content: center; }
   .hero-avatar { display: block; }
   .hero-name { flex-direction: column; gap: 8px; font-size: 18px; color: var(--ink); }

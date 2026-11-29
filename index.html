@@ -122,7 +122,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -141,7 +141,7 @@
         document.documentElement.setAttribute("data-theme", "dark");
       }
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261129a" />
+    <link rel="stylesheet" href="styles.css?v=20261129h" />
   </head>
   <body>
     <!-- Technology logos: Simple Icons (CC0 1.0, simpleicons.org); Magento and AWS from Devicon (MIT License, Copyright (c) 2015 konpa, devicon.dev). Brand marks belong to their owners. -->
@@ -403,18 +403,48 @@
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="contact-menu" id="contact-menu" hidden>
-              <a href="https://www.linkedin.com/in/b-m-khashrul-alam-2547a196/" target="_blank" rel="noopener noreferrer" class="cm-item" data-shortcut="l">
-                <span>LinkedIn</span><kbd class="mono">L</kbd>
+              <!-- Header: who you're reaching + availability -->
+              <div class="cm-head">
+                <img class="cm-avatar" src="assets/profile-360.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+                <div class="cm-who">
+                  <b>Khashrul Alam</b>
+                  <span><i class="cm-live" aria-hidden="true"></i>Open to new conversations</span>
+                </div>
+              </div>
+
+              <a href="https://www.linkedin.com/in/b-m-khashrul-alam-2547a196/" target="_blank" rel="noopener noreferrer" class="cm-item" data-shortcut="l" style="--i:0">
+                <span class="cm-ico cm-ico-in" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                </span>
+                <span class="cm-text"><b>LinkedIn</b><small>Career &amp; endorsements</small></span>
+                <svg class="cm-go" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <kbd class="mono">L</kbd>
               </a>
-              <a href="https://github.com/khashrul" target="_blank" rel="noopener noreferrer" class="cm-item" data-shortcut="g">
-                <span>GitHub</span><kbd class="mono">G</kbd>
+              <a href="https://github.com/khashrul" target="_blank" rel="noopener noreferrer" class="cm-item" data-shortcut="g" style="--i:1">
+                <span class="cm-ico cm-ico-gh" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0a12 12 0 0 0-3.8 23.39c.6.11.8-.26.8-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 12 0z"/></svg>
+                </span>
+                <span class="cm-text"><b>GitHub</b><small>@khashrul</small></span>
+                <svg class="cm-go" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <kbd class="mono">G</kbd>
               </a>
-              <button type="button" class="cm-item copy-email-btn" data-email="hello@khashrul.dev" data-shortcut="c">
-                <span class="copy-label">Copy email</span><kbd class="mono">C</kbd>
+              <button type="button" class="cm-item copy-email-btn" data-email="hello@khashrul.dev" data-shortcut="c" style="--i:2">
+                <span class="cm-ico cm-ico-mail" aria-hidden="true">
+                  <svg class="cm-i-mail" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                  <svg class="cm-i-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span class="cm-text"><b class="copy-label">Copy email</b><small class="mono">hello@khashrul.dev</small></span>
+                <kbd class="mono">C</kbd>
               </button>
-              <a href="#contact" class="cm-item" data-shortcut="m">
-                <span>Send a message</span><kbd class="mono">M</kbd>
+              <a href="#contact" class="cm-item" data-shortcut="m" style="--i:3">
+                <span class="cm-ico cm-ico-msg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </span>
+                <span class="cm-text"><b>Send a message</b><small>Usually replies within a day</small></span>
+                <kbd class="mono">M</kbd>
               </a>
+
+              <p class="cm-foot mono" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>esc</kbd> close</p>
             </div>
           </div>
         </div>
@@ -514,7 +544,45 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <!-- Handwritten signature: in normal flow (not absolute) so it never overlaps the status row -->
-              <p class="signature" aria-hidden="true">Khashrul Alam</p>
+              <!-- Hand-drawn autograph: single-line pen strokes drawn on in order (see .sig-s* in styles.css) -->
+              <svg class="signature" viewBox="0 6 712 140" aria-hidden="true">
+                <g transform="skewX(-8)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- lead-in: hairpin tip, light pressure -->
+                  <path class="sig-s sig-s1" pathLength="1" stroke-width="1.5" d="M64 92 C 44 95, 24 99, 8 103 C 32 100, 90 92, 150 80"/>
+                  <!-- K stem -->
+                  <path class="sig-s sig-s2" pathLength="1" stroke-width="2.6" d="M150 80 C 158 76, 164 50, 170 22 C 166 50, 150 100, 132 138"/>
+                  <!-- K arms + "hashrul" -->
+                  <path class="sig-s sig-s3" pathLength="1" stroke-width="2.2" d="M206 34 C 186 54, 166 72, 150 84 C 168 88, 178 100, 186 112 C 190 118, 196 112, 200 104 C 210 80, 222 46, 226 26 C 228 18, 220 20, 216 36 C 212 60, 206 88, 202 110 C 208 98, 216 90, 222 92 C 228 94, 224 106, 230 108 C 236 100, 240 90, 248 90 C 240 88, 234 104, 242 106 C 248 106, 250 96, 252 92 C 252 100, 252 106, 258 106 C 264 102, 266 92, 270 90 C 274 98, 268 108, 262 108 C 270 108, 276 104, 280 100 C 288 80, 296 50, 300 30 C 302 22, 294 24, 292 40 C 288 64, 284 90, 280 110 C 286 98, 294 92, 298 94 C 302 96, 300 106, 306 106 C 310 100, 312 92, 316 90 C 318 96, 320 96, 326 92 C 324 98, 324 104, 328 106 C 332 100, 334 94, 336 90 C 336 100, 338 106, 344 104 C 348 100, 350 94, 352 90 C 350 100, 352 106, 358 104 C 368 80, 378 48, 382 28 C 384 18, 376 20, 372 38 C 366 66, 362 92, 364 104 C 366 110, 374 106, 380 98"/>
+                  <!-- "A" + "lam" + long tail with a flick -->
+                  <path class="sig-s sig-s4" pathLength="1" stroke-width="2.4" d="M384 122 C 400 92, 420 52, 440 14 C 440 44, 442 84, 448 118 C 446 100, 420 76, 400 80 C 392 82, 396 90, 412 88 C 432 86, 452 80, 470 76 C 478 60, 486 40, 488 26 C 490 18, 482 20, 480 36 C 476 60, 472 88, 474 102 C 476 108, 482 104, 486 98 C 490 92, 496 88, 500 92 C 494 90, 490 104, 496 106 C 502 106, 504 96, 506 92 C 506 100, 506 106, 512 104 C 514 98, 516 92, 518 90 C 520 98, 520 104, 520 106 C 524 96, 528 90, 532 92 C 534 98, 534 104, 534 106 C 538 96, 542 90, 546 92 C 548 98, 548 104, 552 104 C 590 100, 640 99, 676 100 C 681 100, 684 98, 682 95"/>
+                </g>
+                <circle class="sig-dot" cx="700" cy="100" r="2.8" fill="currentColor"/>
+
+                <!-- Fountain pen: nib tip sits at (0,0); script.js moves it along each stroke -->
+                <defs>
+                  <linearGradient id="penGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fbe9a6"/><stop offset=".45" stop-color="#d4a23a"/><stop offset="1" stop-color="#8a6418"/>
+                  </linearGradient>
+                  <linearGradient id="penBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4a5563"/><stop offset=".35" stop-color="#151a21"/><stop offset=".7" stop-color="#07090c"/><stop offset="1" stop-color="#2a313b"/>
+                  </linearGradient>
+                </defs>
+                <g class="sig-pen">
+                  <g transform="rotate(-52) scale(1.15)">
+                    <path d="M0 0 L14 -4.6 C 18 -4.6 20.5 -3 20.5 0 C 20.5 3 18 4.6 14 4.6 Z" fill="url(#penGold)"/>
+                    <path d="M1.5 0 L13 0" stroke="#5a3f0c" stroke-width=".7"/>
+                    <circle cx="13.4" cy="0" r="1" fill="#5a3f0c"/>
+                    <rect x="19.5" y="-5.2" width="15" height="10.4" rx="2" fill="#1b1f26"/>
+                    <rect x="34" y="-5.9" width="3.2" height="11.8" fill="url(#penGold)"/>
+                    <rect x="37" y="-5.9" width="80" height="11.8" rx="5.9" fill="url(#penBody)"/>
+                    <rect x="37.5" y="-5.9" width="1.6" height="11.8" fill="#45d3a0" opacity=".85"/>
+                    <rect x="62" y="-8.6" width="48" height="2.6" rx="1.3" fill="url(#penGold)"/>
+                    <circle cx="63" cy="-7.3" r="2" fill="url(#penGold)"/>
+                    <rect x="114" y="-5.3" width="7" height="10.6" rx="3.5" fill="url(#penGold)"/>
+                    <rect x="41" y="-4.3" width="70" height="1.7" rx=".85" fill="#fff" opacity=".28"/>
+                  </g>
+                </g>
+              </svg>
 
               <div class="status-row">
                 <p class="status">
@@ -2567,8 +2635,8 @@
       </div>
     </div>
 
-    <script type="module" src="intro-3d.js?v=20261129a"></script>
-    <script src="script.js?v=20261129a" defer></script>
+    <script type="module" src="intro-3d.js?v=20261129h"></script>
+    <script src="script.js?v=20261129h" defer></script>
     <!-- Cloudflare Web Analytics (kept from the previous site) -->
     <script
       defer

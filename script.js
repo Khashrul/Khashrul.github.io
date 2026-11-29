@@ -36,6 +36,91 @@
     });
   })();
 
+  /* ---------- Signature: fountain pen writes the autograph ---------- */
+  // Drives each stroke's dashoffset and keeps the pen's nib on the drawing tip,
+  // lifting in small arcs between strokes, tapping the full stop, then leaving.
+  (function () {
+    var svg = document.querySelector('.signature');
+    var pen = svg && svg.querySelector('.sig-pen');
+    var strokes = svg ? Array.prototype.slice.call(svg.querySelectorAll('.sig-s')) : [];
+    var dot = svg && svg.querySelector('.sig-dot');
+    if (!svg || !pen || !dot || !strokes.length || reducedMotion || !strokes[0].getTotalLength) return;
+
+    svg.classList.add('sig-js');
+    strokes.forEach(function (s) { s.style.strokeDashoffset = '1'; });
+    dot.style.opacity = '0';
+
+    var SKEW = Math.tan(-8 * Math.PI / 180); // strokes live in a skewX(-8) group
+    var lens = strokes.map(function (s) { return s.getTotalLength(); });
+    function at(i, f) {
+      var p = strokes[i].getPointAtLength(lens[i] * Math.max(0, Math.min(1, f)));
+      return { x: p.x + p.y * SKEW, y: p.y };
+    }
+    var DOT = { x: 700, y: 100 };
+    var EXIT = { x: 760, y: 40 };
+
+    // Timeline (ms): draw = ink a stroke, lift = travel between strokes
+    var steps = [
+      { k: 'draw', i: 0, d: 340 },
+      { k: 'draw', i: 1, d: 300 },
+      { k: 'lift', from: function () { return at(1, 1); }, to: function () { return at(2, 0); }, d: 200 },
+      { k: 'draw', i: 2, d: 1100 },
+      { k: 'lift', from: function () { return at(2, 1); }, to: function () { return at(3, 0); }, d: 170 },
+      { k: 'draw', i: 3, d: 1050 },
+      { k: 'lift', from: function () { return at(3, 1); }, to: function () { return DOT; }, d: 240 },
+      { k: 'tap', d: 160 },
+      { k: 'exit', d: 600 }
+    ];
+    var total = steps.reduce(function (a, s) { return a + s.d; }, 0);
+    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    function place(p, lift, extraRot) {
+      var wobble = Math.sin(performance.now() / 90) * 1.6;
+      pen.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + (p.y - (lift || 0)).toFixed(2) + ') rotate(' + (wobble + (extraRot || 0)).toFixed(2) + ')');
+    }
+
+    function run() {
+      var start = performance.now();
+      function frame(now) {
+        var t = now - start, acc = 0, si = 0;
+        while (si < steps.length - 1 && t > acc + steps[si].d) { acc += steps[si].d; si++; }
+        var s = steps[si], f = Math.max(0, Math.min(1, (t - acc) / s.d));
+        // Strokes before the current draw step are complete
+        steps.forEach(function (st, j) { if (j < si && st.k === 'draw') strokes[st.i].style.strokeDashoffset = '0'; });
+        pen.style.opacity = String(Math.min(1, t / 140));
+
+        if (s.k === 'draw') {
+          var e = ease(f);
+          strokes[s.i].style.strokeDashoffset = String(1 - e);
+          place(at(s.i, e));
+        } else if (s.k === 'lift') {
+          var a = s.from(), b = s.to(), e2 = ease(f);
+          place({ x: a.x + (b.x - a.x) * e2, y: a.y + (b.y - a.y) * e2 }, Math.sin(Math.PI * f) * 16, -4 * Math.sin(Math.PI * f));
+        } else if (s.k === 'tap') {
+          place(DOT, Math.abs(Math.sin(Math.PI * f)) * 6);
+          if (f > .45) dot.style.opacity = '1';
+        } else { // exit
+          var e3 = ease(f);
+          place({ x: DOT.x + (EXIT.x - DOT.x) * e3, y: DOT.y + (EXIT.y - DOT.y) * e3 }, 0, 8 * e3);
+          pen.style.opacity = String(1 - e3);
+        }
+        if (t < total) requestAnimationFrame(frame);
+        else { pen.style.opacity = '0'; strokes.forEach(function (st) { st.style.strokeDashoffset = '0'; }); dot.style.opacity = '1'; }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Sign once the intro hands over (or right away if it's already finished)
+    if (root.getAttribute('data-intro') === 'on') {
+      var mo = new MutationObserver(function () {
+        if (root.getAttribute('data-intro') !== 'on') { mo.disconnect(); setTimeout(run, 150); }
+      });
+      mo.observe(root, { attributes: true, attributeFilter: ['data-intro'] });
+    } else {
+      setTimeout(run, 150);
+    }
+  })();
+
   /* ---------- Theme toggle ---------- */
   var themeBtn = document.getElementById('theme-toggle');
   function currentTheme() {
@@ -123,20 +208,52 @@
   /* ---------- Tactile Contact Menu + Keyboard Shortcuts ---------- */
   var cmBtn = document.getElementById('contact-menu-btn');
   var cmMenu = document.getElementById('contact-menu');
-  function setContactMenu(open) {
+  var cmCloseTimer = null;
+  function cmItems() { return Array.prototype.slice.call(cmMenu.querySelectorAll('.cm-item')); }
+  // Animated open/close: unhide, then add .is-open next frame; reverse on close
+  function setContactMenu(open, focusFirst) {
     if (!cmBtn || !cmMenu) return;
-    cmMenu.hidden = !open;
+    clearTimeout(cmCloseTimer);
     cmBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      cmMenu.hidden = false;
+      requestAnimationFrame(function () {
+        cmMenu.classList.add('is-open');
+        if (focusFirst) { var first = cmItems()[0]; if (first) first.focus(); }
+      });
+    } else {
+      cmMenu.classList.remove('is-open');
+      cmCloseTimer = setTimeout(function () { cmMenu.hidden = true; }, reducedMotion ? 0 : 200);
+    }
   }
   if (cmBtn && cmMenu) {
     cmBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      setContactMenu(cmMenu.hidden);
+      // detail === 0 means keyboard activation: move focus into the menu
+      setContactMenu(cmBtn.getAttribute('aria-expanded') !== 'true', e.detail === 0);
     });
     document.addEventListener('click', function (e) {
-      if (!cmMenu.hidden && !cmMenu.contains(e.target) && e.target !== cmBtn) setContactMenu(false);
+      if (!cmMenu.hidden && !cmMenu.contains(e.target) && !cmBtn.contains(e.target)) setContactMenu(false);
     });
-    cmMenu.addEventListener('click', function () { setContactMenu(false); });
+    cmMenu.addEventListener('click', function (e) {
+      // Keep the menu open briefly so the "Copied" confirmation is visible
+      var copyBtn = e.target.closest('.copy-email-btn');
+      if (copyBtn) {
+        copyBtn.classList.add('is-copied');
+        setTimeout(function () { copyBtn.classList.remove('is-copied'); setContactMenu(false); }, 1100);
+        return;
+      }
+      if (e.target.closest('.cm-item')) setContactMenu(false);
+    });
+    // Arrow-key navigation inside the menu
+    cmMenu.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      var items = cmItems();
+      var idx = items.indexOf(document.activeElement);
+      var next = e.key === 'ArrowDown' ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+      items[next].focus();
+    });
   }
 
   /* ---------- Mobile Menu ---------- */
@@ -256,6 +373,27 @@
     cfWrap.hidden = false;
     renderCoverflow(0, false);
     window.addEventListener('resize', function () { renderCoverflow(activeIdx, false); }, { passive: true });
+
+    // Scroll focus: zoom the showcase in as it nears mid-screen, out as it leaves.
+    // Writes --focus (0..1); CSS turns it into scale, opacity and a spotlight.
+    if (!reducedMotion) {
+      var focusTicking = false;
+      var updateFocus = function () {
+        focusTicking = false;
+        var r = cfWrap.getBoundingClientRect();
+        var vh = window.innerHeight || 1;
+        var dist = Math.abs((r.top + r.height / 2) - vh / 2);
+        var t = Math.max(0, Math.min(1, 1 - dist / (vh * 0.62)));
+        var eased = t * t * (3 - 2 * t); // smoothstep
+        cfWrap.style.setProperty('--focus', eased.toFixed(3));
+      };
+      var requestFocus = function () {
+        if (!focusTicking) { focusTicking = true; requestAnimationFrame(updateFocus); }
+      };
+      window.addEventListener('scroll', requestFocus, { passive: true });
+      window.addEventListener('resize', requestFocus, { passive: true });
+      updateFocus();
+    }
 
     var didDrag = false;
 
@@ -485,7 +623,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (pv && !pv.hidden) closeCaseModal();
-      else if (cmMenu && !cmMenu.hidden) setContactMenu(false);
+      else if (cmMenu && !cmMenu.hidden) { setContactMenu(false); if (cmBtn) cmBtn.focus(); }
       else if (root.classList.contains('menu-open')) { setMenu(false); if (menuBtn) menuBtn.focus(); }
       return;
     }
