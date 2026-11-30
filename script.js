@@ -451,8 +451,10 @@
       function finishStageDrag() {
         if (startX === null) return;
         startX = null;
-        renderCoverflow(Math.round(liveIdx), false);
-        setTimeout(function () { didDrag = false; }, 50);
+        if (didDrag) {
+          renderCoverflow(Math.round(liveIdx), false);
+          setTimeout(function () { didDrag = false; }, 50);
+        }
       }
       window.addEventListener('pointerup', finishStageDrag);
       window.addEventListener('pointercancel', finishStageDrag);
@@ -513,6 +515,12 @@
       }
       cfSlider.addEventListener('pointerup', finishSlider);
       cfSlider.addEventListener('pointercancel', finishSlider);
+      cfSlider.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); renderCoverflow(activeIdx + 1, false); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); renderCoverflow(activeIdx - 1, false); }
+        else if (e.key === 'Home') { e.preventDefault(); renderCoverflow(0, false); }
+        else if (e.key === 'End') { e.preventDefault(); renderCoverflow(cfCards.length - 1, false); }
+      });
     }
   }
 
@@ -625,6 +633,11 @@
 
   if (pvClose) pvClose.addEventListener('click', closeCaseModal);
   if (pvBackdrop) pvBackdrop.addEventListener('click', closeCaseModal);
+  if (pvScroll) {
+    pvScroll.addEventListener('click', function (e) {
+      if (!e.target.closest('.pv-body, .pv-topbar')) closeCaseModal();
+    });
+  }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (pv && !pv.hidden) closeCaseModal();

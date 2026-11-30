@@ -577,7 +577,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 
 .work-sub { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
 .work-sub-pill {
-  display: inline-flex; align-items: center; gap: 5px;
+  display: inline-flex; align-items: center; gap: 6px;
   padding: 4px 9px; border-radius: 6px;
   background: var(--pill-bg); border: 1px solid var(--line-strong);
   font: 600 11px/1 var(--font-mono); color: var(--ink-2);
@@ -747,16 +747,30 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   transition: border-color .35s ease, background-color .35s ease;
 }
 .cf-card.is-center .cf-mini-arch {
-  background: color-mix(in srgb, var(--bg) 90%, black 10%);
+  background: var(--bg);
   border-color: color-mix(in srgb, var(--c) 32%, var(--line));
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, .06);
+}
+:root[data-theme="dark"] .cf-card.is-center .cf-mini-arch {
+  background: color-mix(in srgb, var(--bg) 90%, black 10%);
   box-shadow: inset 0 2px 8px rgba(0, 0, 0, .25);
 }
+.cf-mini-list { text-align: left; gap: 9px; padding: 13px 14px; }
+.cf-mini-list > div { display: flex; flex-direction: column; gap: 2px; }
+.cf-mini-list b { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--c); }
+.cf-mini-list span { font-size: 11.5px; color: var(--ink-2); line-height: 1.35; }
+
 .cf-arch-core {
   padding: 8px 12px; border-radius: 9px; background: var(--c-soft); color: var(--c);
   font-weight: 650; border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
   transition: box-shadow .35s ease, border-color .35s ease;
 }
-.cf-card.is-center .cf-arch-core {
+.cf-card.is-center .cf-mini-list { text-align: left; gap: 9px; padding: 13px 14px; }
+.cf-mini-list > div { display: flex; flex-direction: column; gap: 2px; }
+.cf-mini-list b { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--c); }
+.cf-mini-list span { font-size: 11.5px; color: var(--ink-2); line-height: 1.35; }
+
+.cf-arch-core {
   box-shadow: 0 0 22px -2px color-mix(in srgb, var(--c) 42%, transparent);
   border-color: var(--c);
   animation: archCoreGlow 3.2s ease-in-out infinite;
@@ -797,8 +811,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .cf-title { font-size: 13.5px; color: var(--ink); font-weight: 600; }
 
 .cf-open-btn {
-  padding: 8px 15px; border-radius: 999px; border: 1px solid var(--c); background: var(--c-soft);
-  color: var(--c); font: 600 12.5px/1 var(--font-mono); cursor: pointer;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--c); background: var(--c-soft);
+  color: var(--c); font: 600 12px/1 var(--font-mono); cursor: pointer;
+  white-space: nowrap; flex-shrink: 0;
   transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
 .cf-card.is-center .cf-open-btn {
@@ -845,17 +860,21 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 .cf-slider-track {
   position: relative; display: grid; grid-template-columns: repeat(5, 52px); align-items: center;
-  padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 60%, black 40%);
+  padding: 4px; border-radius: 999px; background: var(--pill-bg);
   touch-action: none; user-select: none; cursor: ew-resize;
-  border: 1px solid color-mix(in srgb, var(--active-c) 25%, var(--line-strong));
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5), 0 4px 20px rgba(0, 0, 0, .25);
+  border: 1px solid color-mix(in srgb, var(--active-c) 28%, var(--line-strong));
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .2), 0 4px 16px rgba(0, 0, 0, .14);
   transition: border-color .6s ease;
+}
+:root[data-theme="dark"] .cf-slider-track {
+  background: color-mix(in srgb, var(--surface) 60%, black 40%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5), 0 4px 20px rgba(0, 0, 0, .25);
 }
 .cf-slider-thumb {
   position: absolute; left: 4px; top: 4px; width: 52px; height: 30px; z-index: 0;
-  border-radius: 999px; background: color-mix(in srgb, var(--surface) 85%, var(--active-c) 15%);
-  border: 1px solid color-mix(in srgb, var(--active-c) 50%, var(--muted));
-  box-shadow: 0 0 14px color-mix(in srgb, var(--active-c) 35%, transparent), 0 2px 6px rgba(0, 0, 0, .35);
+  border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, var(--active-c) 12%);
+  border: 1px solid color-mix(in srgb, var(--active-c) 55%, var(--line-strong));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--active-c) 25%, transparent), 0 1px 4px rgba(0, 0, 0, .18);
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .6s ease, border-color .6s ease;
   pointer-events: none;
 }
