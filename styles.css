@@ -634,19 +634,16 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 
 .js .coverflow-wrap .coverflow-stage {
-  transform: scale(calc(.92 + .08 * var(--focus)));
-  transform-origin: 50% 45%;
-  opacity: calc(.85 + .15 * var(--focus));
-  will-change: transform;
+  opacity: calc(.9 + .1 * var(--focus));
 }
-.js .coverflow-wrap .cf-controls { opacity: calc(.8 + .2 * var(--focus)); }
+.js .coverflow-wrap .cf-controls { opacity: calc(.85 + .15 * var(--focus)); }
 .coverflow-wrap[hidden] { display: none; }
 .coverflow-stage {
   position: relative; height: 560px; overflow: hidden; touch-action: pan-y; overscroll-behavior-x: contain;
   perspective: 1500px; cursor: grab; user-select: none; -webkit-user-select: none; outline: none;
 }
 .coverflow-stage:active { cursor: grabbing; }
-.cf-track { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.cf-track { position: relative; width: 100%; height: 100%; }
 
 .cf-card {
   --c: var(--accent); --c-soft: var(--accent-soft);
@@ -681,7 +678,14 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   border: 1px solid var(--line-strong);
   box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .65), inset 0 1px rgba(255, 255, 255, .1);
   display: grid; gap: 18px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   transition: border-color .4s ease, box-shadow .4s ease, background .4s ease;
+}
+.cf-card.is-center .cf-card-body::before {
+  content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c), transparent);
+  opacity: .85; pointer-events: none;
 }
 
 /* Active Center Card: Luminous Hero Console */
@@ -755,6 +759,11 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .cf-card.is-center .cf-arch-core {
   box-shadow: 0 0 22px -2px color-mix(in srgb, var(--c) 42%, transparent);
   border-color: var(--c);
+  animation: archCoreGlow 3.2s ease-in-out infinite;
+}
+@keyframes archCoreGlow {
+  0%, 100% { box-shadow: 0 0 18px -2px color-mix(in srgb, var(--c) 38%, transparent); }
+  50% { box-shadow: 0 0 28px 0px color-mix(in srgb, var(--c) 58%, transparent); }
 }
 
 .cf-pulse-line {
@@ -775,6 +784,11 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .cf-card.is-center .cf-metrics-row > div {
   background: color-mix(in srgb, var(--surface) 80%, var(--pill-bg));
   border-color: color-mix(in srgb, var(--c) 22%, var(--line-strong));
+  transition: transform .2s ease, border-color .2s ease;
+}
+.cf-card.is-center .cf-metrics-row > div:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--c) 48%, var(--line-strong));
 }
 .cf-metrics-row b { display: block; font: 700 18.5px/1.1 var(--font-head); color: var(--ink); font-variant-numeric: tabular-nums; }
 .cf-metrics-row span { font-size: 11px; color: var(--muted); }

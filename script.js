@@ -345,7 +345,13 @@
       var op = abs > 2.2 ? 0 : Math.max(0.45, 1 - abs * 0.28);
 
       card.classList.toggle('is-dragging', !!dragging);
-      card.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, 0, ' + tz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+      if (!dragging && abs < 0.01) {
+        card.style.transform = 'none';
+        card.style.willChange = 'auto';
+      } else {
+        card.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, 0, ' + tz.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+        card.style.willChange = 'transform, filter, opacity';
+      }
       card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
       card.style.opacity = op.toFixed(2);
       card.style.zIndex = String(10 - Math.round(abs));
@@ -490,11 +496,13 @@
         sliderActive = true;
         sliderStartX = e.clientX;
         didDrag = false;
-        if (cfSlider.setPointerCapture) cfSlider.setPointerCapture(e.pointerId);
       });
       cfSlider.addEventListener('pointermove', function (e) {
         if (!sliderActive) return;
-        if (Math.abs(e.clientX - sliderStartX) > 4) didDrag = true;
+        if (!didDrag && Math.abs(e.clientX - sliderStartX) > 4) {
+          didDrag = true;
+          if (cfSlider.setPointerCapture) cfSlider.setPointerCapture(e.pointerId);
+        }
         if (didDrag) scrubSlider(e.clientX, false);
       });
       function finishSlider(e) {
